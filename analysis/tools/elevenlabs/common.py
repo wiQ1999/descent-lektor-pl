@@ -12,6 +12,9 @@ TIMEOUT_S = 5
 KEY_FILE = '.env.elevenlabs.local'
 KEY_NAME = 'ELEVENLABS_API_KEY'
 SUBSCRIPTION = '/v1/user/subscription'
+# D119: limit kredytów klucza API projektu na okres rozliczeniowy. API go nie podaje (ustawienie klucza w panelu),
+# więc zużycie klucza liczymy z logu projektu.
+KEY_LIMIT = 80000
 
 ROOT = Path(__file__).resolve().parents[3]
 AUDIO = ROOT / 'analysis' / 'work' / 'elevenlabs' / 'audio'

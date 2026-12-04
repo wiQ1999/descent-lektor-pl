@@ -1285,6 +1285,18 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
 - Na Windows aktualizacja z v1.1.0 (z GitHub) i świeża instalacja dają pliki identyczne z paczką. Aktualizacja pobiera 1,3 GB i usuwa nagrania FLAC.
 - Instalatora Maca nie zmienialiśmy, a jego libsndfile ma dekoder Opus. Testu na Macu nie było.
 
+### D119 · 2026-12-04 · Limit klucza API ElevenLabs 80 tys. kredytów
+**Decyzja:**
+- Klucz API projektu ma limit 80 tys. kredytów na okres rozliczeniowy zamiast 60 tys. (D96, D107).
+- Raport zużycia (`usage_report.py`, `/zuzycie`, `--summary`) podaje zużycie klucza z logu projektu wobec `common.KEY_LIMIT`.
+- Domyślny `MAX_CREDITS` dla m4 w `e14_run.sh` to 80000.
+
+**Uzasadnienie:**
+- Użytkownik podniósł limit klucza w panelu ElevenLabs (2026-12-04).
+- API nie podaje limitu ani zużycia klucza osobistego: `/v1/user` zwraca tylko limit konta (160 711), a `/v1/service-accounts` jest puste.
+- W okresie do 2026-12-15 log projektu podaje 59 799 kredytów, więc na kluczu zostaje ok. 20,2 tys., a na koncie 94 585.
+- Zmiana głosów zapisana na następne wydanie (Levirax w akcie 2, Laurel, L'trand, Veta) to wybór głosów i generowanie ok. 11–12,5 tys. kredytów. Mieści się w bieżącym okresie. Termin startu ustala użytkownik.
+
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
 - Unity Audio jest wyłączone w obu buildach (`globalgamemanagers` → `AudioManager.m_DisableAudio = true`). Dźwięk gra obsługuje przez Wwise.
@@ -1330,4 +1342,4 @@ Kwestie a–u są rozstrzygnięte po porównaniu modeli (D33–D38), x i y w D30
 | – | Model dla całej gry | E7 na OmniVoice (D65); cała gra przy większym zakresie (D39) |
 | – | `VARIABLE_HERO` bez testu w grze | w sesji E5 |
 | – | Wydanie paczek w GitHub Releases | E10 (D76) |
-| – | Nowe profile ElevenLabs Laurel i L'trand, chropowatsza Veta | po odnowieniu limitu 2026-12-15 (D115) |
+| – | Nowe profile ElevenLabs Laurel i L'trand, chropowatsza Veta; Levirax w akcie 2 | zaplanowane po odnowieniu limitu 2026-12-15 (D115); po D119 limit klucza mieści je już w bieżącym okresie |

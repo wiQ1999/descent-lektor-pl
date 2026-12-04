@@ -9,4 +9,4 @@ Uruchom przez Bash, z katalogu głównego repozytorium:
 uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py $ARGUMENTS
 ```
 
-Przedstaw wynik w kilku zdaniach: zużycie projektu, proporcja do limitu, pozostałe kredyty, data resetu i zużycie spoza projektu. Wymień rekordy z flagami, jeśli są. Nie wywołuj narzędzi MCP.
+Przedstaw wynik w kilku zdaniach: zużycie projektu, proporcja do limitu, pozostałe kredyty na kluczu API (limit 80 tys., D119) i na koncie, data resetu i zużycie spoza projektu. Wymień rekordy z flagami, jeśli są. Nie wywołuj narzędzi MCP.

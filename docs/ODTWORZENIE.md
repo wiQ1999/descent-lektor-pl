@@ -163,7 +163,7 @@ bash analysis/tools/e14_run.sh
 .venv/Scripts/python -I -m lektor dashboard [--serve [PORT]] [--out PLIK]
 ```
 
-- `MAX_CREDITS` (domyślnie 58000) ogranicza kredyty ElevenLabs całego wydania.
+- `MAX_CREDITS` (domyślnie 58000, dla m4 80000, czyli limit klucza API z D119) ogranicza kredyty ElevenLabs całego wydania.
 
 Wydanie częściowe (D96): akt 1 i części wspólne, z oceną dopasowaną do terminu.
 

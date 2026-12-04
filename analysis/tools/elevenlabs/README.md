@@ -32,7 +32,7 @@ Raport: `/zuzycie` w sesji albo bezpośrednio:
 uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py [--period current|all] [--by day|voice|model|tool|session] [--csv PLIK] [--offline]
 ```
 
-Podsumowanie na koniec odpowiedzi (skill `elevenlabs`, D77): `--mark` zapisuje licznik konta na początku prompta, a `--summary` podaje zużycie od znacznika, sumę projektu i stan konta wobec limitu.
+Podsumowanie na koniec odpowiedzi (skill `elevenlabs`, D77): `--mark` zapisuje licznik konta na początku prompta, a `--summary` podaje zużycie od znacznika, sumę projektu, zużycie klucza API wobec jego limitu (`common.KEY_LIMIT`, 80 tys. od D119) i stan konta wobec limitu.
 
 ```bash
 uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py --mark

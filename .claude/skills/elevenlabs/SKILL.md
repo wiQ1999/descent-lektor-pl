@@ -110,6 +110,7 @@ uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py --su
 Wklej wynik bez zmian jako ostatnią część wiadomości zamykającej. Blok podaje:
 - zużycie tego prompta z logu, z liczbą szacunków i rekordów bez pomiaru, oraz przyrost licznika konta od znacznika;
 - sumę projektu w bieżącym okresie i łącznie, wobec limitu subskrypcji;
+- zużycie klucza API w okresie wobec jego limitu 80 tys. (D119; API go nie podaje, więc liczymy z logu projektu);
 - stan konta: zużycie, pozostałe kredyty i datę resetu.
 
 Gdy zużycie z logu różni się od przyrostu licznika, wyjaśnij różnicę jednym zdaniem: opóźnienie licznika, szacunek stawki albo zużycie spoza projektu.

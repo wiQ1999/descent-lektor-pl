@@ -75,6 +75,16 @@ def sum_lines(records, period, reset):
     return lines
 
 
+def key_text(period):
+    used = credits_sum(period)
+    return '%s / %s (%s), pozostało %s' % (common.pl_int(used), common.pl_int(common.KEY_LIMIT),
+                                         common.pl_pct(used / common.KEY_LIMIT * 100), common.pl_int(common.KEY_LIMIT - used))
+
+
+def key_lines(period):
+    return ['Limit klucza API (D119, z logu projektu)', '  klucz w okresie: ' + key_text(period)]
+
+
 def account_lines(period, sub):
     limit = sub.get('character_limit')
     used = sub.get('character_count')
@@ -113,6 +123,7 @@ def report(records, sub, period_name, by):
     scope = 'bieżący okres' if period_name == 'current' else 'cały log'
     lines = ['ElevenLabs: zużycie projektu', ''] + sum_lines(records, period, reset)
     lines += ['', 'Podział (%s)' % scope] + table(GROUPS[by][0], grouped(shown, by)) + ['']
+    lines += key_lines(period) + ['']
     lines += account_lines(period, sub) if sub else ['Proporcja do subskrypcji', '  pominięta: tryb offline albo brak odpowiedzi konta']
     return '\n'.join(lines + ['', flag_line(shown)])
 
@@ -171,6 +182,7 @@ def summary(records, sub, mark):
     if limit:
         project += ' (okres: %s limitu %s)' % (common.pl_pct(credits_sum(period) / limit * 100), common.pl_int(limit))
     lines.append(project)
+    lines.append('- klucz API: %s (limit klucza z D119)' % key_text(period))
     if limit and sub.get('character_count') is not None:
         used = sub['character_count']
         lines.append('- konto: %s / %s (%s), pozostało %s, reset %s' % (
