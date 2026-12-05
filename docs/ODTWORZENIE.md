@@ -369,6 +369,7 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 - Runda 11 E21: `--round 11`, profile w `analysis/tools/voice_designs_e21_r11.json`, wyniki w `analysis/work/compare/e21_recast/r11/`. Obróbka `fx` może mieć `serpent` (nazwa efektu z `lektor.effects`). `fx_only` daje na stronę tylko warianty z obróbką, a `fx_final` pokazuje kwestię z gry z efektem.
 - Runda 12 E21: `--round 12`, profil w `analysis/tools/voice_designs_e21_r12.json`, wyniki w `analysis/work/compare/e21_recast/r12/`. `fx_order` daje na stronę wszystkie warianty obróbki w kolejności z profilu, `label` wariantu opisuje go na stronie, a `lower` obniża referencję o podaną liczbę półtonów bez zmiany formantów.
 - Runda 13 E21: `--round 13`, profil w `analysis/tools/voice_designs_e21_r13.json`, wyniki w `analysis/work/compare/e21_recast/r13/`. `deepen` (`f0`, `formant`) obniża wysokość i formanty referencji bez wokodera fazowego (`regender` `resample`), a `dark` przytłumia górę i wzmacnia dół.
+- Runda 14 E21 (z listy E22, 2026-12-05): `--round 14`, profil w `analysis/tools/voice_designs_e21_r14.json` (nowy głos `nv_a2q8_kronikarz` bez obróbki), wyniki w `analysis/work/compare/e21_recast/r14/`.
 
 - Zmiany obsady po odsłuchu (D109): kandydaci OmniVoice (dwa opisy, dwa ziarna, wariant z obróbką) i podglądy ElevenLabs na jednej stronie `analysis/work/compare/m4_recast/index.html`. Wybór z odsłuchu przejmuje `adopt` (litera A–C, `-` bez zmian), nowe profile ElevenLabs wpisujemy do `direction.ELEVEN_RECAST`, potem `build --release m4`:
 

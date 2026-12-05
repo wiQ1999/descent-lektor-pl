@@ -1,0 +1,24 @@
+{
+ "_info": "E22 (2026-12-05): kronikarz z E21 (projekt z drżeniem 0,3 i przesunięciem +1) brzmi robotycznie. Nowe projekty OmniVoice z portretu bez obróbki; na stronę idą 3 kandydatury najdalej od obsady.",
+ "nv_a2q8_kronikarz": {
+  "g": "male",
+  "kind": "new",
+  "instructs": [
+   "male, elderly, moderate pitch",
+   "male, elderly, low pitch",
+   "male, elderly, high pitch"
+  ],
+  "seeds": [
+   11,
+   37,
+   61
+  ],
+  "picks": 3,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "obecny głos (E21, B) brzmi robotycznie: drżenie 0,3 i przesunięcie +1; nowe projekty bez obróbki",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ }
+}
