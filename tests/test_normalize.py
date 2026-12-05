@@ -13,6 +13,8 @@ DMG = '<link=TERM_DAMAGE>X</link>'
     ('Weź 1 kartę.', 'Weź jedną kartę.'),
     ('Otwórz 2 drzwi.', 'Otwórz dwoje drzwi.'),
     ('Przeczytaj akapit na str. 12.', 'Przeczytaj akapit na stronie dwunastej.'),
+    ('Postęp (0/5 żołnierzy)', 'Postęp (zero z pięciu żołnierzy)'),      # E22: licznik z rzeczownikiem
+    ('Znajdź klucz ({0}/4)', 'Znajdź klucz ({0} z czterech)'),
 ])
 def test_numbers_agree_with_nouns(text, expected):
     assert normalize(text) == expected

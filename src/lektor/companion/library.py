@@ -182,7 +182,12 @@ class Library:
         line = self.lines[key]
         u = Utterance(key, line['category'], line['toggle'], via='key')
         self._value(u, key, segs[at], args[segs[at]['arg']] or {}, 0)
-        if at + 1 < len(segs) and segs[at + 1]['fragment']:
+        nxt = segs[at + 2] if at + 2 < len(segs) and not segs[at + 1]['fragment'] and not segs[at + 1]['text'] else None
+        if nxt and nxt['kind'] == 'slot' and nxt['arg_type'] == 'VariableInt' and nxt['arg'] < len(args):
+            # E22: „{0} z {1}”: przyimek czyta wartość drugiej luki („z pięciu”), segment przyimka nie ma audio
+            self._gap(u, segs[at]['pause_after'] or 0.0)
+            self._value(u, key, nxt, args[nxt['arg']] or {}, 0)
+        elif at + 1 < len(segs) and segs[at + 1]['fragment']:
             self._gap(u, segs[at]['pause_after'] or 0.0)
             self._add(u, segs[at + 1]['fragment'])
         return u

@@ -41,3 +41,16 @@ def test_fragment_id_depends_on_every_field():
     assert base != D.fragment_id('narrator', 'Tekst!', 1.2)
     assert base != D.fragment_id('narrator', 'Tekst.', 1.25)
     assert base != D.fragment_id('narrator', 'Tekst.', None)
+
+
+def test_split_pieces_interjections():
+    """E22: „Hrm” jako wspólny kawałek „Hmm.” (pytające „Hmm?”), „Zaraz!” Vaeriksa osobno; inne wydania bez zmian."""
+    from lektor.build import split_pieces
+    parts = [('text', 'vaerix', '– Hrm.'), ('text', 'vaerix', 'Działaliśmy bardzo… hrm… dogłębnie.'),
+             ('text', 'chance', 'Hrm? Co?'), ('text', 'vaerix', 'Zaraz! Drys? Znam go.'), ('slot', 'narrator', {})]
+    out, speeds = split_pieces(parts, 'm4')
+    assert [p[2] for p in out] == ['Hmm.', 'Działaliśmy bardzo…', 'Hmm.', 'dogłębnie.', 'Hmm?', 'Co?', 'Zaraz!',
+                                   'Drys? Znam go.', {}]
+    assert speeds == {'Hmm.': D.SPEED_MIN, 'Hmm?': D.SPEED_MIN, 'Zaraz!': 1.0}
+    assert split_pieces([('text', 'galaden', 'Zaraz! Idę.')], 'm4')[0] == [('text', 'galaden', 'Zaraz! Idę.')]
+    assert split_pieces(parts, 'm3') == (parts, {})

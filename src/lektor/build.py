@@ -222,6 +222,33 @@ def split_voices(records, release):
     return out
 
 
+def split_pieces(parts, release):
+    """E22: wtrącenia z direction.SPLIT_RULES jako osobne kawałki tekstu. Zwraca (części, {tekst kawałka: tempo});
+    kawałki bez liter (myślnik, wielokropek) odpadają."""
+    if release not in D.SPLIT_RELEASES:
+        return parts, {}
+    out, speeds = [], {}
+    for kind, voice, data in parts:
+        if kind != 'text':
+            out.append((kind, voice, data))
+            continue
+        hits = sorted((m.start(), m.end(), repl, speed) for pattern, repl, voices, speed in D.SPLIT_RULES
+                      if not voices or voice in voices for m in re.finditer(pattern, data))
+        pos = 0
+        for a, b, repl, speed in hits:
+            if a < pos:
+                continue
+            if repl.endswith('.') and '?' in data[a:b]:
+                repl = repl[:-1] + '?'
+            out += [('text', voice, data[pos:a].strip())] if re.search(r'\w', data[pos:a]) else []
+            out.append(('text', voice, repl))
+            speeds[repl] = speed
+            pos = b
+        if not hits or re.search(r'\w', data[pos:]):
+            out.append(('text', voice, data[pos:].strip() if hits else data))
+    return out, speeds
+
+
 def piece_speed(r, voice, text, release):
     """Tempo kawałka. E16 (D101): narrator ma jedno tempo (SPEED_MAX) poza narracją scen, a wypowiedź postaci
     w oknie narratora dostaje tempo od długości samej wypowiedzi. E21 (D115): narracja scen w m4 w tempie okien."""
@@ -265,7 +292,8 @@ def build(path=None, release='m1', only=None):
         r['speed'], r['pause'] = D.tempo(r['category'], r['chars'])
         # Wartości luk są krótkie i wspólne dla wielu kwestii: jedno tempo (D34 dla krótkiego fragmentu).
         value_speed = None if r['speed'] is None else D.SPEED_MIN
-        parts = line_parts(r, base)
+        parts, split_speed = split_pieces(line_parts(r, base), release)
+        carry = None        # E22: jednoliterowy przyimek przed luką liczbową czytany razem z jej wartością („z pięciu”)
         for idx, (kind, voice, data) in enumerate(parts):
             voice = D.part_voice(voice, r['group'], release)     # D116: głos zastępczy w części gry
             nxt = parts[idx + 1][0] if idx + 1 < len(parts) else None
@@ -278,14 +306,22 @@ def build(path=None, release='m1', only=None):
                 texts = value_texts(data, arg, r['key'], values, terms, lines)
                 if not texts and data['type'] != 'RawText':
                     r['note'] = 'luka bez znanych wartości (%s): fallback' % data['type']
+                if carry:
+                    texts = {v: t if t is None else '%s %s' % (carry, t) for v, t in texts.items()}
+                    carry = None
                 for value, text in texts.items():
                     speed = piece_speed(r, voice, text, release) if voice == 'narrator' else value_speed
                     fid = None if text is None else frag(voice, text, speed, 'value')
                     slot_values[r['key'], data['arg'], value] = fid
                     if fid and data['type'] == 'EntityName' and voice == 'narrator':
                         entities[squash(text)] = fid
+            elif (release in D.SPLIT_RELEASES and nxt == 'slot' and parts[idx + 1][2]['type'] == 'VariableInt'
+                  and re.fullmatch(r'\s*\w\s*', data)):
+                carry = data.strip()      # sam „z” dawał ciszę we wszystkich podejściach (E22)
+                seg.update(text=None, pause_after=0.0)
             elif re.search(r'\w', data):
-                seg.update(text=data, fragment=frag(voice, data, piece_speed(r, voice, data, release), kind))
+                speed = split_speed.get(data) or piece_speed(r, voice, data, release)
+                seg.update(text=data, fragment=frag(voice, data, speed, kind))
             else:
                 seg.update(text=data)   # sama interpunkcja: bez audio, companion robi tylko pauzę
             segments.append(seg)

@@ -311,8 +311,9 @@ def _numbers(text):
     text = re.sub(r'\b(\d+)([A-D])\b', lambda m: cardinal(int(m.group(1))) + ' ' + LETTERS[m.group(2)], text)
     text = re.sub(r'\b(kafel\w*\s+)([A-D])(\d+)\b',     # „na kafelku B13” (D107)
                   lambda m: m.group(1) + LETTERS[m.group(2)] + ' ' + cardinal(int(m.group(3))), text)
-    text = re.sub(r'\((\d+|\{\d\})\s*/\s*(\d+)\)', lambda m: '(%s z %s)' % (
-        cardinal(int(m.group(1))) if m.group(1).isdigit() else m.group(1), cardinal(int(m.group(2)), 'gen')), text)
+    # licznik „(0/5)”, także z rzeczownikiem „(0/5 żołnierzy)” (E22: model gubił „0/”)
+    text = re.sub(r'\((\d+|\{\d\})\s*/\s*(\d+)((?:\s+\w+)?)\)', lambda m: '(%s z %s%s)' % (
+        cardinal(int(m.group(1))) if m.group(1).isdigit() else m.group(1), cardinal(int(m.group(2)), 'gen'), m.group(3)), text)
 
     def rng(m):
         g = noun_gender(m.group(3)) or 'm'

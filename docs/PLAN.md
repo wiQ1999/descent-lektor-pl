@@ -575,7 +575,7 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
 1. (2026-12-05) Kandydaci: 3 opisy na postać z portretu (`analysis/tools/voice_designs_e22.json`) × 3 podglądy MCP `text_to_voice` czytające kwestię postaci, ocena automatem, strona wyboru `analysis/work/compare/e22_recast/index.html` (`analysis/tools/recast_e22.py`). Na górze strony Levirax, Laurel, L'trand i Veta po dwa fragmenty, na dole po jednym fragmencie każdego głosu gry.
 2. Wybór w QA, zapis wybranych podglądów na koncie (miejsca na głosy: 29 z 30, stare profile usuwamy tylko za zgodą), wpis w `direction.ELEVEN_RECAST` i `docs/CASTING.md`.
 3. Levirax i Delphyndra (rundy 2–5): zamiana głosów. Levirax w całej grze czyta stary głos Delphyndry w OmniVoice, Delphyndra profil ElevenLabs F2 (zrobione 2026-12-05, D120).
-4. Poprawki przed generowaniem (lista zadań na następne wydanie, 2026-12-05):
+4. Poprawki przed generowaniem (lista zadań na następne wydanie, 2026-12-05; wszystkie zrobione w kodzie 2026-12-05, D120):
    - Vaerix, `a2_q5`, fragment `fc81d526ca007bb9`: brak okrzyku „Zaraz!” na początku (8 podejść). Osobny fragment na okrzyk albo wolniejsze tempo.
    - Narrator, `a2_q8`, fragment `eb6546e41a1fa4e6`: sam przyimek „z” daje ciszę. `build` dołącza jednoliterowy fragment do sąsiedniego.
    - Narrator, `a2_q11`, fragmenty `565b319b01613762`, `b9fd5ffd62f99656`, `ebf0a3afbb047d00`: licznik „(0/N żołnierzy)” bez „zero na”. Inny zapis w `normalize` albo wolniejsze tempo.

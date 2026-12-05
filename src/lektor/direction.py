@@ -85,6 +85,12 @@ ONE_TEMPO = ('t1', 'm4')   # E16 (D101): narrator w zakresie reguł t1 zawsze SP
 TEMPO_E21 = ('m4',)
 SCENE_SPEED = 1.4
 VOICE_SPEED = {'vaerix': 1.2}
+# E22: wtrącenia i okrzyki czytane osobnym kawałkiem (build.split_pieces): wzorzec, tekst do syntezy, głosy (None:
+# wszystkie), tempo. Stałe tempo daje jeden wspólny fragment na głos we wszystkich kwestiach. „Hrm” model czytał
+# dosłownie (wybór z odsłuchu: „Hmm.”, pytające „Hmm?”), a „Zaraz!” Vaerix gubił na początku krótkiej kwestii.
+SPLIT_RELEASES = ('m4',)
+SPLIT_RULES = ((r'(?i)(?<!\w)hrm+(?!\w)[.!?…,]*', 'Hmm.', None, SPEED_MIN),
+               (r'^Zaraz!', 'Zaraz!', ('vaerix',), 1.0))
 
 
 def voice_speed(voice, speed, release):

@@ -54,6 +54,7 @@ LINES = [   # klucz, kategoria, przełącznik, tts, tekst
     ('CUTSCENE', 'narracja', 'narracja', 0, 'Przerywnik.'),
     ('ACT', 'aktywacje', 'aktywacje', 1, 'Wróg atakuje {0}'),
     ('GOAL_COUNT', 'cel_misji', 'cele', 1, 'Znajdź klucz ({0}/4)'),
+    ('GOAL_PAIR', 'cel_misji', 'cele', 1, 'Uratuj mnichów ({0} z {1})'),
     ('UI_CONTINUE', 'opcja_wyboru', 'okna_wyboru', 1, 'Kontynuuj'),
     ('SAY', 'dialog', 'dialogi', 1, 'Ruszajmy.'),
     ('SAY#brynn', 'dialog', 'dialogi', 1, 'Ruszajmy.'),
@@ -82,6 +83,9 @@ SEGMENTS = [    # klucz, idx, rodzaj, luka, typ luki, fragment, pauza po
     ('ACT', 1, 'slot', 0, 'EntityName', None, 0.0),
     ('GOAL_COUNT', 0, 'text', None, None, 'f_goal', 0.1),
     ('GOAL_COUNT', 1, 'slot', 0, 'VariableInt', None, 0.06),
+    ('GOAL_PAIR', 0, 'slot', 0, 'VariableInt', None, 0.06),
+    ('GOAL_PAIR', 1, 'text', None, None, None, 0.0),       # E22: przyimek „z” czytany z wartością drugiej luki
+    ('GOAL_PAIR', 2, 'slot', 1, 'VariableInt', None, 0.0),
     ('GOAL_COUNT', 2, 'text', None, None, 'f_of4', 0.0),
     ('SAY', 0, 'text', None, None, 'f_say', 0.0),
     ('SAY#brynn', 0, 'text', None, None, 'f_say_brynn', 0.0),
@@ -98,6 +102,7 @@ VALUES = [
     ('NEW_GOAL', 0, 'GOAL', None),
     ('ACT', 0, 'ENEMY_BANDIT', 'f_bandit'),
     ('GOAL_COUNT', 0, '3', 'f_three'),
+    ('GOAL_PAIR', 0, '3', 'f_three'), ('GOAL_PAIR', 1, '4', 'f_of4'),
     ('UI_ENEMYDEFENSIVE_REMINDER', 0, 'ENEMY_DEFEND_ZEALOT', 'f_bandit'),
     (LOOT, 0, 'do ekwipunku trafia', 'f_loot_head'), (LOOT, 0, 'złoto', 'f_gold'), (LOOT, 0, '15', 'f_fifteen'),
     (LOOT, 0, 'mikstura zdrowia', 'f_potion'),
@@ -166,6 +171,11 @@ def test_counter_reads_number_and_total_only(lib):
     u = lib.counter('GOAL_COUNT', [{'i': 0, 'type': 'VariableInt', 'as_key': '3', 'value': '3'}])
     assert fids(u) == ['f_three', 'f_of4'] and u.complete
     assert lib.counter('GOAL', []) is None
+    num = lambda v, i: {'i': i, 'type': 'VariableInt', 'as_key': v, 'value': v}
+    u = lib.counter('GOAL_PAIR', [num('3', 0), num('4', 1)])
+    assert fids(u) == ['f_three', 'f_of4'] and u.complete
+    u = lib.resolve('GOAL_PAIR', [num('3', 0), num('4', 1)])
+    assert fids(u) == ['f_three', 'f_of4'] and not u.missing
 
 
 def test_hero_variant_chosen_by_speaker(lib):
