@@ -1,0 +1,26 @@
+{
+  "_info": "E22 runda 2 (D120): nowe profile ElevenLabs Leviraxa i Delphyndry. Uwaga z odsłuchu 2026-12-05: głos Leviraxa z E21 nie pasuje, do smoka bardziej pasuje obecny głos Delphyndry (mroczniejszy, potężniejszy). Obecne głosy obu postaci zostają na koncie i w refs.json na wypadek powrotu; możliwa zamiana głosów między postaciami. Bez efektu dragon_e.",
+  "_top": [["levirax", "levirax_e", "Levirax: głos ElevenLabs z E21 (akt 1, efekt dragon_e), nie pasuje"],
+           ["levirax", "levirax", "Levirax: obecny głos w akcie 2 (klon dubbingu, OmniVoice)"],
+           ["delphyndra", "delphyndra", "Delphyndra: obecny głos (klon monologu Leviraxa z dubbingu, 3 półtony niżej, OmniVoice, D94)"]],
+  "levirax": {
+    "gender": "female",
+    "brief": "turkusowa smoczyca z wieloma rogami, poranionym pyskiem i rozwartą paszczą pełną kłów; smocza władczyni i główna przeciwniczka aktu 2, pogardliwa, wściekła",
+    "note": "ma brzmieć mroczniej i potężniej, jak gigantyczny smok (wzór: obecny głos Delphyndry)",
+    "near": ["delphyndra", "nv_q13_smok", "nara"],
+    "el": {
+      "a": "Native Polish. Female, ancient. Studio quality. Persona: colossal dragon queen, tyrant of a dragon horde, scarred and furious. Emotion: contemptuous, wrathful, cold. Enormous, dark, cavernous female voice, very low and heavy, with a deep chest rumble behind every word; slow, crushing delivery, each phrase landing like thunder from a giant throat.",
+      "b": "Native Polish. Female, ageless. Studio quality. Persona: gigantic turquoise dragoness with a gaping maw full of fangs, ruler of the skies. Emotion: scornful, menacing, barely restrained rage. Deep, dark, smoky female voice with a rasping growl and hot breath, the resonance of a huge body; slow, deliberate, predatory phrasing with sneering emphasis."
+    }
+  },
+  "delphyndra": {
+    "gender": "female",
+    "brief": "ogromna niebieska smoczyca z czterema rogami, mosiężnym goglem na oku i mechanicznym szponem; z pyska pełnego krzywych kłów kapie zielona, żrąca ślina; okrutna badaczka, która ogląda ofiary jak preparaty, zanim je zje",
+    "note": "nowy głos, wyraźnie inny niż Levirax, gdyby Levirax przejął obecny głos Delphyndry",
+    "near": ["levirax_e", "levirax", "nv_q13_smok"],
+    "el": {
+      "a": "Native Polish. Female, ageless. Studio quality. Persona: huge ancient blue dragoness and mad inventor with a brass goggle and a mechanical claw, who studies mortals like specimens before eating them. Emotion: cold clinical curiosity, cruel amusement. Low, wet, guttural female voice from deep in the throat, a slobbering hiss through crooked fangs and an animal growl under the words; slow, precise, fussy articulation.",
+      "b": "Native Polish. Female, very old. Studio quality. Persona: monstrous scholar dragon, half beast and half machine, in a lair full of strange devices. Emotion: detached, sinister, darkly amused. Dark, rough, gravelly low female voice with a rattling breath and drawn-out hissing sibilants; unhurried delivery that drops to a hiss and swells into a boom."
+    }
+  }
+}

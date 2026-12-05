@@ -14,6 +14,7 @@ gotowe audio paczki m4).
     (MCP text_to_voice: opis z JSON, tekst z PLIK, output_directory .../e22/<głos>/<litera>)
     .venv/Scripts/python -I analysis/tools/recast_e22.py score      # automat E3 (Whisper fp32, GPU), barwa wobec obsady
     .venv/Scripts/python -I analysis/tools/recast_e22.py page
+Runda 2 (Levirax i Delphyndra, voice_designs_e22_r2.json): te same kroki z `--round 2`, strona w e22_recast/r2/.
 
 Wyniki: analysis/work/compare/e22_recast/ (strona, próbki) i analysis/work/elevenlabs/audio/e22/ (podglądy).
 """
@@ -33,11 +34,16 @@ from lektor import db, paths  # noqa: E402
 paths.use('m4')
 import cast_sheet as C  # noqa: E402
 
-DESIGNS = {k: v for k, v in json.load(open(os.path.join(TOOLS, 'voice_designs_e22.json'), encoding='utf-8')).items()
-           if not k.startswith('_')}
-TOP = (('levirax', 'levirax_e', 'Levirax: wybrany głos ElevenLabs (akt 1, D116); w akcie 2 obecnie stary klon OmniVoice'),
-       ('laurel', 'laurel', None), ('ltrand', 'ltrand', None), ('veta', 'veta', None))
-OUT = os.path.join(paths.WORK, 'compare', 'e22_recast')
+ROUND = int(sys.argv[sys.argv.index('--round') + 1]) if '--round' in sys.argv else 1
+_DATA = json.load(open(os.path.join(TOOLS, 'voice_designs_e22%s.json' % ('' if ROUND == 1 else '_r%d' % ROUND)),
+                       encoding='utf-8'))
+DESIGNS = {k: v for k, v in _DATA.items() if not k.startswith('_')}
+# Karty na górze strony: (postać, głos próbek, opis); runda 2 podaje je w pliku opisów (`_top`).
+TOP = tuple(tuple(x) for x in _DATA['_top']) if '_top' in _DATA else (
+    ('levirax', 'levirax_e', 'Levirax: wybrany głos ElevenLabs (akt 1, D116); w akcie 2 obecnie stary klon OmniVoice'),
+    ('laurel', 'laurel', None), ('ltrand', 'ltrand', None), ('veta', 'veta', None))
+TITLE = {1: "E22: wybór głosów Laurel, L'trand i Veta", 2: 'E22 runda 2: wybór głosów Leviraxa i Delphyndry'}
+OUT = os.path.join(paths.WORK, 'compare', 'e22_recast', *(['r%d' % ROUND] if ROUND > 1 else []))
 EL_DIR = os.path.join(paths.WORK, 'elevenlabs', 'audio', 'e22')
 DESIGN_CHARS = (100, 1000)
 RATE = 1.0          # text_to_voice: 1 kredyt na znak tekstu podglądu (E9, E11, D78)
@@ -113,12 +119,14 @@ def score(con):
                 row['near'] = [(n, round(s, 2)) for s, n in near]
                 out[os.path.basename(p['file'])] = row
                 print(v, p['id'], {k: row[k] for k in ('cer', 'tail_cut', 'f0')}, row['near'], flush=True)
-    json.dump(out, open(os.path.join(EL_DIR, 'scores.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sp = os.path.join(EL_DIR, 'scores.json')
+    old = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else {}
+    json.dump(dict(old, **out), open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 PAGE = '''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E22: wybór głosów</title>
+<title>{title}</title>
 <style>
 :root {{ --bg:#fafaf8; --card:#fff; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e2dc; --accent:#8a3b12; --mark:#fff1e6; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#18181a; --card:#222225; --fg:#ececea; --muted:#a3a39d; --line:#34343a; --accent:#f0a46c; --mark:#3a2a1f; }} }}
@@ -156,14 +164,14 @@ textarea {{ width:100%; font:inherit; font-size:13px; margin-top:6px; padding:4p
 #out {{ display:none; width:100%; height:120px; margin-top:8px; }}
 @media (max-width:600px) {{ .card {{ grid-template-columns:1fr; }} }}
 </style></head><body>
-<header><h1>E22: wybór głosów Laurel, L'trand i Veta</h1>
+<header><h1>{title}</h1>
 <p>{intro} ({stamp}). Wybierz jednego kandydata na postać albo „bez zmian” / „żaden nie pasuje”, dopisz uwagę, potem „Kopiuj wybór” i wklej do czatu.</p>
 <div class="bar"><button class="primary" id="copy">Kopiuj wybór</button><span id="cnt" class="meta"></span></div>
 <nav>{nav}</nav>
 <textarea id="out" readonly></textarea></header>
 <main>{body}</main>
 <script>
-const KEY = 'e22-{key}';
+const KEY = 'e22-r{round}-{key}';
 let state = {{}};
 try {{ state = JSON.parse(localStorage.getItem(KEY) || '{{}}'); }} catch (e) {{}}
 function save() {{ try {{ localStorage.setItem(KEY, JSON.stringify(state)); }} catch (e) {{}} count(); }}
@@ -190,6 +198,18 @@ document.getElementById('copy').addEventListener('click', () => {{
 count();
 </script></body></html>
 '''
+
+
+def chosen_previews():
+    """Głosy z nowym profilem E22 (znacznik D120 w direction.ELEVEN_RECAST): {głos: plik podglądu}."""
+    import glob
+    from lektor import direction as D
+    out = {}
+    for v, (vid, tag) in D.ELEVEN_RECAST.items():
+        files = glob.glob(os.path.join(EL_DIR, v, '*', 'voice_design_%s_*.mp3' % vid)) if tag == 'D120' else []
+        if files:
+            out[v] = files[0]
+    return out
 
 
 def pic(voice, pics):
@@ -242,9 +262,9 @@ def page(con):
     for v, sv, label in TOP:
         d = DESIGNS.get(v, {})
         note = '<div class="note">Uwaga z odsłuchu: %s</div>' % e(d['note']) if d.get('note') else ''
-        body += ('<div class="card"><div class="pic">%s</div><div><span class="name">%s</span> <span class="meta">%s</span>'
+        body += ('<div class="card" id="v-%s"><div class="pic">%s</div><div><span class="name">%s</span> <span class="meta">%s</span>'
                  '<div class="desc">%s</div>%s%s</div></div>') % (
-            pic(v, pics), e(v), e(label or 'ElevenLabs eleven_v4, obecny profil'), e(d.get('brief') or desc.get(v, '')), note,
+            e(sv), pic(v, pics), e(sv), e(label or 'ElevenLabs eleven_v4, obecny profil'), e(d.get('brief') or desc.get(v, '')), note,
             ''.join(sample_html(sv, s, i) for i, s in enumerate(picked.get(sv, [])[:2], 1)))
     body += '<h2 id="cand">Kandydaci</h2>'
     nav += '<a href="#cand">Kandydaci</a>'
@@ -280,11 +300,12 @@ def page(con):
         body += ('<div class="pick"><label><input type="radio" name="%s" value="bez zmian"> bez zmian</label>'
                  '<label><input type="radio" name="%s" value="żaden nie pasuje"> żaden nie pasuje</label></div>'
                  '<textarea placeholder="Uwaga do postaci albo kandydata"></textarea></div></div>') % (e(v), e(v))
+    chosen = chosen_previews()
     body += '<h2 id="all">Pozostałe głosy gry: po jednym fragmencie</h2>'
     nav += '<a href="#all">Pozostałe głosy</a>'
     by_sec = {}
     for v in count:
-        if v in top_voices or v in DESIGNS or v == 'levirax':
+        if v in top_voices or v in DESIGNS or v in ('levirax', 'levirax_e'):
             continue
         by_sec.setdefault(C.section(v, refs), []).append(v)
     for sid, title in C.SECTIONS:
@@ -294,13 +315,20 @@ def page(con):
         body += '<h3>%s (%d)</h3>' % (e(title), len(vs))
         for v in vs:
             s = picked.get(v, [])[:1]
+            new = chosen.get(v)
+            if new:     # głos wybrany we wcześniejszej rundzie E22: podgląd nowego profilu zamiast starego audio
+                os.makedirs(os.path.join(OUT, 'eleven'), exist_ok=True)
+                shutil.copyfile(new, os.path.join(OUT, 'eleven', '%s_wybrany.mp3' % v))
+                smp = ('<div class="sample"><audio controls preload="none" src="eleven/%s_wybrany.mp3"></audio>'
+                       '<div class="meta">nowy profil wybrany w E22 (podgląd projektu)</div></div>') % e(v)
+            else:
+                smp = sample_html(v, s[0], 1) if s else '<div class="meta">brak audio</div>'
             body += ('<div class="card small" id="v-%s"><div class="pic">%s</div><div><span class="name">%s</span> '
-                     '<span class="meta">%s</span>%s</div></div>') % (
-                e(v), pic(v, pics), e(v), e(desc.get(v, '')), sample_html(v, s[0], 1) if s else '<div class="meta">brak audio</div>')
+                     '<span class="meta">%s</span>%s</div></div>') % (e(v), pic(v, pics), e(v), e(desc.get(v, '')), smp)
     n_prev = sum(len(g['previews']) for x in state.values() for g in x.values())
     intro = 'Kandydaci: %d podglądów ElevenLabs; pozostałe głosy z gotowego audio paczki m4' % n_prev
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(intro=intro, stamp=time.strftime('%Y-%m-%d %H:%M'), key=int(time.time()), nav=nav, body=body,
+        f.write(PAGE.format(title=TITLE[ROUND], round=ROUND, intro=intro, stamp=time.strftime('%Y-%m-%d %H:%M'), key=int(time.time()), nav=nav, body=body,
                             n_choice=n_choice))
     print('głosy: %d (pozostałe %d), podglądy: %d' % (len(count), sum(len(x) for x in by_sec.values()), n_prev))
     print(os.path.join(OUT, 'index.html'))
@@ -312,6 +340,7 @@ def main():
     ap.add_argument('out', nargs='?', help='plik dla kroku texts')
     ap.add_argument('--voices', nargs='*', default=list(DESIGNS))
     ap.add_argument('--only', nargs='*', help='litery opisów (a b c)')
+    ap.add_argument('--round', type=int, default=1, help="1: Laurel, L'trand, Veta; 2: Levirax i Delphyndra")
     a = ap.parse_args()
     con = db.connect(paths.DB)
     if a.step == 'plan':

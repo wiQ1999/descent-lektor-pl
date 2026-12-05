@@ -468,6 +468,10 @@ Kandydaci: `analysis/tools/voice_designs_e22.json` (opisy a–c), podglądy MCP 
 
 | Głos | Uwaga z odsłuchu (D115) | Opisy | Wybór |
 |---|---|---|---|
-| `laurel` | obecny sopran zbyt dziecięcy | A dojrzały, oddechowy alt; B chłodny, rezonujący mezzosopran dowódczyni; C ciepły, przydymiony mezzosopran z chrypką | czeka na QA |
-| `ltrand` | ma brzmieć jak czarnoskóra kobieta | A ciepły, pełny alt; B głęboki, aksamitny kontralt kapitan straży; C zachrypnięty, zadziorny głos młodej żołnierki | czeka na QA |
-| `veta` | chropowatsza, jak orczyca | A żwirowy kontralt z warczeniem; B bardzo niski, szorstki, przydymiony głos; C stara orczyca, chrapliwy, dudniący głos | czeka na QA |
+| `laurel` | obecny sopran zbyt dziecięcy | A dojrzały, oddechowy alt; B chłodny, rezonujący mezzosopran dowódczyni; C ciepły, przydymiony mezzosopran z chrypką | C3: ciepły, przydymiony mezzosopran z chrypką (2026-12-05), podgląd `t2vFEYisa9cPNhoK4SkH` |
+| `ltrand` | ma brzmieć jak czarnoskóra kobieta | A ciepły, pełny alt; B głęboki, aksamitny kontralt kapitan straży; C zachrypnięty, zadziorny głos młodej żołnierki | B3: głęboki, aksamitny kontralt (2026-12-05), podgląd `S0DXQ58DBTIpBF9GicbH` |
+| `veta` | chropowatsza, jak orczyca | A żwirowy kontralt z warczeniem; B bardzo niski, szorstki, przydymiony głos; C stara orczyca, chrapliwy, dudniący głos | B1: bardzo niski, szorstki, przydymiony głos (2026-12-05), podgląd `5bKSikaxf1hs3MhoRIvO` |
+
+Nowe profile na koncie: `Lektor PL - Laurel E22` (`t2vFEYisa9cPNhoK4SkH`), `Lektor PL - Ltrand E22` (`S0DXQ58DBTIpBF9GicbH`), `Lektor PL - Veta E22` (`5bKSikaxf1hs3MhoRIvO`); stare profile usunięte (D120).
+
+Levirax (2026-12-05): wybrany w E21 głos ElevenLabs nie pasuje. Do smoka bardziej pasuje głos Delphyndry (mroczniejszy, potężniejszy). Runda 2: po dwa nowe opisy ElevenLabs dla Leviraxa (a: kolosalna smocza królowa, bardzo niski, jaskiniowy głos; b: turkusowa smoczyca, przydymiony głos z warczeniem) i Delphyndry (a: szalona wynalazczyni, mokry, gardłowy głos z sykiem; b: smoczyca-uczona, pół bestia, pół maszyna, chropawy głos z grzechoczącym oddechem), bez efektu. Obecne głosy obu postaci zostają, możliwa zamiana. Wybór czeka na QA.

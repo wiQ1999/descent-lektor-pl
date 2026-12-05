@@ -1305,6 +1305,8 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
 - Serwer MCP ElevenLabs łączył się za wolno: import pakietu trwa ok. 5,4 s, ciepły start 6,6 s, zimny ok. 22 s, a aplikacja czekała 30 s przy starcie sesji razem z innymi serwerami. `.claude/settings.json` ustawia `MCP_TIMEOUT` na 90 s. Kompilacja bajtkodu (`uvx --compile-bytecode`) nie skróciła startu.
 
 **Wynik (2026-12-05):** 27 podglądów za 1983 kr. (log hooka). Automat: CER 0–0,021, bez uciętych końcówek; F0 Laurel 184–234 Hz, L'trand 182–276 Hz, Veta 135–246 Hz.
+- Wybór z odsłuchu: Laurel C3, L'trand B3, Veta B1. Stare profile (`Lektor PL - Laurel D109`, `Ltrand D109`, `Veta E14`) trwale usunięte z konta za zgodą użytkownika, nowe zapisane jako `Lektor PL - <postać> E22` (`voice_id` równy identyfikatorowi podglądu). `direction.ELEVEN_RECAST` ma je ze znacznikiem `D120`, więc kwestie tych postaci dostaną nowe id fragmentów przy budowie bazy. Referencją barwy dla automatu jest wybrany podgląd (`eleven.REF_DIR_E22`).
+- Levirax: głos ElevenLabs z E21 nie pasuje, do smoka bardziej pasuje obecny głos Delphyndry. Runda 2: po dwa nowe opisy ElevenLabs dla Leviraxa i Delphyndry (`voice_designs_e22_r2.json`, 12 podglądów za 854 kr.), bez efektu `dragon_e`. Obecne głosy obu postaci zostają na koncie i w `refs.json` na wypadek powrotu, możliwa zamiana głosów między postaciami. Strona `analysis/work/compare/e22_recast/r2/index.html`.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 

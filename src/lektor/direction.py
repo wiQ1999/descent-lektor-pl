@@ -24,8 +24,9 @@ ELEVEN_VOICES_E14 = {'magrit': '4z2ttMe9kFzyBLgroafB', 'alys': 'PzYUKC9HYBoJ4OGy
 ELEVEN_VOICES.update(ELEVEN_VOICES_E14)
 # D109: nowe profile po odsłuchu m4. Znacznik wchodzi do klucza fragmentu (build.voice_tag), więc kwestie tych
 # głosów dostają nowe id i ElevenLabs czyta je od nowa; podgląd projektu leży w elevenlabs/audio/m4_recast/<głos>.
-ELEVEN_RECAST = {'laurel': ('mNYK3E8hLlawETLY1i23', 'D109'), 'ltrand': ('mlfNLSkD2rRJuAjOiqyV', 'D109'),
-                 'ducard': ('HHaHDYNatBEDVYdzrvGp', 'D109')}
+# E22 (D120): Laurel, L'trand i Veta mają kolejne profile (wybór 2026-12-05, stare profile usunięte z konta).
+ELEVEN_RECAST = {'laurel': ('t2vFEYisa9cPNhoK4SkH', 'D120'), 'ltrand': ('S0DXQ58DBTIpBF9GicbH', 'D120'),
+                 'veta': ('5bKSikaxf1hs3MhoRIvO', 'D120'), 'ducard': ('HHaHDYNatBEDVYdzrvGp', 'D109')}
 # E21 (D115): wybrane, ale włączane przy kolejnym generowaniu (akt 2): głos -> (voice_id, znacznik, efekt finalize).
 # Włączenie: wpis do ELEVEN_RECAST i FX. Do tego czasu kwestie zostają przy obecnym głosie (6 fragmentów aktu 1).
 RECAST_LATER = {'levirax': ('FcGRaGTdqjgS5L4Rbh1J', 'D115', 'dragon_e')}     # głos L z rundy 2 ElevenLabs, wybór E z rundy 3
