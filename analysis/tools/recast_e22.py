@@ -42,7 +42,8 @@ DESIGNS = {k: v for k, v in _DATA.items() if not k.startswith('_')}
 TOP = tuple(tuple(x) for x in _DATA['_top']) if '_top' in _DATA else (
     ('levirax', 'levirax_e', 'Levirax: wybrany głos ElevenLabs (akt 1, D116); w akcie 2 obecnie stary klon OmniVoice'),
     ('laurel', 'laurel', None), ('ltrand', 'ltrand', None), ('veta', 'veta', None))
-TITLE = {1: "E22: wybór głosów Laurel, L'trand i Veta", 2: 'E22 runda 2: wybór głosów Leviraxa i Delphyndry'}
+TITLE = {1: "E22: wybór głosów Laurel, L'trand i Veta", 2: 'E22 runda 2: wybór głosów Leviraxa i Delphyndry',
+         3: 'E22 runda 3: Levirax i Delphyndra jak stary głos Delphyndry, z oddechem'}
 OUT = os.path.join(paths.WORK, 'compare', 'e22_recast', *(['r%d' % ROUND] if ROUND > 1 else []))
 EL_DIR = os.path.join(paths.WORK, 'elevenlabs', 'audio', 'e22')
 DESIGN_CHARS = (100, 1000)
@@ -117,6 +118,8 @@ def score(con):
                 row = {k: (float(r[k]) if isinstance(r[k], np.floating) else r[k]) for k in ('cer', 'tail_cut', 'cps_ratio', 'seconds') if k in r}
                 row['f0'] = round(float(np.median(voiced))) if len(voiced) else None
                 row['near'] = [(n, round(s, 2)) for s, n in near]
+                if 'delphyndra' in scorer.refs:     # runda 2–3: wzorem smoczego brzmienia jest stary głos Delphyndry
+                    row['delph'] = round(float(e @ scorer.refs['delphyndra']), 2)
                 out[os.path.basename(p['file'])] = row
                 print(v, p['id'], {k: row[k] for k in ('cer', 'tail_cut', 'f0')}, row['near'], flush=True)
     sp = os.path.join(EL_DIR, 'scores.json')
@@ -293,6 +296,8 @@ def page(con):
                     meta = 'CER %.3f%s · F0 %s Hz · najbliżej: %s' % (
                         score['cer'], ' · ucięta końcówka' if score.get('tail_cut') else '', score.get('f0') or '?',
                         ', '.join('%s %.2f' % (n.split(':')[-1], s) for n, s in score.get('near', [])))
+                    if ROUND > 1 and score.get('delph') is not None:
+                        meta += ' · barwa wobec starej Delphyndry %.2f' % score['delph']
                 body += ('<div class="opt"><label><input type="radio" name="%s" value="%s"> %s</label>'
                          '<audio controls preload="none" src="eleven/%s_%s.mp3"></audio><div class="meta">%s</div></div>') % (
                     e(v), p['id'], p['id'], e(v), p['id'], e(meta))
