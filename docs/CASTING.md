@@ -476,4 +476,6 @@ Nowe profile na koncie: `Lektor PL - Laurel E22` (`t2vFEYisa9cPNhoK4SkH`), `Lekt
 
 Levirax (2026-12-05): wybrany w E21 głos ElevenLabs nie pasuje. Do smoka bardziej pasuje głos Delphyndry (mroczniejszy, potężniejszy). Runda 2: po dwa nowe opisy ElevenLabs dla Leviraxa (a: kolosalna smocza królowa, bardzo niski, jaskiniowy głos; b: turkusowa smoczyca, przydymiony głos z warczeniem) i Delphyndry (a: szalona wynalazczyni, mokry, gardłowy głos z sykiem; b: smoczyca-uczona, pół bestia, pół maszyna, chropawy głos z grzechoczącym oddechem), bez efektu. Obecne głosy obu postaci zostają, możliwa zamiana.
 
-Runda 3 (2026-12-05): stary głos Delphyndry brzmi najciekawiej, więc opisy c i d obu postaci naśladują jego brzmienie (bardzo niski, ciemny, kobiecy, teatralna intonacja, płynne tempo) i dodają oddech (wdechy przed frazami, syczące wydechy, sapanie). Wybór czeka na QA.
+Runda 3 (2026-12-05): stary głos Delphyndry brzmi najciekawiej, więc opisy c i d obu postaci naśladują jego brzmienie (bardzo niski, ciemny, kobiecy, teatralna intonacja, płynne tempo) i dodają oddech (wdechy przed frazami, syczące wydechy, sapanie). Żaden nie pasuje.
+
+Runda 4 (2026-12-05): bez efektów. Opisy e i f: Levirax (e: aktorka dubbingowa o naturalnie bardzo niskim, zachrypniętym kontralcie; f: bardzo stara władczyni smoków, jaskiniowy, żwirowy głos z wibracją), Delphyndra (e: aktorka dubbingowa, przydymiony głos palaczki z chrypą; f: stara bestia, gardłowy, mokry, żwirowy głos). Wybór czeka na QA.

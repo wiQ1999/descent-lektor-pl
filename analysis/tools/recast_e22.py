@@ -43,7 +43,8 @@ TOP = tuple(tuple(x) for x in _DATA['_top']) if '_top' in _DATA else (
     ('levirax', 'levirax_e', 'Levirax: wybrany głos ElevenLabs (akt 1, D116); w akcie 2 obecnie stary klon OmniVoice'),
     ('laurel', 'laurel', None), ('ltrand', 'ltrand', None), ('veta', 'veta', None))
 TITLE = {1: "E22: wybór głosów Laurel, L'trand i Veta", 2: 'E22 runda 2: wybór głosów Leviraxa i Delphyndry',
-         3: 'E22 runda 3: Levirax i Delphyndra jak stary głos Delphyndry, z oddechem'}
+         3: 'E22 runda 3: Levirax i Delphyndra jak stary głos Delphyndry, z oddechem',
+         4: 'E22 runda 4: Levirax i Delphyndra, nowe profile bez efektów'}
 OUT = os.path.join(paths.WORK, 'compare', 'e22_recast', *(['r%d' % ROUND] if ROUND > 1 else []))
 EL_DIR = os.path.join(paths.WORK, 'elevenlabs', 'audio', 'e22')
 DESIGN_CHARS = (100, 1000)

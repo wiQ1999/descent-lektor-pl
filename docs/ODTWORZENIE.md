@@ -316,7 +316,7 @@ Wersja produkcyjna (E17, D107): wydanie `m4` na bazie `m3`, reguły t1 w całej 
 .venv/Scripts/python -I analysis/tools/recast_e22.py page
 ```
 
-Runda 2 i 3 (Levirax i Delphyndra, `voice_designs_e22_r2.json` i `_r3.json`): te same kroki z `--round 2` albo `--round 3`, strony `analysis/work/compare/e22_recast/r2/` i `r3/`.
+Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki z `--round N`, strony `analysis/work/compare/e22_recast/r<N>/`.
 
 - Kandydaci głosów E21 (D115): profile w `analysis/tools/voice_designs_e21.json` (nowe głosy, poprawki jakości, klony Ne'Krul i Levirax, odszumiona referencja Gilliama). Każdy kandydat czyta też kwestię z gry. Strona `analysis/work/compare/e21_recast/index.html`, wybór przejmuje `adopt` (litera A–C, `-` bez zmian):
 

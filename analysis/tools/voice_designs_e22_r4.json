@@ -1,0 +1,26 @@
+{
+  "_info": "E22 runda 4 (D120): żaden kandydat rund 2–3 nie pasuje (2026-12-05). Bez efektów modyfikujących głos. Inne podejście do opisu: zamiast fantastycznych słów (które w rundach 2–3 dawały głos wysoki albo męski) aktorka dubbingowa o naturalnie bardzo niskim, zachrypniętym głosie albo bardzo stara kobieta. Litery e i f (a–d zajęte przez rundy 2–3).",
+  "_top": [["delphyndra", "delphyndra", "Delphyndra: obecny głos, wzór brzmienia (klon monologu Leviraxa z dubbingu, 3 półtony niżej, OmniVoice, D94)"],
+           ["levirax", "levirax", "Levirax: obecny głos w akcie 2 (klon dubbingu, OmniVoice)"],
+           ["levirax", "levirax_e", "Levirax: głos ElevenLabs z E21 (akt 1, efekt dragon_e), nie pasuje"]],
+  "levirax": {
+    "gender": "female",
+    "brief": "turkusowa smoczyca z wieloma rogami, poranionym pyskiem i rozwartą paszczą pełną kłów; smocza władczyni i główna przeciwniczka aktu 2, pogardliwa, wściekła",
+    "note": "rundy 2–3 nie pasują; jak stary głos Delphyndry, bez efektów",
+    "near": ["delphyndra", "levirax", "nv_q13_smok"],
+    "el": {
+      "e": "Native Polish. Female, 55-65. Studio quality. Persona: veteran Polish dubbing actress voicing an ancient, villainous dragon queen in a fantasy film. Emotion: cold contempt, simmering anger. Naturally very low-pitched, husky contralto with heavy chest resonance and slight vocal fry, darker than an ordinary woman's voice; theatrical, wide intonation and crisp diction; fluent pace, breath audible between phrases.",
+      "f": "Native Polish. Female, 70-80. Studio quality. Persona: immeasurably old dragon sovereign speaking from a throne of stone. Emotion: imperious, contemptuous, wrathful. Deep, dark, cavernous old woman's voice in an extremely low register, gravelly and powerful, with a slow rumbling vibrato; grand, dramatic proclamations; heavy, audible breaths like bellows between sentences."
+    }
+  },
+  "delphyndra": {
+    "gender": "female",
+    "brief": "ogromna niebieska smoczyca z czterema rogami, mosiężnym goglem na oku i mechanicznym szponem; z pyska pełnego krzywych kłów kapie zielona, żrąca ślina; okrutna badaczka, która ogląda ofiary jak preparaty, zanim je zje",
+    "note": "rundy 2–3 nie pasują; jak jej stary głos, bez efektów",
+    "near": ["delphyndra", "levirax", "nv_q13_smok"],
+    "el": {
+      "e": "Native Polish. Female, 60-70. Studio quality. Persona: veteran dubbing actress voicing a monstrous, cruel dragon scientist. Emotion: amused, cold, menacing curiosity. Very low, dark, smoky contralto, a heavy smoker's voice with vocal fry and a rough, wet edge; precise, theatrical diction with sudden emphasis; audible hissing breaths.",
+      "f": "Native Polish. Female, 65-75. Studio quality. Persona: huge, ancient beast-like dragoness who drools acid and dissects her prey. Emotion: sinister glee. Deep, guttural, gravelly low female voice, thick and wet, with a constant rasp and a growl in the chest; slow-building, theatrical phrasing; wheezing inhales and hissing exhales."
+    }
+  }
+}
