@@ -1297,6 +1297,15 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
 - W okresie do 2026-12-15 log projektu podaje 59 799 kredytów, więc na kluczu zostaje ok. 20,2 tys., a na koncie 94 585.
 - Zmiana głosów zapisana na następne wydanie (Levirax w akcie 2, Laurel, L'trand, Veta) to wybór głosów i generowanie ok. 11–12,5 tys. kredytów. Mieści się w bieżącym okresie. Termin startu ustala użytkownik.
 
+### D120 · 2026-12-05 · E22: nowe profile ElevenLabs Laurel, L'trand i Veta
+**Decyzja:**
+- Wybór głosów zaczynamy przed odnowieniem limitu (polecenie użytkownika 2026-12-04). Po trzy wyraźnie różne opisy na postać z portretu z gry (D41) i uwagi z odsłuchu (D115): Laurel dojrzalsza, bez dziecięcej barwy; L'trand jako czarnoskóra kobieta; Veta chropowatsza, jak orczyca.
+- Każdy opis to jedno wywołanie MCP `text_to_voice` (3 podglądy) z najdłuższą kwestią postaci z bazy m4 jako tekstem podglądu. Szacunek 1983 kr. zatwierdzony w QA.
+- Strona wyboru pokazuje obecne głosy Levirax (wybrany `levirax_e`), Laurel, L'trand i Veta po dwa fragmenty, kandydatów z oceną automatu i po jednym fragmencie każdego pozostałego głosu gry (140).
+- Serwer MCP ElevenLabs łączył się za wolno: import pakietu trwa ok. 5,4 s, ciepły start 6,6 s, zimny ok. 22 s, a aplikacja czekała 30 s przy starcie sesji razem z innymi serwerami. `.claude/settings.json` ustawia `MCP_TIMEOUT` na 90 s. Kompilacja bajtkodu (`uvx --compile-bytecode`) nie skróciła startu.
+
+**Wynik (2026-12-05):** 27 podglądów za 1983 kr. (log hooka). Automat: CER 0–0,021, bez uciętych końcówek; F0 Laurel 184–234 Hz, L'trand 182–276 Hz, Veta 135–246 Hz.
+
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
 - Unity Audio jest wyłączone w obu buildach (`globalgamemanagers` → `AudioManager.m_DisableAudio = true`). Dźwięk gra obsługuje przez Wwise.
@@ -1342,4 +1351,4 @@ Kwestie a–u są rozstrzygnięte po porównaniu modeli (D33–D38), x i y w D30
 | – | Model dla całej gry | E7 na OmniVoice (D65); cała gra przy większym zakresie (D39) |
 | – | `VARIABLE_HERO` bez testu w grze | w sesji E5 |
 | – | Wydanie paczek w GitHub Releases | E10 (D76) |
-| – | Nowe profile ElevenLabs Laurel i L'trand, chropowatsza Veta; Levirax w akcie 2 | zaplanowane po odnowieniu limitu 2026-12-15 (D115); po D119 limit klucza mieści je już w bieżącym okresie |
+| – | Nowe profile ElevenLabs Laurel i L'trand, chropowatsza Veta; Levirax w akcie 2 | E22 (D120): kandydaci gotowi 2026-12-05, wybór w QA |

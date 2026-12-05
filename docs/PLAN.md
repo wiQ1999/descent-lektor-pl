@@ -564,9 +564,21 @@ Cel: zmiany i poprawki 60 głosów z odsłuchu zestawienia całej gry `m4_cast` 
 7. Paczka z całą grą (akt 1, akt 2 i części wspólne) jako aktualizacja (instalator pobiera tylko zmienione części), wydanie v1.1.0 (polecenie użytkownika 2026-11-25, D116). Zrobione 2026-11-27: wydanie z instalacją komendą, bez zipów ponad 2 GiB (D117).
 8. Wydanie v1.1.1: audio paczki w Opus 96 kb/s i z powrotem zipy do ręcznej instalacji (D118). Paczki gotowe i sprawdzone 2026-11-27, wydanie po zatwierdzeniu użytkownika.
 
-Poza E21 (po odnowieniu limitu ElevenLabs 2026-12-15): nowe profile Laurel (mniej dziecięcy) i L'trand (kobieta czarnoskóra) oraz chropowatsza Veta (jak u orka).
+Poza E21: nowe profile Laurel (mniej dziecięcy) i L'trand (kobieta czarnoskóra) oraz chropowatsza Veta (jak u orka) przeszły do E22.
 
 **Kryteria ukończenia:** wybrane głosy w `refs.json` i `docs/CASTING.md`, wszystkie kwestie aktu 1 i części wspólnych z pełnym audio (`release_coverage.py`), testy przechodzą, zestawienie po zmianach, paczki zbudowane, commit.
+
+## E22 · Głosy aktu 2 w ElevenLabs (D120)
+
+Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie wybranym w E21 oraz poprawki wad audio aktu 2. Limit klucza 80 tys. (D119) mieści to przed odnowieniem 2026-12-15.
+
+1. (2026-12-05) Kandydaci: 3 opisy na postać z portretu (`analysis/tools/voice_designs_e22.json`) × 3 podglądy MCP `text_to_voice` czytające kwestię postaci, ocena automatem, strona wyboru `analysis/work/compare/e22_recast/index.html` (`analysis/tools/recast_e22.py`). Na górze strony Levirax, Laurel, L'trand i Veta po dwa fragmenty, na dole po jednym fragmencie każdego głosu gry.
+2. Wybór w QA, zapis wybranych podglądów na koncie (miejsca na głosy: 29 z 30, stare profile usuwamy tylko za zgodą), wpis w `direction.ELEVEN_RECAST` i `docs/CASTING.md`.
+3. Levirax w akcie 2: `RECAST_LATER` do `ELEVEN_RECAST` i `FX`.
+4. Poprawki wad aktu 2 (Vaerix „Zaraz!”, fragment „z”, liczniki żołnierzy).
+5. Generowanie kwestii zmienionych głosów w całej grze (ok. 9,6 tys. kr. z ponownymi podejściami), ocena, `finalize`, zestawienie do odsłuchu, wydanie po zatwierdzeniu.
+
+**Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
 
 ## E12 · Katalog treści gry (później)
 

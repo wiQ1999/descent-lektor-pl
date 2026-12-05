@@ -298,6 +298,24 @@ Wersja produkcyjna (E17, D107): wydanie `m4` na bazie `m3`, reguły t1 w całej 
 .venv/Scripts/python -I analysis/tools/opus_samples.py
 ```
 
+- Kandydaci ElevenLabs E22 (D120): opisy w `analysis/tools/voice_designs_e22.json`. `texts` zapisuje teksty podglądów do pliku, podglądy robi MCP `text_to_voice` (skill `elevenlabs`, katalog `analysis/work/elevenlabs/audio/e22/<głos>/<litera>/` założony przed wywołaniem), `score` liczy automat E3 i najbliższe głosy obsady, `page` buduje `analysis/work/compare/e22_recast/index.html`:
+
+```bash
+.venv/Scripts/python -I analysis/tools/recast_e22.py plan
+```
+
+```bash
+.venv/Scripts/python -I analysis/tools/recast_e22.py texts
+```
+
+```bash
+.venv/Scripts/python -I analysis/tools/recast_e22.py score
+```
+
+```bash
+.venv/Scripts/python -I analysis/tools/recast_e22.py page
+```
+
 - Kandydaci głosów E21 (D115): profile w `analysis/tools/voice_designs_e21.json` (nowe głosy, poprawki jakości, klony Ne'Krul i Levirax, odszumiona referencja Gilliama). Każdy kandydat czyta też kwestię z gry. Strona `analysis/work/compare/e21_recast/index.html`, wybór przejmuje `adopt` (litera A–C, `-` bez zmian):
 
 ```bash

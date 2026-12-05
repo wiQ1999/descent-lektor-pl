@@ -1,0 +1,36 @@
+{
+  "_info": "E22: nowe profile ElevenLabs po odsłuchu całej gry (D115). Opisy text_to_voice według wzoru z SKILL.md, budowane z portretu postaci z gry (D41); trzy opisy na głos mają się wyraźnie różnić. Podgląd czyta jeden fragment postaci z bazy m4 (wybierany w recast_e22.py, tekst nie trafia do repo). `note` to uwaga z odsłuchu, `near` to głosy do porównania na stronie.",
+  "laurel": {
+    "gender": "female",
+    "brief": "elfka tropicielka z dredami i czerwonym malunkiem na twarzy, łuk i nóż, łuskowa zbroja; przywódczyni Strażników Dziczy, spokojna, rzeczowa",
+    "note": "obecny jasny, eteryczny sopran brzmi zbyt dziecięco: ma być dojrzała kobieta",
+    "near": ["adelynn", "ltrand", "ducard"],
+    "el": {
+      "a": "Native Polish. Female, 35-45. Studio quality. Persona: elven ranger, war-painted leader of the forest wardens, veteran tracker. Emotion: calm, watchful, steely. Low, breathy alto with an adult, grounded tone and no girlish brightness; slow, deliberate pace, quiet authority, words chosen sparingly.",
+      "b": "Native Polish. Female, 40-50. Studio quality. Persona: elven huntress and seasoned commander of wilderness scouts. Emotion: cool, focused, dryly matter-of-fact. Mature, resonant mezzo with a slightly cool, crisp edge; clipped, economical sentences, firm emphasis on orders, even pace.",
+      "c": "Native Polish. Female, 30-40. Studio quality. Persona: wild elven warden who lives in the deep forest. Emotion: composed, gently intense. Warm, smoky mezzo with a light natural rasp, grown-up and earthy; flowing, slightly lilting intonation, unhurried storyteller's pace."
+    }
+  },
+  "ltrand": {
+    "gender": "female",
+    "brief": "młoda oficerka w zbroi z mieczem na ramieniu, czarnoskóra; rzeczowa, pewna siebie, głos dowódcy",
+    "note": "ma brzmieć jak czarnoskóra kobieta",
+    "near": ["adelynn", "laurel", "ducard"],
+    "el": {
+      "a": "Native Polish. Female, 28-35. Studio quality. Persona: Black woman of African descent, confident officer of the city guard with a sword on her shoulder. Emotion: self-assured, relaxed authority, a hint of a smile. Rich, warm, full-bodied alto with deep chest resonance; steady, confident pace.",
+      "b": "Native Polish. Female, 30-38. Studio quality. Persona: Black woman, seasoned guard captain used to command. Emotion: calm, commanding, no-nonsense. Deep, velvety contralto, smooth and powerful with strong projection; measured pace, firm, rounded emphasis on key words.",
+      "c": "Native Polish. Female, 25-32. Studio quality. Persona: young Black woman, bold soldier and officer, quick-witted. Emotion: energetic, direct, a little cheeky. Husky, bold mid-low voice with a slightly gritty edge; brisk pace, lively, punchy delivery."
+    }
+  },
+  "veta": {
+    "gender": "female",
+    "brief": "orczyca z kłami, w czerwonej szacie uczonej, złote ozdoby, upięte warkocze, otwarta księga; mistrzyni runów, uczona z ironią, spokojna, trochę zmęczona",
+    "note": "chropowatszy głos, jak u orka",
+    "near": ["nara", "nv_gont", "nv_ta2_orczyca"],
+    "el": {
+      "a": "Native Polish. Female, 55-65. Studio quality. Persona: tusked orc rune mistress, university scholar. Emotion: wry, knowing, a little tired. Deep, gravelly contralto with a growling rasp and heavy chest resonance; slow lecturing pace, dry irony and knowing pauses.",
+      "b": "Native Polish. Female, 50-60. Studio quality. Persona: orc scholar of runes, sharp-tongued professor. Emotion: dryly amused, sardonic. Very low, rough, smoky voice like an old tavern singer, slightly guttural consonants; deliberate pace, sly emphasis.",
+      "c": "Native Polish. Female, 60-70. Studio quality. Persona: old orc mage and keeper of ancient books. Emotion: gruff but warm, patient. Coarse, croaky, rumbling low voice with thick, heavy articulation as if speaking past tusks; unhurried pace, gentle grumbling warmth."
+    }
+  }
+}

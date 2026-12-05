@@ -461,3 +461,13 @@ Runda 5 ElevenLabs: L z rundy 4 (opis 9) ma dobrą jakość i ton. Łączymy ją
 - D–F: A–C z basem +6 dB jak w E, bez obniżania. G: A z pełną obróbką E (−2,5 półtonu i bas), 119 Hz.
 
 **Wybór (2026-11-24): Levirax = E z rundy 3 ElevenLabs.** Głos `Lektor PL - levirax l` (`FcGRaGTdqjgS5L4Rbh1J`), model `eleven_v4`, stabilność 0,3, styl 0,3, tempo 0,75, znaczniki `[long, deep inhale] [slowly, booming]` przed kwestią i `[deep inhale]` po pierwszym zdaniu (`direction.ELEVEN_STYLE`). W `finalize` efekt `dragon_e`: 2,5 półtonu niżej razem z formantami i bas +6 dB poniżej 220 Hz (ok. 142–144 Hz). Runda 5 z głosem L z rundy 4 nie wygrała. W akcie 1 (6 kwestii Q10) głos działa od 2026-11-27 jako `levirax_e` (`direction.RECAST_PART`, D116). W akcie 2 włączamy go po odnowieniu limitu ElevenLabs (`direction.RECAST_LATER`); do tego czasu zostaje klon dubbingu OmniVoice.
+
+## E22: nowe profile ElevenLabs aktu 2 (D120)
+
+Kandydaci: `analysis/tools/voice_designs_e22.json` (opisy a–c), podglądy MCP `text_to_voice` w `analysis/work/elevenlabs/audio/e22/<głos>/<litera>/`, strona `analysis/work/compare/e22_recast/index.html` (`analysis/tools/recast_e22.py`). Kandydat to litera opisu i numer podglądu (A1–C3).
+
+| Głos | Uwaga z odsłuchu (D115) | Opisy | Wybór |
+|---|---|---|---|
+| `laurel` | obecny sopran zbyt dziecięcy | A dojrzały, oddechowy alt; B chłodny, rezonujący mezzosopran dowódczyni; C ciepły, przydymiony mezzosopran z chrypką | czeka na QA |
+| `ltrand` | ma brzmieć jak czarnoskóra kobieta | A ciepły, pełny alt; B głęboki, aksamitny kontralt kapitan straży; C zachrypnięty, zadziorny głos młodej żołnierki | czeka na QA |
+| `veta` | chropowatsza, jak orczyca | A żwirowy kontralt z warczeniem; B bardzo niski, szorstki, przydymiony głos; C stara orczyca, chrapliwy, dudniący głos | czeka na QA |
