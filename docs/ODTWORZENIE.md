@@ -371,6 +371,7 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 - Runda 13 E21: `--round 13`, profil w `analysis/tools/voice_designs_e21_r13.json`, wyniki w `analysis/work/compare/e21_recast/r13/`. `deepen` (`f0`, `formant`) obniża wysokość i formanty referencji bez wokodera fazowego (`regender` `resample`), a `dark` przytłumia górę i wzmacnia dół.
 - Runda 14 E21 (z listy E22, 2026-12-05): `--round 14`, profil w `analysis/tools/voice_designs_e21_r14.json` (nowy głos `nv_a2q8_kronikarz` bez obróbki), wyniki w `analysis/work/compare/e21_recast/r14/`.
 - Runda 15 E21: `--round 15`, te same opisy kronikarza na nowych ziarnach (`voice_designs_e21_r15.json`), wyniki w `analysis/work/compare/e21_recast/r15/`.
+- Runda 16 E21: `--round 16`, cztery kierunki brzmienia kronikarza jako osobne profile `nv_a2q8_kronikarz@<kierunek>` (akcenty i skrajne wysokości OmniVoice, bez obróbki, `voice_designs_e21_r16.json`), wyniki w `analysis/work/compare/e21_recast/r16/`.
 
 - Zmiany obsady po odsłuchu (D109): kandydaci OmniVoice (dwa opisy, dwa ziarna, wariant z obróbką) i podglądy ElevenLabs na jednej stronie `analysis/work/compare/m4_recast/index.html`. Wybór z odsłuchu przejmuje `adopt` (litera A–C, `-` bez zmian), nowe profile ElevenLabs wpisujemy do `direction.ELEVEN_RECAST`, potem `build --release m4`:
 

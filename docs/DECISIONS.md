@@ -1317,7 +1317,8 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - Pierwszy opis zamiany podał zły identyfikator podglądu F2: kolejność plików w `recast_e22.load_state` to sortowanie z wielkimi literami przed małymi. Podgląd sprawdzamy porównaniem plików ze strony.
 - Lista poprawek na następne wydanie (2026-12-05, `docs/PLAN.md` E22 pkt 4–5): do wad z D116 dochodzą „Hrm” i głos kronikarza.
   - „Hrm” model czyta dosłownie. Dotyczy 35 fragmentów: Vaerix 34, Chance 1 (Galaden żadnego). Próbki OmniVoice głosem Vaeriksa: „Hmm.”, „Khm.” i znacznik `[dissatisfaction-hnn]` (jedno ziarno znacznika dało ciszę). Wybór: „Hmm.”, najpierw jako jeden wspólny fragment na głos (`analysis/work/compare/e22_recast/hrm/`).
-  - `nv_a2q8_kronikarz` brzmi robotycznie (drżenie 0,3 i przesunięcie +1 z E21). Runda 14 `recast_e21.py`: 3 opisy OmniVoice bez obróbki × 3 ziarna, kandydaci 178–223 Hz bez wyboru; runda 15 na ziarnach 101–2969, kandydaci 155–177 Hz.
+  - `nv_a2q8_kronikarz` brzmi robotycznie (drżenie 0,3 i przesunięcie +1 z E21). Runda 14 `recast_e21.py`: 3 opisy OmniVoice bez obróbki × 3 ziarna, kandydaci 178–223 Hz bez wyboru; runda 15 na ziarnach 101–2969, kandydaci 155–177 Hz. Wszystkie 6 prawie identyczne (odsłuch).
+  - Runda 16 (wybór użytkownika: OmniVoice, nie ElevenLabs): cztery kierunki (mruczący stary tenor, ciepły baryton gawędziarza, skrzekliwy staruszek, chrapliwy włóczęga) przez akcenty (brytyjski, indyjski, amerykański, rosyjski, australijski) i skrajne wysokości, bez obróbki. Na stronę przeszło 6 kandydatów (91–223 Hz). Gdyby kronikarz przeszedł do ElevenLabs, miejsce na koncie zwolni profil „levirax l” (zgoda użytkownika).
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 

@@ -1,0 +1,91 @@
+{
+ "_info": "E22 (2026-12-05): rundy 14–15 kronikarza brzmią prawie identycznie. Runda 16: cztery kierunki brzmienia (wybór użytkownika) przez akcenty i skrajne wysokości OmniVoice, bez obróbki, po 2 kandydatów na kierunek.",
+ "nv_a2q8_kronikarz@tenor": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_a2q8_kronikarz",
+  "title": "Kronikarz 1: mruczący stary tenor",
+  "instructs": [
+   "male, elderly, high pitch, british accent",
+   "male, elderly, high pitch, indian accent"
+  ],
+  "seeds": [
+   211,
+   1009,
+   4441
+  ],
+  "picks": 2,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "rundy 14–15: wszystkie próbki prawie identyczne; tu akcent i skrajna wysokość zamiast samego wieku",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ },
+ "nv_a2q8_kronikarz@baryton": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_a2q8_kronikarz",
+  "title": "Kronikarz 2: ciepły baryton gawędziarza",
+  "instructs": [
+   "male, elderly, low pitch, british accent",
+   "male, elderly, very low pitch"
+  ],
+  "seeds": [
+   211,
+   1009,
+   4441
+  ],
+  "picks": 2,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "rundy 14–15: wszystkie próbki prawie identyczne; tu akcent i skrajna wysokość zamiast samego wieku",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ },
+ "nv_a2q8_kronikarz@skrzek": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_a2q8_kronikarz",
+  "title": "Kronikarz 3: skrzekliwy staruszek",
+  "instructs": [
+   "male, elderly, very high pitch",
+   "male, elderly, very high pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009,
+   4441
+  ],
+  "picks": 2,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "rundy 14–15: wszystkie próbki prawie identyczne; tu akcent i skrajna wysokość zamiast samego wieku",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ },
+ "nv_a2q8_kronikarz@wloczega": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_a2q8_kronikarz",
+  "title": "Kronikarz 4: chrapliwy włóczęga",
+  "instructs": [
+   "male, elderly, low pitch, russian accent",
+   "male, elderly, moderate pitch, australian accent"
+  ],
+  "seeds": [
+   211,
+   1009,
+   4441
+  ],
+  "picks": 2,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "rundy 14–15: wszystkie próbki prawie identyczne; tu akcent i skrajna wysokość zamiast samego wieku",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ }
+}
