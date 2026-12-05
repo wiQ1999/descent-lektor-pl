@@ -574,9 +574,9 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
 
 1. (2026-12-05) Kandydaci: 3 opisy na postać z portretu (`analysis/tools/voice_designs_e22.json`) × 3 podglądy MCP `text_to_voice` czytające kwestię postaci, ocena automatem, strona wyboru `analysis/work/compare/e22_recast/index.html` (`analysis/tools/recast_e22.py`). Na górze strony Levirax, Laurel, L'trand i Veta po dwa fragmenty, na dole po jednym fragmencie każdego głosu gry.
 2. Wybór w QA, zapis wybranych podglądów na koncie (miejsca na głosy: 29 z 30, stare profile usuwamy tylko za zgodą), wpis w `direction.ELEVEN_RECAST` i `docs/CASTING.md`.
-3. Levirax w akcie 2: `RECAST_LATER` do `ELEVEN_RECAST` i `FX`.
+3. Levirax i Delphyndra (rundy 2–5): zamiana głosów. Levirax w całej grze czyta stary głos Delphyndry w OmniVoice, Delphyndra profil ElevenLabs F2 (zrobione 2026-12-05, D120).
 4. Poprawki wad aktu 2 (Vaerix „Zaraz!”, fragment „z”, liczniki żołnierzy).
-5. Generowanie kwestii zmienionych głosów w całej grze (ok. 9,6 tys. kr. z ponownymi podejściami), ocena, `finalize`, zestawienie do odsłuchu, wydanie po zatwierdzeniu.
+5. Generowanie kwestii zmienionych głosów w całej grze: Laurel, L'trand, Veta i Delphyndra w ElevenLabs (18,4 tys. znaków, ok. 8,1 tys. kr., z ponownymi podejściami ok. 9,5 tys.), Levirax w OmniVoice, ocena, `finalize`, zestawienie do odsłuchu, wydanie po zatwierdzeniu.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
 

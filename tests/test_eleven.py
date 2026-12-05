@@ -32,17 +32,19 @@ class Response(io.BytesIO):
 def test_engine_mapping():
     assert D.engine('adelynn') == 'elevenlabs' and D.engine('narrator') == 'omnivoice' and D.engine('brynn') == 'omnivoice'
     assert D.take_engine(1) == 'omnivoice' and D.take_engine(D.ELEVEN_TAKE0 + 1) == 'elevenlabs'
-    # E13: 11, E14: 17 nowych (D95), D116: głos zastępczy Levirax w akcie 1
+    # E13: 11, E14: 17 nowych (D95), D120: Delphyndra w ElevenLabs (głos zastępczy Leviraxa z D116 wycofany)
     assert len(D.ELEVEN_VOICES) == 29 and len(D.ELEVEN_VOICES_E14) == 17
 
 
-def test_part_voice_only_in_prefixed_groups_of_release():
-    """D116: Levirax w akcie 1 m4 czyta głos zastępczy ElevenLabs ze stylem i efektem; akt 2 i inne wydania bez zmian."""
+def test_part_voice_only_in_prefixed_groups_of_release(monkeypatch):
+    """D116: głos zastępczy w grupach z przedrostkiem tylko w m4; D120: Levirax w całej grze czyta klon OmniVoice."""
+    assert D.part_voice('levirax', 'a1_q10', 'm4') == 'levirax' and D.engine('levirax') == 'omnivoice'
+    assert D.engine('delphyndra') == 'elevenlabs' and D.ELEVEN_RECAST['delphyndra'][1] == 'D120'
+    monkeypatch.setitem(D.RECAST_PART, 'levirax', ('a1_', 'levirax_e'))
     assert D.part_voice('levirax', 'a1_q10', 'm4') == 'levirax_e'
     assert D.part_voice('levirax', 'a2_q7', 'm4') == 'levirax' and D.part_voice('levirax', 'a1_q10', 'm3') == 'levirax'
     assert D.part_voice('narrator', 'a1_q10', 'm4') == 'narrator'
-    assert D.engine('levirax_e') == 'elevenlabs' and D.engine('levirax') == 'omnivoice'
-    assert D.FX['levirax_e'] == 'dragon_e' and D.ELEVEN_STYLE['levirax_e']['speed'] == 0.75
+    assert 'levirax_e' not in D.ELEVEN_VOICES and D.RETIRED['levirax_e']['fx'] == 'dragon_e'
 
 
 def test_jobs_split_between_engines(tmp_path):
@@ -168,7 +170,10 @@ def test_select_rejected_takes_get_retake(tmp_path, monkeypatch):
 
 
 def test_levirax_style_tags_and_settings(tmp_path, monkeypatch):
-    # E21 (D115): Levirax czyta głos ze znacznikami wdechu, wolniej i z własnymi ustawieniami
+    # E21 (D115): styl Leviraxa ze znacznikami wdechu, wolniej i z własnymi ustawieniami (wycofany w D120, RETIRED)
+    old = D.RETIRED['levirax_e']
+    monkeypatch.setitem(D.ELEVEN_STYLE, 'levirax', old['style'])
+    monkeypatch.setitem(D.RECAST_LATER, 'levirax', (old['voice_id'], old['tag'], old['fx']))
     t = eleven.tagged('levirax', 'Dość. Idźcie stąd… teraz. Już.')
     assert t == '[long, deep inhale] [slowly, booming] Dość. [deep inhale] Idźcie stąd… teraz. Już.'
     assert eleven.tagged('ronan', TEXT) == TEXT

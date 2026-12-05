@@ -167,8 +167,8 @@ def refs():
     import glob
     out = {}
     for voice, voice_id in D.ELEVEN_VOICES.items():
-        recast = sorted(glob.glob(os.path.join(REF_DIR_E22, voice, '*', 'voice_design_%s_*.mp3' % voice_id))) or             sorted(glob.glob(os.path.join(REF_DIR_RECAST, voice, 'voice_design_%s_*.mp3' % voice_id)))
-        if recast:      # D109, D120: nowy profil zamiast nagrań z oceny E11
+        recast = sorted(glob.glob(os.path.join(REF_DIR_E22, '*', '*', 'voice_design_%s_*.mp3' % voice_id))) or             sorted(glob.glob(os.path.join(REF_DIR_RECAST, voice, 'voice_design_%s_*.mp3' % voice_id)))
+        if recast:      # D109, D120: nowy profil zamiast nagrań z oceny E11 (podgląd E22 może leżeć u innej postaci)
             out[REF_PREFIX + voice] = {'wav': paths.rel(recast[0])}
             continue
         folder = os.path.join(REF_DIR, voice, D.ELEVEN_MODEL)

@@ -478,4 +478,11 @@ Levirax (2026-12-05): wybrany w E21 głos ElevenLabs nie pasuje. Do smoka bardzi
 
 Runda 3 (2026-12-05): stary głos Delphyndry brzmi najciekawiej, więc opisy c i d obu postaci naśladują jego brzmienie (bardzo niski, ciemny, kobiecy, teatralna intonacja, płynne tempo) i dodają oddech (wdechy przed frazami, syczące wydechy, sapanie). Żaden nie pasuje.
 
-Runda 4 (2026-12-05): bez efektów. Opisy e i f: Levirax (e: aktorka dubbingowa o naturalnie bardzo niskim, zachrypniętym kontralcie; f: bardzo stara władczyni smoków, jaskiniowy, żwirowy głos z wibracją), Delphyndra (e: aktorka dubbingowa, przydymiony głos palaczki z chrypą; f: stara bestia, gardłowy, mokry, żwirowy głos). Wybór czeka na QA.
+Runda 4 (2026-12-05): bez efektów. Opisy e i f: Levirax (e: aktorka dubbingowa o naturalnie bardzo niskim, zachrypniętym kontralcie; f: bardzo stara władczyni smoków, jaskiniowy, żwirowy głos z wibracją), Delphyndra (e: aktorka dubbingowa, przydymiony głos palaczki z chrypą; f: stara bestia, gardłowy, mokry, żwirowy głos).
+
+Zamiana (2026-12-05, po odsłuchu próbek rundy 5):
+
+| Głos | Silnik | Źródło | Zapas do powrotu |
+|---|---|---|---|
+| `levirax` | OmniVoice | stary głos Delphyndry: klon monologu Leviraxa z polskiego dubbingu, tempo 0,85, 3 półtony niżej, instrukcja „female” (D94) | `levirax_dub` w `refs.json` (dawny klon dubbingu), profil ElevenLabs `levirax l` z E21 (`direction.RETIRED`) |
+| `delphyndra` | ElevenLabs `eleven_v4` | podgląd F2 opisu f rundy 4 Leviraxa: bardzo stara smocza władczyni, niski, żwirowy głos; `Lektor PL - Delphyndra E22` (`WAYosTB1zQn4EFKyeZbF`) | referencja `delphyndra` w `refs.json` (stary klon OmniVoice) |

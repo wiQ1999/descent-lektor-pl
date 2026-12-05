@@ -25,16 +25,23 @@ ELEVEN_VOICES.update(ELEVEN_VOICES_E14)
 # D109: nowe profile po odsłuchu m4. Znacznik wchodzi do klucza fragmentu (build.voice_tag), więc kwestie tych
 # głosów dostają nowe id i ElevenLabs czyta je od nowa; podgląd projektu leży w elevenlabs/audio/m4_recast/<głos>.
 # E22 (D120): Laurel, L'trand i Veta mają kolejne profile (wybór 2026-12-05, stare profile usunięte z konta).
+# Delphyndra dostaje profil Levirax F2 z rundy 4 („Lektor PL - Delphyndra E22”), a jej klon OmniVoice czyta
+# teraz Leviraxa (refs.json: levirax = dawna referencja delphyndra, dawny klon dubbingu Leviraxa jako levirax_dub).
 ELEVEN_RECAST = {'laurel': ('t2vFEYisa9cPNhoK4SkH', 'D120'), 'ltrand': ('S0DXQ58DBTIpBF9GicbH', 'D120'),
-                 'veta': ('5bKSikaxf1hs3MhoRIvO', 'D120'), 'ducard': ('HHaHDYNatBEDVYdzrvGp', 'D109')}
-# E21 (D115): wybrane, ale włączane przy kolejnym generowaniu (akt 2): głos -> (voice_id, znacznik, efekt finalize).
-# Włączenie: wpis do ELEVEN_RECAST i FX. Do tego czasu kwestie zostają przy obecnym głosie (6 fragmentów aktu 1).
-RECAST_LATER = {'levirax': ('FcGRaGTdqjgS5L4Rbh1J', 'D115', 'dragon_e')}     # głos L z rundy 2 ElevenLabs, wybór E z rundy 3
+                 'veta': ('5bKSikaxf1hs3MhoRIvO', 'D120'), 'delphyndra': ('WAYosTB1zQn4EFKyeZbF', 'D120'),
+                 'ducard': ('HHaHDYNatBEDVYdzrvGp', 'D109')}
+# E21 (D115): wybrane, ale włączane przy kolejnym generowaniu: głos -> (voice_id, znacznik, efekt finalize).
+# Włączenie: wpis do ELEVEN_RECAST i FX. Do tego czasu kwestie zostają przy obecnym głosie.
+RECAST_LATER = {}
 ELEVEN_VOICES.update({v: vid for v, (vid, _) in ELEVEN_RECAST.items()})
 # E21 (D115): sposób czytania głosu w ElevenLabs: ustawienia głosu, tempo i znaczniki audio eleven_v4 przed kwestią
 # (lead) i po pierwszym zdaniu (breath). Znaczniki idą tylko do API; ocena porównuje mowę z tekstem fragmentu.
-ELEVEN_STYLE = {'levirax': {'stability': 0.3, 'style': 0.3, 'speed': 0.75,
-                            'lead': '[long, deep inhale] [slowly, booming]', 'breath': '[deep inhale]'}}
+ELEVEN_STYLE = {}
+# E22 (D120): głos Leviraxa z E21 wycofany (nie pasuje do smoka). Zapis do ewentualnego powrotu: profil zostaje na
+# koncie, wpis wraca do RECAST_LATER, ELEVEN_STYLE i RECAST_PART ('a1_', 'levirax_e').
+RETIRED = {'levirax_e': {'voice_id': 'FcGRaGTdqjgS5L4Rbh1J', 'tag': 'D115', 'fx': 'dragon_e',
+                         'style': {'stability': 0.3, 'style': 0.3, 'speed': 0.75,
+                                   'lead': '[long, deep inhale] [slowly, booming]', 'breath': '[deep inhale]'}}}
 ELEVEN_TAKE0 = 100      # podejścia ElevenLabs mają numery od 101; podejścia OmniVoice tych głosów zostają jako zapas
 
 # E21 (D115): efekt na audio głosu (lektor.effects), wypalany przez finalize w pliku końcowym; wybór z odsłuchu.
@@ -42,7 +49,7 @@ FX = {'kathryn': 'ghost_c2', 'nv_q13_smok': 'ghost_c2', 'nv_baelziffar': 'ghost_
 
 # E21 (D116): wybór z RECAST_LATER włączony już teraz w części gry. Kwestie grup o przedrostku czyta głos zastępczy
 # (silnik ElevenLabs, styl i efekt wybranego głosu); reszta zostaje przy obecnym głosie do kolejnego generowania.
-RECAST_PART = {'levirax': ('a1_', 'levirax_e')}     # akt 1 (Q10); akt 2 po odnowieniu limitu ElevenLabs
+RECAST_PART = {}     # E22 (D120): bez głosu zastępczego; Levirax w całej grze czyta klon OmniVoice
 RECAST_PART_RELEASES = ('m4',)
 for _voice, (_prefix, _alias) in RECAST_PART.items():
     ELEVEN_VOICES[_alias] = RECAST_LATER[_voice][0]
