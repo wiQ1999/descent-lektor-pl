@@ -45,6 +45,7 @@ def test_pronounce_spells_name_phonetically():
     assert pronounce('Kehli i kehli, KEHLI oraz Kehlik.') == 'Keli i keli, KELI oraz Kelik.'
     assert pronounce('Bez zmian: Akehli.') == 'Bez zmian: Akehli.'
     assert pronounce('Warrick, u Warricka, WARRICK.') == 'Łorik, u Łorika, ŁORIK.'
+    assert pronounce('Mógli, mógliby, wymógli.') == 'Mogli, mogliby, wymógli.'      # E22: literówka gry
 
 
 def test_number_words():

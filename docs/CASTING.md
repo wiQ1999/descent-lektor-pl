@@ -277,7 +277,7 @@ Runda 1 (2026-11-21), 17 głosów przyjętych. Smok-duch z Q13 dostaje w `finali
 |---|---|---|---:|---|
 | `nv_a2q11_medyk` | A | `male, young adult, moderate pitch` | 53 | 6,36 s, SHA `39d8111c` |
 | `nv_a2q8_bibliotekarka` | C | `female, middle-aged, moderate pitch` | 7 | 9,48 s, SHA `432bd498` |
-| `nv_a2q8_kronikarz` | B | `male, middle-aged, high pitch, tremor 0.3, shift +1` | 7 | 10,68 s, SHA `ac9daacc` |
+| `nv_a2q8_kronikarz` | B | `male, middle-aged, high pitch, tremor 0.3, shift +1` (w E22 zastąpiony, brzmiał robotycznie) | 7 | 10,68 s, SHA `ac9daacc` |
 | `nv_crayleth` | C | `female, middle-aged, low pitch` | 29 | 9,04 s, SHA `e3d5419e` |
 | `nv_gorzae` | C | `female, middle-aged, low pitch` | 29 | 8,52 s, SHA `5b688317` |
 | `nv_orban` | A | `male, middle-aged, high pitch` | 7 | 8,36 s, SHA `34eebd8f` |
@@ -486,3 +486,5 @@ Zamiana (2026-12-05, po odsłuchu próbek rundy 5):
 |---|---|---|---|
 | `levirax` | OmniVoice | stary głos Delphyndry: klon monologu Leviraxa z polskiego dubbingu, tempo 0,85, 3 półtony niżej, instrukcja „female” (D94) | `levirax_dub` w `refs.json` (dawny klon dubbingu), profil ElevenLabs `levirax l` z E21 (`direction.RETIRED`) |
 | `delphyndra` | ElevenLabs `eleven_v4` | podgląd F2 opisu f rundy 4 Leviraxa: bardzo stara smocza władczyni, niski, żwirowy głos; `Lektor PL - Delphyndra E22` (`WAYosTB1zQn4EFKyeZbF`) | referencja `delphyndra` w `refs.json` (stary klon OmniVoice) |
+
+Kronikarz (`nv_a2q8_kronikarz`, 2026-12-05): głos z E21 brzmiał robotycznie. Rundy 14–15 `recast_e21.py` (same opisy wieku i wysokości) dały 6 prawie identycznych próbek. W rundzie 16 cztery kierunki brzmienia przez akcenty i skrajne wysokości; wybór B z kierunku „ciepły baryton gawędziarza”: `male, elderly, low pitch, british accent`, ziarno 211, 105 Hz, referencja 8,07 s, SHA `bb12dcf9`. Klon bez opisu akcentu przeczytał wszystkie 11 kwestii bez błędów automatu. Dawny głos zostaje w `refs.json` jako `nv_a2q8_kronikarz_e21`.

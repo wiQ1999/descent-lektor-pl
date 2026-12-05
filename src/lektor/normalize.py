@@ -353,7 +353,8 @@ def _icons(text):
 
 
 PHONETIC = ((r'(?<!\w)KEHL', 'KEL'), (r'(?<!\w)([Kk])ehl', r'\1el'),          # D70
-            (r'(?<!\w)WARRICK', 'ŁORIK'), (r'(?<!\w)Warrick', 'Łorik'))        # D109: wymowa angielska, z odmianą
+            (r'(?<!\w)WARRICK', 'ŁORIK'), (r'(?<!\w)Warrick', 'Łorik'),       # D109: wymowa angielska, z odmianą
+            (r'(?<!\w)([Mm])ógli', r'\1ogli'))        # E22: literówka w polskim tekście gry, model czytał „mohli”
 
 
 def pronounce(text):
