@@ -1,0 +1,26 @@
+{
+ "_info": "E22 (2026-12-05): runda 15 kronikarza, te same opisy co w rundzie 14 na nowych, rozrzuconych ziarnach (prośba użytkownika o kolejne 3 warianty).",
+ "nv_a2q8_kronikarz": {
+  "g": "male",
+  "kind": "new",
+  "instructs": [
+   "male, elderly, moderate pitch",
+   "male, elderly, low pitch",
+   "male, elderly, high pitch"
+  ],
+  "seeds": [
+   101,
+   457,
+   883,
+   1531,
+   2969
+  ],
+  "picks": 3,
+  "fx": [],
+  "text": "He, he, za moich czasów przemierzyłem pół świata z jednym kijem i kubkiem herbaty. Siadajcie, opowiem wam.",
+  "note": "runda 14: kandydaci A–C bez wyboru, prośba o kolejne 3 warianty z innymi ziarnami; obecny głos (E21) robotyczny",
+  "near": [
+   "nv_a2q8_bibliotekarka"
+  ]
+ }
+}
