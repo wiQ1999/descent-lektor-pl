@@ -16,6 +16,8 @@ PUNCT_ONLY = re.compile(r'^[\s.,;:!?…–\-„”"«»()]*$')
 COUNT = re.compile(r'^/(\d+)')     # „({0}/4)”: licznik postępu, czytany „… z czterech”
 LEAD_PUNCT = re.compile(r'^[.,;:!?…]+\s*')
 NUMBER_VALUES = range(0, 21)
+# E22: „Znaleziono {0} z {1} wskazówek” → „dwie z pięciu wskazówek”: rodzaj rzeczownika licznika
+COUNTER_NOUNS = {'wskazów': 'f'}
 
 
 def split_sentences(text, min_len=40, max_len=LONG):
@@ -69,11 +71,38 @@ def template_pieces(raw, arg_types=()):
             types = arg_types[max(arg, 0):][:1]
             out.append({'kind': 'slot', 'arg': arg, 'type': types[0] if types else None,
                         'prev': prev.group(1) if prev else None, 'noun': None})
+    mark_counters(out)
     return out
 
 
-def number_value_text(value, prev=None, noun=None):
-    """Tekst luki liczbowej: liczba w formie zgodnej z przyimkiem przed luką i rzeczownikiem po niej."""
+def counter_gender(text):
+    """Rodzaj pierwszego znanego rzeczownika w tekście po liczniku („dostępnych wskazówek” → 'f')."""
+    for word in re.findall(r'\w+', text or '')[:3]:
+        g = N.noun_gender(word) or next((v for k, v in COUNTER_NOUNS.items() if word.lower().startswith(k)), None)
+        if g:
+            return g
+    return None
+
+
+def mark_counters(pieces):
+    """E22: „{a} z {b} rzeczownik”: a w bierniku, b w dopełniaczu, w rodzaju rzeczownika („dwie z dwóch wskazówek”)."""
+    for i in range(len(pieces) - 2):
+        a, mid, b = pieces[i:i + 3]
+        if not (a['kind'] == b['kind'] == 'slot' and a['type'] == b['type'] == 'VariableInt'
+                and mid['kind'] == 'text' and mid['text'].strip().lower() == 'z'):
+            continue
+        after = pieces[i + 3]['text'] if i + 3 < len(pieces) and pieces[i + 3]['kind'] == 'text' else ''
+        gender = counter_gender(b.get('noun') or after)
+        if gender:
+            a['form'], b['form'] = ('acc', gender), ('gen', gender)
+
+
+def number_value_text(value, prev=None, noun=None, form=None):
+    """Tekst luki liczbowej: liczba w formie zgodnej z przyimkiem przed luką i rzeczownikiem po niej.
+    form: (przypadek, rodzaj) licznika „{a} z {b}” (mark_counters)."""
+    if form and not noun:
+        case, gender = form
+        return 'zera' if int(value) == 0 and case == 'gen' else N.cardinal(int(value), case, gender)
     if not noun:
         return N.cardinal(int(value))
     head = (prev + ' ') if prev else ''

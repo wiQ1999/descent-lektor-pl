@@ -54,3 +54,15 @@ def test_split_pieces_interjections():
     assert speeds == {'Hmm.': D.SPEED_MIN, 'Hmm?': D.SPEED_MIN, 'Zaraz!': 1.0}
     assert split_pieces([('text', 'galaden', 'Zaraz! Idę.')], 'm4')[0] == [('text', 'galaden', 'Zaraz! Idę.')]
     assert split_pieces(parts, 'm3') == (parts, {})
+
+
+def test_drop_repeat():
+    """E22: wartość luki nie powtarza słów sprzed luki („Zadanie poboczne: Zadanie poboczne: Nieudane.”)."""
+    from lektor.build import drop_repeat
+    assert drop_repeat('Ostatnie zadanie: Zdobądźcie szkatułę. Zadanie poboczne:', 'Zadanie poboczne: Nieudane.') == 'Nieudane.'
+    assert drop_repeat('Zakrwawiony', 'Zakrwawiony bandyta') == 'bandyta'
+    assert drop_repeat('Zakrwawiony', 'Berserker') == 'Berserker'
+    assert drop_repeat('Fiolka rozbija się u stóp Ne Krul.', 'Ne Krul') == 'Ne Krul'
+    assert drop_repeat('Zadanie poboczne:', 'Zadanie poboczne:') == 'Zadanie poboczne:'
+    assert drop_repeat('Atakuje', 'i ktoś') == 'i ktoś'
+    assert drop_repeat('Zaktualizowano zadanie:', 'Zadanie poboczne: Nieudane.') == 'Zadanie poboczne: Nieudane.'

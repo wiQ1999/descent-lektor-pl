@@ -81,3 +81,14 @@ def test_progress_counter_and_punctuation_tail():
     out = S.template_pieces('{0} ma „{1}”.', ['VariableString', 'VariableString'])
     assert out[-1]['kind'] == 'slot' and out[-1]['tail'] == '”.'
     assert S.choice_parts('„Idziemy dalej”.')[1] == ''
+
+
+def test_counter_agreement():
+    """E22: „Znaleziono {0} z {1} wskazówek” → „dwie z dwóch wskazówek”."""
+    out = S.template_pieces('Znaleziono {0} z {1} dostępnych wskazówek.', ['VariableInt', 'VariableInt'])
+    a, b = [p for p in out if p['kind'] == 'slot']
+    assert (a['form'], b['form']) == (('acc', 'f'), ('gen', 'f'))
+    assert [S.number_value_text(v, None, None, a['form']) for v in (0, 1, 2, 5)] == ['zero', 'jedną', 'dwie', 'pięć']
+    assert [S.number_value_text(v, 'z', None, b['form']) for v in (0, 1, 2, 5)] == ['zera', 'jednej', 'dwóch', 'pięciu']
+    plain = S.template_pieces('Zadaj {0} ran i {1} wrogom.', ['VariableInt', 'VariableInt'])
+    assert all('form' not in p for p in plain)

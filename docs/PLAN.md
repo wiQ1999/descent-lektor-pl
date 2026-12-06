@@ -585,6 +585,11 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
    - ElevenLabs: Laurel (120 fragmentów), L'trand (25), Veta (51), Delphyndra (16): 18,4 tys. znaków, ok. 8,1 tys. kr., z ponownymi podejściami ok. 9,5 tys.
    - OmniVoice: Levirax (31, cała gra, także akt 1 dotąd w `levirax_e`), `nv_a2q8_kronikarz` (11), fragmenty „Hrm” (wariant A: 2 fragmenty, wariant B: 35), Vaerix „Zaraz!”, liczniki `a2_q11`, fragment z „z” po zmianie `build`.
    - Przebieg: `build --release m4`, `generate`, `eleven`, `evaluate`, `select`, do trzech rund ponownych podejść, odrzucone w odsłuchu do `audio/m4/rejected.json`, `finalize`, `release_coverage.py`, zestawienie do odsłuchu (`cast_sheet.py`), paczki `bundle --parts`, wydanie po zatwierdzeniu.
+   - Zrobione 2026-12-06: 340 fragmentów, ElevenLabs 8386 kr., pełne pokrycie całej gry (D120).
+6. Poprawki po odsłuchu (2026-12-06, D120):
+   - licznik wskazówek Q8 z odmianą („dwie z dwóch wskazówek”) i wartość luki bez powtórzonego „Zadanie poboczne”: 23 fragmenty narratora (zrobione w kodzie);
+   - Vaerix `61f290f87115b52a` („…i zmarli są…”): przeciągnięte „sąą…”, wariant zapisu z odsłuchu próbek (`analysis/work/compare/e22_recast/vaerix_sa/`);
+   - potem paczki i wydanie.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
 

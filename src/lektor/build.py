@@ -168,10 +168,29 @@ def speech_parts(r, release='m1'):
     return [('text', r['voice'], chunk) for chunk in S.split_long(norm)]
 
 
+def drop_repeat(before, text):
+    """E22: wartość luki bez słów, którymi kończy się tekst przed nią: „Zadanie poboczne: {0}” z wartością
+    „Zadanie poboczne: Nieudane.” daje „Nieudane.”. Po końcu zdania nic nie ucinamy (nowe zdanie z nazwą),
+    a po powtórzeniu musi stać ta sama interpunkcja co na końcu tekstu przed luką."""
+    if not before or not text or before.rstrip()[-1:] in '.!?…':
+        return text
+    tail = [w.lower() for w in re.findall(r'\w+', before)]
+    head = re.findall(r'\w+', text)
+    for n in range(min(len(tail), len(head)), 0, -1):
+        if [w.lower() for w in head[:n]] == tail[-n:] and (n > 1 or len(head[0]) > 3):
+            m = re.match(r'^\W*(?:\w+\W+){%d}\w+(\W*)' % (n - 1), text)
+            # ta sama interpunkcja po powtórzeniu: „poboczne:” i „poboczne:”, ale nie „zadanie:” i „Zadanie poboczne”
+            if m.group(1).strip() != re.search(r'(\W*)$', before).group(1).strip():
+                continue
+            rest = text[m.end():]
+            return rest if re.search(r'\w', rest) else text
+    return text
+
+
 def value_texts(slot, arg, line_key, values, terms, lines):
     """{wartość: tekst albo None} dla luki. None: wartość to klucz kwestii z bazy, companion odtwarza jej audio."""
     if slot['type'] == 'VariableInt':
-        return {str(v): S.number_value_text(v, slot['prev'], slot['noun']) for v in S.NUMBER_VALUES}
+        return {str(v): S.number_value_text(v, slot['prev'], slot['noun'], slot.get('form')) for v in S.NUMBER_VALUES}
     out = {}
     for k in scope.slot_keys(slot['type'], arg, line_key, values):
         if k in lines:
@@ -293,6 +312,7 @@ def build(path=None, release='m1', only=None):
         # Wartości luk są krótkie i wspólne dla wielu kwestii: jedno tempo (D34 dla krótkiego fragmentu).
         value_speed = None if r['speed'] is None else D.SPEED_MIN
         parts, split_speed = split_pieces(line_parts(r, base), release)
+        before = None       # E22: tekst przed luką (drop_repeat)
         carry = None        # E22: jednoliterowy przyimek przed luką liczbową czytany razem z jej wartością („z pięciu”)
         for idx, (kind, voice, data) in enumerate(parts):
             voice = D.part_voice(voice, r['group'], release)     # D116: głos zastępczy w części gry
@@ -309,6 +329,8 @@ def build(path=None, release='m1', only=None):
                 if carry:
                     texts = {v: t if t is None else '%s %s' % (carry, t) for v, t in texts.items()}
                     carry = None
+                if release in D.SPLIT_RELEASES:
+                    texts = {v: t if t is None else drop_repeat(before, t) for v, t in texts.items()}
                 for value, text in texts.items():
                     speed = piece_speed(r, voice, text, release) if voice == 'narrator' else value_speed
                     fid = None if text is None else frag(voice, text, speed, 'value')
@@ -320,6 +342,7 @@ def build(path=None, release='m1', only=None):
                 carry = data.strip()      # sam „z” dawał ciszę we wszystkich podejściach (E22)
                 seg.update(text=None, pause_after=0.0)
             elif re.search(r'\w', data):
+                before = data
                 speed = split_speed.get(data) or piece_speed(r, voice, data, release)
                 seg.update(text=data, fragment=frag(voice, data, speed, kind))
             else:

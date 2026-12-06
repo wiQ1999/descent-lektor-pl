@@ -4,24 +4,24 @@ Wygenerowano przez `python -I -m lektor audio-report`. Model `omnivoice-08be0b4-
 
 ## Czas generowania
 
-Podejść: **23288** (1865458 znaków, 2470.0 min audio). Czas GPU: **94.8 h**, czyli **0.183 s na znak** i RTF 2.30 (mediana RTF podejść 2.50). Szczyt VRAM: 3.11 GB.
+Podejść: **23535** (1876268 znaków, 2485.3 min audio). Czas GPU: **95.6 h**, czyli **0.183 s na znak** i RTF 2.31 (mediana RTF podejść 2.51). Szczyt VRAM: 3.11 GB.
 
 | znaki fragmentu | podejścia | średnio s | s na znak |
 |---|---|---|---|
-| 0–29 | 5177 | 9.4 | 0.538 |
-| 30–79 | 8259 | 11.8 | 0.223 |
-| 80–159 | 7221 | 17.8 | 0.158 |
-| 160– | 2631 | 25.4 | 0.127 |
+| 0–29 | 5310 | 9.3 | 0.540 |
+| 30–79 | 8327 | 11.8 | 0.223 |
+| 80–159 | 7256 | 17.8 | 0.158 |
+| 160– | 2642 | 25.4 | 0.127 |
 
-Z T1 przejęte 6429 fragmentów bez generowania.
+Z T1 przejęte 6428 fragmentów bez generowania.
 
-Na znak nowego tekstu (z podejściami bohaterów i ponownymi): 0.295 s. Cała gra (D02, ok. 1.43 mln znaków) w tych samych proporcjach: ok. **117 h** GPU (D39; przed przyspieszeniami ok. 610 h na jedno podejście).
+Na znak nowego tekstu (z podejściami bohaterów i ponownymi): 0.297 s. Cała gra (D02, ok. 1.43 mln znaków) w tych samych proporcjach: ok. **118 h** GPU (D39; przed przyspieszeniami ok. 610 h na jedno podejście).
 
 ## Automat (D38)
 
-Fragmentów: **19428**. Z ponownym podejściem: 780. Bez zaakceptowanego podejścia po ponownym: **152** (koncowka 84, cer 72, tempo 12, barwa 11, zgubiony_fragment 3, cisza 2).
+Fragmentów: **19476**. Z ponownym podejściem: 776. Bez zaakceptowanego podejścia po ponownym: **144** (koncowka 84, cer 65, barwa 12, tempo 12, zgubiony_fragment 3, cisza 1).
 
-Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozostałe 1656 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
+Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17821** z 19476. Pozostałe 1655 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
 
 | głos | fragmenty | podejścia ocenione | CER wybranych (mediana) | barwa (mediana) | odrzucone |
 |---|---|---|---|---|---|
@@ -33,8 +33,8 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozo
 | bruli | 77 | 33 | 0.000 | 0.948 | 1 |
 | brynn | 1081 | 1877 | 0.000 | 0.919 | 10 |
 | button | 62 | 67 | 0.000 | 0.935 | 1 |
-| chance | 809 | 1535 | 0.000 | 0.903 | 6 |
-| delphyndra | 16 | 19 | 0.000 | 0.954 | 0 |
+| chance | 809 | 1538 | 0.000 | 0.903 | 6 |
+| delphyndra | 16 | 35 | 0.000 | 0.938 | 0 |
 | drys | 17 | 21 | 0.000 | 0.898 | 1 |
 | ducard | 46 | 50 | 0.000 | 0.926 | 1 |
 | flint | 24 | 14 | 0.000 | 0.942 | 0 |
@@ -47,16 +47,15 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozo
 | herbie | 18 | 5 | 0.000 | 0.946 | 0 |
 | kathryn | 57 | 51 | 0.000 | 0.922 | 2 |
 | kehli | 945 | 1670 | 0.000 | 0.901 | 3 |
-| laurel | 120 | 191 | 0.000 | 0.924 | 2 |
-| levirax | 25 | 26 | 0.000 | 0.934 | 0 |
-| levirax_e | 6 | 6 | 0.016 | 0.889 | 0 |
-| ltrand | 25 | 26 | 0.000 | 0.917 | 0 |
+| laurel | 120 | 319 | 0.000 | 0.944 | 1 |
+| levirax | 31 | 62 | 0.000 | 0.943 | 0 |
+| ltrand | 25 | 53 | 0.000 | 0.923 | 0 |
 | magrit | 164 | 144 | 0.000 | 0.933 | 3 |
 | meza | 21 | 21 | 0.000 | 0.941 | 0 |
 | mok | 30 | 23 | 0.000 | 0.950 | 0 |
 | morant | 48 | 50 | 0.000 | 0.926 | 0 |
 | nara | 34 | 36 | 0.000 | 0.950 | 0 |
-| narrator | 11457 | 8457 | 0.000 | 0.926 | 70 |
+| narrator | 11500 | 8531 | 0.000 | 0.926 | 66 |
 | navoth | 37 | 39 | 0.000 | 0.903 | 0 |
 | nekrul | 23 | 93 | 0.000 | 0.890 | 9 |
 | nv_a2q11_medyk | 1 | 1 | 0.000 | 0.893 | 0 |
@@ -72,7 +71,7 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozo
 | nv_a2q5_lowczyni | 1 | 1 | 0.017 | 0.914 | 0 |
 | nv_a2q7_wygnaniec | 1 | 1 | 0.000 | 0.927 | 0 |
 | nv_a2q8_bibliotekarka | 10 | 10 | 0.000 | 0.919 | 0 |
-| nv_a2q8_kronikarz | 11 | 11 | 0.000 | 0.865 | 0 |
+| nv_a2q8_kronikarz | 11 | 22 | 0.000 | 0.947 | 0 |
 | nv_a2q8_ogrodniczka | 18 | 22 | 0.000 | 0.928 | 0 |
 | nv_a2q8_zamiatacz | 10 | 10 | 0.000 | 0.951 | 0 |
 | nv_baelziffar | 14 | 33 | 0.000 | 0.927 | 0 |
@@ -164,8 +163,8 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozo
 | ronan | 74 | 77 | 0.000 | 0.938 | 3 |
 | syrus | 1043 | 1958 | 0.000 | 0.928 | 4 |
 | trevalyn | 40 | 45 | 0.005 | 0.945 | 0 |
-| vaerix | 889 | 3224 | 0.000 | 0.898 | 15 |
-| veta | 51 | 55 | 0.000 | 0.930 | 1 |
+| vaerix | 894 | 3347 | 0.000 | 0.898 | 11 |
+| veta | 51 | 114 | 0.000 | 0.939 | 2 |
 | vraskhar | 59 | 65 | 0.000 | 0.929 | 0 |
 | waiqar | 23 | 25 | 0.000 | 0.953 | 0 |
 | xenith | 27 | 26 | 0.000 | 0.902 | 0 |
@@ -173,4 +172,4 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17772** z 19428. Pozo
 
 ## Pokrycie M4
 
-Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13733 / 13925 (98.6%)**. Wartości luk z zaakceptowanym audio: 55056 / 58032.
+Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13772 / 13925 (98.9%)**. Wartości luk z zaakceptowanym audio: 55056 / 58032.

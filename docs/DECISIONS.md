@@ -1324,7 +1324,15 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - `build.split_pieces` i `direction.SPLIT_RULES` wydzielają wtrącenia w osobne kawałki o stałym tempie, więc na głos powstaje jeden wspólny fragment. „Hrm” czytamy jako „Hmm.” (pytające „Hmm?”), co daje 4 fragmenty: Vaerix i Chance po „Hmm.” i „Hmm?”, zamiast 35 kwestii z „Hrm” czytanych dosłownie. „Zaraz!” na początku kwestii Vaeriksa idzie osobno w tempie 1,0.
   - Jednoliterowy przyimek albo spójnik przed luką liczbową (`{0} z {1}`, `{0} i {1}`) nie ma własnego fragmentu: czyta go wartość luki („z pięciu”), a companion w samym liczniku celu czyta też drugą lukę. Sam „z” dawał ciszę w 19 kwestiach Q8 aktu 2.
   - `normalize`: licznik z rzeczownikiem w nawiasie „(0/5 żołnierzy)” czytamy „(zero z pięciu żołnierzy)”, jak pozostałe liczniki.
-  - Próbna budowa bazy m4: zmienia się 357 fragmentów, ElevenLabs Laurel 120, L'trand 25, Veta 51, Delphyndra 16 (18 371 znaków); OmniVoice Vaerix 40, Levirax 31, narrator 45, kronikarz 11, Chance 1. Bazy m4 jeszcze nie przebudowaliśmy: to pierwszy krok generowania.
+  - Próbna budowa bazy m4: zmienia się 340 fragmentów (wcześniej podane 357 to błąd sumy), ElevenLabs Laurel 120, L'trand 25, Veta 51, Delphyndra 16 (18 371 znaków); OmniVoice Vaerix 40, Levirax 31, narrator 45, kronikarz 11, Chance 1.
+- Generowanie (2026-12-06, zgoda użytkownika na ok. 9,5 tys. kr.): `REL=m4 ELEVEN=1 ASR_FP32=1 ROUNDS=3 MAX_CREDITS=68992 bash analysis/tools/e14_run.sh` (budżet 11,4 tys. kr. ponad dotychczasowe podejścia m4). Baza przed zmianą: `analysis/work/lektor/m4_przed_e22.sqlite`. Wszystkie wcześniejsze podejścia z bazy były ocenione, więc ocena objęła tylko nowe fragmenty.
+  - Wynik: 340 fragmentów z wyborem, rundy ponownych podejść 16, 8 i 6 fragmentów, ElevenLabs 8386 kr. Pokrycie całej gry 13 925 z 13 925 kwestii. Automat zostawił uwagi przy 5 fragmentach (barwa nowych profili wobec podglądu, „z zero”, końcówka Vaeriksa z wielokropkiem).
+  - Odsłuch 32 kwestii złożonych jak w grze: `analysis/work/compare/e22_recast/odsluch/index.html`.
+- Poprawki po odsłuchu (2026-12-06):
+  - Licznik „{a} z {b} rzeczownik” (`segment.mark_counters`): a w bierniku, b w dopełniaczu, w rodzaju rzeczownika („Znaleziono dwie z dwóch wskazówek”, „jedną z pięciu”, „z zera”). Rodzaj z `normalize.noun_gender` albo `segment.COUNTER_NOUNS`. Dotyczy 19 kwestii Q8 aktu 2.
+  - Wartość luki nie powtarza słów, którymi kończy się tekst przed nią, gdy stoi po nich ta sama interpunkcja (`build.drop_repeat`): „Zadanie poboczne: {0}” z wartością „Zadanie poboczne: Nieudane.” czyta „Nieudane.”, a „Zakrwawiony {0}” z „Zakrwawiony bandyta” czyta „bandyta”. „Zaktualizowano zadanie: {0}” zostaje bez zmian. Przegląd całej gry: 10 kwestii z „Zadanie poboczne” i 1 z „Zakrwawiony”; pozostałe trafienia to nazwy po końcu zdania.
+  - Kronikarz `A2Q08_RECORDER_INTERACT_SAFE`: zmienna `{0}` na początku to klucz kwestii `A2Q08_RECORDER_PREVIEW_SAFE`, którą companion odtwarza z własnym audio. W grze nie ma braku, brak dotyczył tylko strony odsłuchu.
+  - Zmiana daje 23 nowe fragmenty narratora w OmniVoice.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
