@@ -90,7 +90,11 @@ VOICE_SPEED = {'vaerix': 1.2}
 # dosłownie (wybór z odsłuchu: „Hmm.”, pytające „Hmm?”), a „Zaraz!” Vaerix gubił na początku krótkiej kwestii.
 SPLIT_RELEASES = ('m4',)
 SPLIT_RULES = ((r'(?i)(?<!\w)hrm+(?!\w)[.!?…,]*', 'Hmm.', None, SPEED_MIN),
-               (r'^Zaraz!', 'Zaraz!', ('vaerix',), 1.0))
+               (r'^Zaraz!', 'Zaraz!', ('vaerix',), 1.0),
+               # E22 (D120): przeciągnięte, wyciszane „są…” wymaga wolniejszego tempa (po VOICE_SPEED 1,0)
+               (r'Mgły dryfują i zmarli są…', 'Mgły dryfują i zmarli są…', ('vaerix',), round(1 / 1.2, 4)))
+# E22 (D120): fragmenty bez przycinania ciszy w finalize, gdy wybrzmiewająca końcówka jest częścią kwestii
+NO_TRIM_TEXTS = {'Mgły dryfują i zmarli są…'}
 
 
 def voice_speed(voice, speed, release):

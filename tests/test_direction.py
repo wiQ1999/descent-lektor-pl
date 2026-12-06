@@ -54,6 +54,10 @@ def test_split_pieces_interjections():
     assert speeds == {'Hmm.': D.SPEED_MIN, 'Hmm?': D.SPEED_MIN, 'Zaraz!': 1.0}
     assert split_pieces([('text', 'galaden', 'Zaraz! Idę.')], 'm4')[0] == [('text', 'galaden', 'Zaraz! Idę.')]
     assert split_pieces(parts, 'm3') == (parts, {})
+    # przeciągnięte „są…” Vaeriksa w tempie 1,0 po mnożniku głosu (D120)
+    out, speeds = split_pieces([('text', 'vaerix', 'Hrm. Mgły dryfują i zmarli są…')], 'm4')
+    assert [p[2] for p in out] == ['Hmm.', 'Mgły dryfują i zmarli są…']
+    assert D.voice_speed('vaerix', speeds['Mgły dryfują i zmarli są…'], 'm4') == 1.0
 
 
 def test_drop_repeat():

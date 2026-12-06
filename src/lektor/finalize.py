@@ -48,6 +48,10 @@ def finalize():
     frags, rates = {}, set()
     mp = os.path.join(paths.AUDIO, 'manifest.json')
     old = json.load(open(mp, encoding='utf-8'))['fragments'] if os.path.exists(mp) else {}
+    no_trim = set()
+    if D.NO_TRIM_TEXTS and os.path.exists(paths.DB):
+        con = db.connect(paths.DB)
+        no_trim = {r[0] for r in con.execute('SELECT id, text FROM fragments') if r[1] in D.NO_TRIM_TEXTS}
     for fid, c in sorted(choice.items()):
         prev = old.get(fid)
         prev_file = prev and os.path.join(paths.AUDIO, prev['file'])
@@ -59,7 +63,8 @@ def finalize():
             continue
         y, sr = sf.read(take_path(fid, c['take']), dtype='float32')
         rates.add(sr)
-        y, loud = level(effects.apply(trim(y, sr), sr, fx), sr)     # efekt głosu przed wyrównaniem (E21, D115)
+        y = y if fid in no_trim else trim(y, sr)     # E22: wybrzmiewająca końcówka bez przycinania (NO_TRIM_TEXTS)
+        y, loud = level(effects.apply(y, sr, fx), sr)     # efekt głosu przed wyrównaniem (E21, D115)
         sf.write(os.path.join(out_dir, fid + '.wav'), y, sr, subtype='PCM_16')
         frags[fid] = {'file': 'final/%s.wav' % fid, 'seconds': round(len(y) / sr, 3), 'take': c['take'],
                       'voice': c['voice'], 'speed': c['speed'], 'source_lufs': loud, 'problems': c['problems'],

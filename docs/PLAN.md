@@ -588,7 +588,8 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
    - Zrobione 2026-12-06: 340 fragmentów, ElevenLabs 8386 kr., pełne pokrycie całej gry (D120).
 6. Poprawki po odsłuchu (2026-12-06, D120):
    - licznik wskazówek Q8 z odmianą („dwie z dwóch wskazówek”) i wartość luki bez powtórzonego „Zadanie poboczne”: 23 fragmenty narratora (zrobione w kodzie);
-   - Vaerix `61f290f87115b52a` („…i zmarli są…”): przeciągnięte „sąą…”, wariant zapisu z odsłuchu próbek (`analysis/work/compare/e22_recast/vaerix_sa/`);
+   - Vaerix „…i zmarli są…”: przeciągnięta końcówka w tempie 1,0, bez przycinania (zrobione, fragment `211aac420d9e0da8`);
+   - zapis wielokropka „...” zamiast „…” w OmniVoice: próbki sześciu głosów, decyzja po odsłuchu (`analysis/work/compare/e22_recast/kropki/`);
    - potem paczki i wydanie.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
