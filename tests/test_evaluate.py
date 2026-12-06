@@ -107,3 +107,16 @@ def test_text_checks_without_asr_pass():
     e = {'speech_s': 2.0, 'chars': 14, 'voice': 'narrator', 'take': 1, 'sim': None, 'cps_ratio': 1.0,
          'end_rms': 0.0, 'end_gap': 1.0, 'pause': 0.1, **E.text_checks('Idziemy dalej.', None)}
     assert E.problems(e, {}) == []
+
+
+def test_ellipsis_last_word():
+    """E22: ostatnie słowo przed wielokropkiem musi być słyszalne i przeciągnięte (ELLIPSIS_MIN_S)."""
+    text = 'Za późno. Wydaje mi się, że…'
+    assert E.ends_with_ellipsis(text) and E.ends_with_ellipsis('Po prostu...') and not E.ends_with_ellipsis('Koniec.')
+    cut = [{'text': ' się,', 'timestamp': (2.46, 2.64)}, {'text': ' że', 'timestamp': (2.64, 2.74)}]
+    lost = [{'text': ' mi', 'timestamp': (2.16, 2.44)}, {'text': ' się...', 'timestamp': (2.44, 2.66)}]
+    good = [{'text': ' się,', 'timestamp': (2.46, 2.64)}, {'text': ' że...', 'timestamp': (2.64, 3.2)}]
+    assert E.last_word_s(cut, text) == 0.1 and E.last_word_s(lost, text) == 0.0 and E.last_word_s(good, text) == 0.56
+    med = {'narrator': 0.8}
+    assert E.problems(evals(last_word_s=0.1), med) == ['wielokropek']
+    assert E.problems(evals(last_word_s=0.56), med) == []

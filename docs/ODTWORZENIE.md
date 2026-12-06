@@ -391,6 +391,12 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 .venv/Scripts/python -I analysis/tools/recast_m4.py adopt nv_x=A nv_y=-
 ```
 
+- Kwestie zakończone wielokropkiem (E22, D120): `evaluate` mierzy czas ostatniego słowa (znaczniki słów Whispera) i przy krótszym niż `ELLIPSIS_MIN_S` daje uwagę `wielokropek`, a `select` zleca ponowne podejście wolniej. Starsze podejścia sprawdza skrypt (`--dry-run` tylko raport, bez niego dopisuje pomiar do `evals.jsonl`; potem `select` i `generate --retake`):
+
+```bash
+.venv/Scripts/python -I analysis/tools/ellipsis_check.py --release m4 --engine omnivoice [--chosen] [--dry-run] [--report plik.json]
+```
+
 ## 7. Plugin i paczka
 
 ```bash

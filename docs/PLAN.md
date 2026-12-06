@@ -590,6 +590,7 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
    - licznik wskazówek Q8 z odmianą („dwie z dwóch wskazówek”) i wartość luki bez powtórzonego „Zadanie poboczne”: 23 fragmenty narratora (zrobione w kodzie);
    - Vaerix „…i zmarli są…”: przeciągnięta końcówka w tempie 1,0, bez przycinania (zrobione, fragment `211aac420d9e0da8`);
    - zapis wielokropka „...” zamiast „…” w OmniVoice: próbki sześciu głosów, decyzja po odsłuchu (`analysis/work/compare/e22_recast/kropki/`);
+   - kontrola wielokropka w `evaluate` i `analysis/tools/ellipsis_check.py`: urwane ostatnie słowo daje ponowne podejście (10 z 301 wybranych podejść m4);
    - potem paczki i wydanie.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.

@@ -39,6 +39,26 @@ RETAKE_SLOWER = 0.1     # ucięta końcówka: ponowne podejście wolniej (D34)
 END_RMS, END_GAP = 0.08, 0.11   # mowa urwana przy końcu pliku (speech_end)
 MAX_PAUSE = 1.2         # pauza w środku kwestii (s); na podejściach M2 najdłuższa zdrowa ma ok. 1 s
 RETAKES = 3             # tyle ponownych podejść, zanim fragment trafi na listę odsłuchu (D38, E7)
+# E22 (D120): kwestia zakończona wielokropkiem ma przeciągnięte ostatnie słowo. Urwane „że…” Syrusa trwało 0,10 s,
+# poprawne „z…” Chance 0,64 s (znaczniki czasu słów Whispera).
+ELLIPSIS_MIN_S = 0.25
+
+
+def ends_with_ellipsis(text):
+    return text.rstrip().endswith(('…', '...'))
+
+
+def last_word_s(chunks, text):
+    """Czas ostatniego słowa tekstu w transkrypcji ze znacznikami słów (s); 0.0, gdy Whisper go nie słyszy."""
+    ref = words(text)
+    if not ref or not chunks:
+        return 0.0
+    last = chunks[-1]
+    hyp = words(last['text'])
+    start, end = last.get('timestamp') or (None, None)
+    if not hyp or start is None or end is None or not (similar(ref[-1], hyp[-1]) or hyp[-1].endswith(ref[-1])):
+        return 0.0
+    return round(end - start, 2)
 
 
 def words(s):
@@ -198,7 +218,16 @@ class Scorer:
         out['sim'] = round(float(self.embed(y) @ ref), 3) if speech >= 1.5 and ref is not None else None
         out['end_rms'], out['end_gap'] = speech_end(y)
         out['pause'] = longest_pause(y)
+        if self.asr is not None and ends_with_ellipsis(text) and speech >= MIN_SPEECH_S:
+            out['last_word_s'] = self.last_word(y, text)
         return out
+
+    def last_word(self, y, text):
+        """E22: czas ostatniego słowa kwestii z wielokropkiem (drugi przebieg Whispera ze znacznikami słów)."""
+        long_form = {'return_timestamps': 'word'}
+        o = self.asr({'raw': y, 'sampling_rate': 16000}, generate_kwargs={'language': 'polish', 'task': 'transcribe'},
+                     **long_form)
+        return last_word_s(o.get('chunks', []), text)
 
 
 def ref_key(voice, engine):
@@ -286,6 +315,8 @@ def problems(e, sim_median):
         out.append('tempo')
     if e.get('pause', 0) > MAX_PAUSE:
         out.append('pauza')
+    if e.get('last_word_s') is not None and e['last_word_s'] < ELLIPSIS_MIN_S:
+        out.append('wielokropek')       # E22: urwane albo zgubione ostatnie słowo przed wielokropkiem
     return out
 
 
@@ -337,7 +368,7 @@ def select():
                        'asr': best.get('asr') is not None}
         if best['problems'] and own_engine(best) and len(es) < takes_for(best['voice']) + RETAKES:
             speed = best['speed']
-            if 'koncowka' in best['problems']:     # wolniej, ale nie szybciej niż głos ze stylem wolniejszym od 0,9
+            if {'koncowka', 'wielokropek'} & set(best['problems']):     # wolniej, ale nie szybciej niż głos ze stylem wolniejszym od 0,9
                 s = speed or 1.0
                 speed = round(max(min(0.9, s), s - RETAKE_SLOWER), 2)
             retake[fid] = [max(e['take'] for e in es) + 1, speed]
