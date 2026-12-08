@@ -986,5 +986,140 @@
    "instruct": "female, middle-aged, low pitch",
    "style_text": "Ach, bohaterowie. Jakie to urocze. Moi żołnierze dawno nie mieli tak zabawnego przeciwnika."
   }
+ },
+ "nv_nazgesh": {
+  "groups": "e22_values (D120)",
+  "brief": "smocza hybryda Nazgesh, przywódca wyznawców Levirax w walce; władczy, warczący okrzyk",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, middle-aged, very low pitch",
+   "style_text": "Na kolana przed smoczą krwią! Kto stanie przeciw nam, spłonie razem ze swoim miastem."
+  }
+ },
+ "nv_q2_krasnolud_ranny": {
+  "groups": "e22_values (D120)",
+  "brief": "krasnolud uratowany w Q2, ledwo przytomny; słaby, wdzięczny",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, elderly, low pitch",
+   "style_text": "Ech… dajcie mi chwilę, bracie. Kości mam całe, ale głowa wciąż mi się kręci."
+  }
+ },
+ "nv_q2_krasnolud_ksiegi": {
+  "groups": "e22_values (D120)",
+  "brief": "krasnolud uratowany w Q2, zbiera rozsypane księgi; zaskoczony, zaaferowany",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, middle-aged, moderate pitch",
+   "style_text": "Ostrożnie z tymi tomami! Trzy pokolenia kronik, a wy je depczecie jak siano."
+  }
+ },
+ "nv_ta_staruszka": {
+  "groups": "e22_values (D120)",
+  "brief": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona",
+  "gender": "female",
+  "omni": {
+   "instruct": "female, elderly, moderate pitch",
+   "style_text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie."
+  }
+ },
+ "nv_ta_szlachcic": {
+  "groups": "e22_values (D120)",
+  "brief": "okradziony szlachcic; krzyk za złodziejem, potem wdzięczny",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, middle-aged, high pitch",
+   "style_text": "Łapać go! Mój wóz, moje skrzynie! Straż, gdzie jest straż, kiedy jej potrzeba?!"
+  }
+ },
+ "nv_ta_gnom_gniewny": {
+  "groups": "e22_values (D120)",
+  "brief": "gnom w tłumie, oskarża krasnoluda o kradzież; wściekły, piskliwy",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, elderly, high pitch",
+   "style_text": "Nie udawaj niewiniątka, brodaczu! Ja wszystko widzę, mam oczy jak sokół!"
+  }
+ },
+ "nv_ta_gnomka": {
+  "groups": "e22_values (D120)",
+  "brief": "gnomka kuglarka, gra w trzy kubki; zawiedziona, zadziorna",
+  "gender": "female",
+  "omni": {
+   "instruct": "female, young adult, high pitch",
+   "style_text": "No dobrze, wygraliście uczciwie. Ale następnym razem kubki będą moje, zobaczycie!"
+  }
+ },
+ "nv_ta_elfka": {
+  "groups": "e22_values (D120)",
+  "brief": "stara elfka łuczniczka odpoczywająca pod drzewem; ciepła, figlarna, senna",
+  "gender": "female",
+  "omni": {
+   "instruct": "female, elderly, low pitch",
+   "style_text": "Za moich czasów strzała leciała prosto, a łucznik spał spokojnie. Teraz już tylko to drugie."
+  }
+ },
+ "nv_ta2_weteran": {
+  "groups": "e22_values (D120)",
+  "brief": "strażnik na drodze, pamięta Krainę Mgieł; poważny, życzliwy",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, elderly, low pitch",
+   "style_text": "Widziałem, jak mgła połyka całe wioski. Dobrze, że ktoś jeszcze o tym pamięta."
+  }
+ },
+ "nv_ta2_jezdziec": {
+  "groups": "e22_values (D120)",
+  "brief": "jeździec Wolnych Miast w patrolu; rześki, uprzejmy, służbowy",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, young adult, moderate pitch",
+   "style_text": "Patrol z Wolnych Miast, zatrzymaliśmy się tylko na chwilę. Droga przed wami jest czysta."
+  }
+ },
+ "nv_ta2_gnomka_kupcowa": {
+  "groups": "e22_values (D120)",
+  "brief": "gnomka z kupieckiej grupy w drodze do Riverwatch; radosna, wdzięczna",
+  "gender": "female",
+  "omni": {
+   "instruct": "female, middle-aged, high pitch",
+   "style_text": "Ach, jak dobrze trafić na uczynnych ludzi! Bierzcie śmiało, wozy i tak pękają w szwach."
+  }
+ },
+ "nv_ta2_straznik_dziczy": {
+  "groups": "e22_values (D120)",
+  "brief": "Strażnik Dziczy po skróceniu męki zwierzęcia; spokojny, rzeczowy",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, middle-aged, low pitch",
+   "style_text": "Las zabiera i las oddaje. Dziękuję, że skróciliście cierpienie tego stworzenia."
+  }
+ },
+ "nv_ta2_zolnierz_harriet": {
+  "groups": "e22_values (D120)",
+  "brief": "żołnierz z prezentem od baronessy Harriet; prosty, życzliwy",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, young adult, low pitch",
+   "style_text": "Rozkaz to rozkaz, a ten akurat wykonuję z przyjemnością. Proszę, to dla was."
+  }
+ },
+ "nv_ta2_kurier_pryor": {
+  "groups": "e22_values (D120)",
+  "brief": "kurier baronessy Pryor; uroczysty, potem posępny po jej śmierci",
+  "gender": "male",
+  "omni": {
+   "instruct": "male, middle-aged, moderate pitch",
+   "style_text": "Służyłem jej wiernie przez dwadzieścia lat. Wypiję za nią, póki mam jeszcze czym."
+  }
+ },
+ "nv_ta2_elfka_aymhelin": {
+  "groups": "e22_values (D120)",
+  "brief": "elfka z Aymhelin, łowczyni sług wroga; chłodna, zdystansowana",
+  "gender": "female",
+  "omni": {
+   "instruct": "female, young adult, low pitch",
+   "style_text": "Nie zatrzymujcie się tu długo. W tych lasach poluje się dziś na coś więcej niż zwierzynę."
+  }
  }
 }

@@ -241,6 +241,34 @@ def split_voices(records, release):
     return out
 
 
+VALUE_KEY_TYPES = ('LocalizationKey', 'VariableString', 'ListOfKeys')
+
+
+def value_lines(records, terms, values, release):
+    """E22 (D120): wartość luki (klucz z tekstem gry) z wypowiedzią postaci jako osobna kwestia narratora, którą
+    split_voices dzieli na głosy jak okno narratora. Luka dostaje wtedy klucz zamiast fragmentu, a companion odtwarza
+    audio tej kwestii (jak cel misji w luce). Bez tego cała wartość szła jednym głosem kwestii: narracja w ustach
+    postaci, wypowiedzi bohaterów i postaci pobocznych głosem narratora."""
+    if not scope.t1_rules(release):
+        return []
+    overrides = speakers.load_overrides(release=release)
+    known = {r['key'] for r in records}
+    out = {}
+    for r in records:
+        if not r['tts'] or not scope.t1_rules(release, r['group']):
+            continue
+        for a in r['args']:
+            if a.get('type') not in VALUE_KEY_TYPES:
+                continue
+            for k in scope.slot_keys(a['type'], a, r['key'], values):
+                if k in known or k in out or not terms.get(k, {}).get('text'):
+                    continue
+                text = clean_markup(SPRITE.sub('', terms[k]['text'])).strip()
+                if k in overrides or speakers.parts(k, text, {}, ()):
+                    out[k] = dict(r, key=k, text_raw=text, args=[], hero_variant=[], voice='narrator', split=None)
+    return [r for r in out.values() if speakers.parts(r['key'], r['text_raw'], overrides, ())]
+
+
 def split_pieces(parts, release):
     """E22: wtrącenia z direction.SPLIT_RULES jako osobne kawałki tekstu. Zwraca (części, {tekst kawałka: tempo});
     kawałki bez liter (myślnik, wielokropek) odpadają."""
@@ -291,6 +319,7 @@ def build(path=None, release='m1', only=None):
     if scope.t1_rules(release):      # E16 (D101): okno zdolności w oknie ataku
         records += abilities.records(game, terms, {r['key'] for r in records})
     records = split_voices(records, release)
+    records += split_voices(value_lines(records, terms, values, release), release)
     lines = {r['key'] for r in records if r['tts']}
     refs = load_refs()
     fragments, segments, slot_values, entities = {}, [], {}, {}

@@ -101,6 +101,7 @@ Paczka testowa Q1–Q2 (E16, D101): `--release t1`, baza `t1.sqlite`, audio `aud
 
 Wersja produkcyjna (E17, D107): `--release m4`, baza `m4.sqlite`, audio `audio/m4/`, zakres `m3` (`paths.BASE`), reguły t1 w całej grze (`scope.T1_RULES`, `ONE_TEMPO`).
 - Mówcy w oknach narratora: `src/lektor/data/speakers_prod.json` z `analysis/tools/speakers_freeze.py` (propozycja automatu + `analysis/work/out/prod/corrections.txt` + wybory t1). Przegląd: `speakers_digest.py`.
+- Wartość luki z mową postaci (klucz z tekstem gry, np. wariant zależny od bohatera) jest osobną kwestią dzieloną na głosy (`build.value_lines`, D120); głosy w `src/lektor/data/speakers_values.json`, a `{"units": [...]}` daje głos każdego zdania, gdy gra nie oddzieliła mowy od narracji półpauzą (`speakers.units`).
 - Mówcy bez imienia (`nv_*`, 99) mają własne głosy OmniVoice: 19 z t1 i 80 z profili postaci (`omni` w `analysis/tools/voice_designs_prod.json`), projekt i wybór automatem `analysis/tools/new_voices_prod.py design|choose|adopt`.
 - `generate` przejmuje wybory z t1 i m3 (tylko silnik głosu w m4) i nieocenione podejścia OmniVoice z m3 (`paths.ADOPT`, `synth.adopt`).
 - Pierwsza paczka m4 obejmuje akt 1 i części wspólne (D108, `ACTS="1 3" ASR_FP32=1`). Test w grze: `docs/E17_M4_TEST1.md`. Zestawienie głosów do odsłuchu: `analysis/tools/cast_sheet.py` (`analysis/work/compare/m4_cast/index.html`, domyślnie cała gra; akt 2 z podejść bez oceny automatu, znacznik głosów zmienionych w D109).

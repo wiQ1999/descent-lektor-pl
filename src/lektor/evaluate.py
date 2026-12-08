@@ -13,6 +13,7 @@ udział w wyborze tylko wtedy, gdy fragment nie ma jeszcze żadnego podejścia E
 import json
 import os
 import re
+import statistics
 import sys
 import unicodedata
 
@@ -42,23 +43,134 @@ RETAKES = 3             # tyle ponownych podejść, zanim fragment trafi na list
 # E22 (D120): kwestia zakończona wielokropkiem ma przeciągnięte ostatnie słowo. Urwane „że…” Syrusa trwało 0,10 s,
 # poprawne „z…” Chance 0,64 s (znaczniki czasu słów Whispera).
 ELLIPSIS_MIN_S = 0.25
+# Wzór wielokropka to podejścia ElevenLabs (34 wybrane, odsłuch: wzorowe). Ostatnie słowo:
+# - jest przeciągnięte: czas na literę wobec mediany pozostałych słów kwestii najmniej 0,92 (mediana 1,58); próg 0,95
+#   po odsłuchu (narrator z 0,90 brzmiał na pośpieszny), więc jedno podejście ElevenLabs (0,92) ma uwagę tylko w raporcie;
+# - cichnie: druga połowa słowa głośniejsza od pierwszej o ponad 3 dB w 1 z 34 (OmniVoice: 35 z 456);
+# - kończy frazę: Whisper stawia po nim kropkę albo wielokropek, nie przecinek, pytajnik ani nic (OmniVoice: 22% podejść).
+ELLIPSIS_MIN_STRETCH = 0.95
+ELLIPSIS_MAX_RISE_DB = 3.0
+# Wielokropek w środku kwestii: Whisper zamyka słowo przed nim dopiero na początku następnego, więc pauza wchodzi w czas
+# słowa i wystarcza samo rozciągnięcie. ElevenLabs (51 wielokropków w 60 kwestiach): 5. centyl 0,95, mediana 1,5;
+# poniżej 0,9 tylko 2. OmniVoice (127 w 140 kwestiach): mediana 1,24, poniżej 0,9 13.
+ELLIPSIS_MID_MIN_STRETCH = 0.9
 
 
 def ends_with_ellipsis(text):
     return text.rstrip().endswith(('…', '...'))
 
 
+def has_mid_ellipsis(text):
+    return bool(re.search(r'(…|\.\.\.)(?!\s*$)', text.rstrip()))
+
+
 def last_word_s(chunks, text):
-    """Czas ostatniego słowa tekstu w transkrypcji ze znacznikami słów (s); 0.0, gdy Whisper go nie słyszy."""
+    """Czas ostatniego słowa tekstu w transkrypcji ze znacznikami słów (s). 0.0, gdy Whisper go nie słyszy (ostatnie
+    usłyszane to przedostatnie słowo tekstu) albo słyszy po nim dodatkowe słowo. Słowo zapisane inaczej (imię:
+    „Drys” jako „Drajs”) liczy się jako ostatnie."""
     ref = words(text)
     if not ref or not chunks:
         return 0.0
     last = chunks[-1]
     hyp = words(last['text'])
     start, end = last.get('timestamp') or (None, None)
-    if not hyp or start is None or end is None or not (similar(ref[-1], hyp[-1]) or hyp[-1].endswith(ref[-1])):
+    if not hyp or start is None or end is None:
         return 0.0
+    if not (similar(ref[-1], hyp[-1]) or hyp[-1].endswith(ref[-1])):
+        before = words(chunks[-2]['text']) if len(chunks) > 1 else []
+        if len(ref) > 1 and similar(ref[-2], hyp[-1]) or before and similar(ref[-1], before[-1]):
+            return 0.0
     return round(end - start, 2)
+
+
+def last_word_stretch(chunks, text):
+    """Stosunek czasu na literę ostatniego słowa do mediany słów od trzech liter przed nim; None, gdy brak danych."""
+    if not last_word_s(chunks, text):
+        return None
+    rates = []
+    for c in chunks[:-1]:
+        n = sum(len(w) for w in words(c['text']))
+        start, end = c.get('timestamp') or (None, None)
+        if n >= 3 and start is not None and end is not None and end > start:
+            rates.append((end - start) / n)
+    if len(rates) < 2:
+        return None
+    n = len(words(text)[-1])        # litery słowa z tekstu: Whisper dopisuje końcówkę słowa urwanego w tekście
+    return round(last_word_s(chunks, text) / n / statistics.median(rates), 2)
+
+
+def end_tone(chunks, text):
+    """Interpunkcja Whispera po ostatnim słowie, gdy nie brzmi jak zawieszenie głosu: ',' albo '' (fraza urwana
+    w pół), '?' albo '!' (tekst ich przed wielokropkiem nie ma). None: kropka, wielokropek albo brak danych."""
+    if not chunks or not last_word_s(chunks, text):
+        return None
+    t = chunks[-1]['text'].strip()
+    if t.endswith(('...', '…', '.')):
+        return None
+    p = t[-1] if t and not t[-1].isalnum() else ''
+    before = re.sub(r'(…|\.\.\.)\s*$', '', text.rstrip())[-1:]
+    return None if p and p in '?!' and before and before in '?!' else p
+
+
+def last_word_rise(y, chunks, text, sr=16000):
+    """O ile dB druga połowa ostatniego słowa jest głośniejsza od pierwszej (zawieszony głos cichnie); None bez danych."""
+    import numpy as np
+    if not last_word_s(chunks, text):
+        return None
+    a, b = (int(x * sr) for x in chunks[-1]['timestamp'])
+    w = np.asarray(y[a:min(b, len(y))], dtype=np.float64)
+    if len(w) < 0.04 * sr:
+        return None
+    h = len(w) // 2
+    db = [20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9) for x in (w[:h], w[h:])]
+    return round(float(db[1] - db[0]), 1)
+
+
+def mid_ellipses(chunks, text):
+    """Wielokropki w środku kwestii: rozciągnięcie słowa przed każdym (jak w last_word_stretch; czas słowa obejmuje
+    pauzę po nim, bo Whisper zamyka je na początku następnego). Słowa tekstu i Whispera wyrównane po pisowni; słowo
+    bez odpowiednika pomija się."""
+    import difflib
+    ref, marks = [], []
+    for tok in re.findall(r'\S+', text.rstrip()):
+        ws = words(tok)
+        if ws:
+            ref += ws
+            marks += [False] * (len(ws) - 1) + [bool(re.search(r'…|\.\.\.', tok))]
+    if marks:
+        marks[-1] = False                       # wielokropek na końcu mierzy last_word_s
+    hyp, spans = [], []
+    for c in chunks:
+        start, end = c.get('timestamp') or (None, None)
+        for w in words(c['text']):
+            hyp.append(w); spans.append((start, end))
+    rates = [(e - s) / len(w) for w, (s, e) in zip(hyp, spans) if len(w) >= 3 and s is not None and e is not None and e > s]
+    if len(rates) < 3:
+        return []
+    med, out = statistics.median(rates), []
+    for blk in difflib.SequenceMatcher(None, ref, hyp, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            i, j = blk.a + k, blk.b + k
+            s, e = spans[j]
+            if marks[i] and s is not None and e is not None and e > s:
+                out.append(round((e - s) / len(ref[i]) / med, 2))
+    return out
+
+
+def ellipsis_faults(e):
+    """Powody uwagi 'wielokropek' z pomiarów ostatniego słowa (pusta lista: zawieszenie jak w ElevenLabs)."""
+    out = []
+    if e.get('last_word_s') is not None and e['last_word_s'] < ELLIPSIS_MIN_S:
+        out.append('urwane')
+    if e.get('last_word_stretch') is not None and e['last_word_stretch'] < ELLIPSIS_MIN_STRETCH:
+        out.append('pospiech')
+    if e.get('last_word_tone') is not None:
+        out.append('intonacja')
+    if e.get('last_word_rise') is not None and e['last_word_rise'] > ELLIPSIS_MAX_RISE_DB:
+        out.append('glosniej')
+    if e.get('mid_stretch') is not None and e['mid_stretch'] < ELLIPSIS_MID_MIN_STRETCH:
+        out.append('srodek')
+    return out
 
 
 def words(s):
@@ -218,16 +330,23 @@ class Scorer:
         out['sim'] = round(float(self.embed(y) @ ref), 3) if speech >= 1.5 and ref is not None else None
         out['end_rms'], out['end_gap'] = speech_end(y)
         out['pause'] = longest_pause(y)
-        if self.asr is not None and ends_with_ellipsis(text) and speech >= MIN_SPEECH_S:
-            out['last_word_s'] = self.last_word(y, text)
+        if self.asr is not None and (ends_with_ellipsis(text) or has_mid_ellipsis(text)) and speech >= MIN_SPEECH_S:
+            out.update(self.last_word(y, text))
         return out
 
     def last_word(self, y, text):
-        """E22: czas ostatniego słowa kwestii z wielokropkiem (drugi przebieg Whispera ze znacznikami słów)."""
+        """E22: wielokropek na końcu (czas, rozciągnięcie, ton i głośność ostatniego słowa) i w środku kwestii
+        (najmniejsze rozciągnięcie słowa przed nim) z drugiego przebiegu Whispera ze znacznikami słów."""
         long_form = {'return_timestamps': 'word'}
         o = self.asr({'raw': y, 'sampling_rate': 16000}, generate_kwargs={'language': 'polish', 'task': 'transcribe'},
                      **long_form)
-        return last_word_s(o.get('chunks', []), text)
+        ch = o.get('chunks', [])
+        mid = mid_ellipses(ch, text)
+        out = {'mid_stretch': min(mid) if mid else None}
+        if not ends_with_ellipsis(text):
+            return out
+        return {**out, 'last_word_s': last_word_s(ch, text), 'last_word_stretch': last_word_stretch(ch, text),
+                'last_word_tone': end_tone(ch, text), 'last_word_rise': last_word_rise(y, ch, text)}
 
 
 def ref_key(voice, engine):
@@ -315,8 +434,8 @@ def problems(e, sim_median):
         out.append('tempo')
     if e.get('pause', 0) > MAX_PAUSE:
         out.append('pauza')
-    if e.get('last_word_s') is not None and e['last_word_s'] < ELLIPSIS_MIN_S:
-        out.append('wielokropek')       # E22: urwane albo zgubione ostatnie słowo przed wielokropkiem
+    if ellipsis_faults(e):
+        out.append('wielokropek')       # E22: ostatnie słowo przed wielokropkiem bez zawieszenia głosu (wzór ElevenLabs)
     return out
 
 

@@ -34,6 +34,10 @@ ATTRIBUTION = re.compile(r'\s*(?:\w+\s+){0,2}?(?:%s)\w*\b' % SPEECH_VERBS)
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 OVERRIDES = os.path.join(DATA, 'speakers_t1.json')
 RELEASE_OVERRIDES = {'t1': OVERRIDES, 'm4': os.path.join(DATA, 'speakers_prod.json')}   # m4: cała gra (D107)
+# E22 (D120): wartości luk (klucze z tekstem gry) z wypowiedzią postaci; osobny plik, bo speakers_freeze.py
+# przepisuje speakers_prod.json z okien gry.
+VALUE_OVERRIDES = {'m4': os.path.join(DATA, 'speakers_values.json')}
+UNIT_END = re.compile(r'(?<=[.!?…])["”»)]*\s+(?=["„«(]?[A-ZĄĆĘŁŃÓŚŹŻ])')
 
 # Imiona w tekście → głos. Odmiana: dopasowanie początku słowa (Galadena, Fuksowi).
 NAMES = [
@@ -166,21 +170,37 @@ def guess(key, pieces, arg_types=()):
 
 
 def load_overrides(path=OVERRIDES, release=None):
-    if release:
-        path = RELEASE_OVERRIDES.get(release, path)
-    if not os.path.exists(path):
-        return {}
-    data = json.load(open(path, encoding='utf-8'))
-    return {k: v for k, v in data.items() if not k.startswith('_')}
+    paths = [RELEASE_OVERRIDES.get(release, path), VALUE_OVERRIDES.get(release)] if release else [path]
+    out = {}
+    for p in paths:
+        if p and os.path.exists(p):
+            out.update({k: v for k, v in json.load(open(p, encoding='utf-8')).items() if not k.startswith('_')})
+    return out
+
+
+def units(text):
+    """E22: kawałki do nadpisania {"units": [...]}: tekst cięty na półpauzach i na końcach zdań. Dla tekstu, w którym
+    gra nie oddzieliła mowy od narracji półpauzą (zdanie narracji tuż po wypowiedzi)."""
+    out = []
+    for para in text.split('\n'):
+        for chunk in DASH.split(para):
+            out += [u.strip() for u in UNIT_END.split(chunk) if not PUNCT_ONLY.match(u)]
+    return out
 
 
 def parts(key, text, overrides, arg_types=()):
     """[(głos, tekst)] dla kwestii narratora: narracja 'narrator', wypowiedzi głosem z nadpisań (albo automatu,
     gdy klucza nie ma w nadpisaniach). None, gdy kwestia nie ma wypowiedzi albo zostaje w całości narratorowi."""
-    pieces = split(text)
-    if not any(p[0] in 'sq' for p in pieces):
-        return None
     voices = overrides.get(key)
+    if isinstance(voices, dict) and 'units' in voices:
+        pieces = [('u', t, 0) for t in units(text)]
+        if len(pieces) != len(voices['units']):
+            raise ValueError('%s: %d kawałków, a głosów %d' % (key, len(pieces), len(voices['units'])))
+        voices = {'pieces': voices['units']}
+    else:
+        pieces = split(text)
+        if not any(p[0] in 'sq' for p in pieces):
+            return None
     if voices is None:
         voices = [v for v, _ in guess(key, pieces, arg_types)]
     if voices == 'narrator':

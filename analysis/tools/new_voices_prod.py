@@ -10,6 +10,9 @@ dobrych to, które leży najdalej od narratora, obsady (refs.json) i głosów ju
     .venv/Scripts/python -I analysis/tools/new_voices_prod.py adopt    # referencje do analysis/work/lektor/refs/ i refs.json
 
 Wyniki w analysis/work/compare/prod/ (nieśledzone). Na konsolę idą liczby i identyfikatory.
+Kroki obejmują tylko głosy spoza refs.json (E22 dodało 15 profili do 80 z E17). Głosy przyjęte zostają nietknięte
+i w `choose` liczą się jako zajęte: wiele z nich zmieniło potem referencję w E21 i E22 (recast_e21.py), więc próbka
+z tego skryptu nie jest już ich głosem. Ponowne przyjęcie głosu z tego skryptu tylko z nazwą: `adopt nv_x [nv_y ...]`.
 """
 import hashlib
 import json
@@ -51,7 +54,10 @@ def design():
     N.tokenizer_to_cpu(model)
     os.makedirs(os.path.join(OUT, 'scan'), exist_ok=True)
     scan = load('scan.json', {})
+    taken = json.load(open(os.path.join(paths.REFS, 'refs.json'), encoding='utf-8'))
     for voice, (gender, instruct, text, seeds) in VOICES.items():
+        if voice in taken:
+            continue        # przyjęty: nowa próbka nadpisałaby w scan/ plik, z którego mógł pochodzić
         for seed in seeds:
             name = '%s_s%d' % (voice, seed)
             wav = os.path.join(OUT, 'scan', name + '.wav')
@@ -91,9 +97,11 @@ def choose():
         c['emb'] = emb(y).tolist()
     refs = json.load(open(os.path.join(paths.REFS, 'refs.json'), encoding='utf-8'))
     taken = {v: emb(librosa.load(os.path.join(ROOT, r['wav']), sr=16000)[0])     # narrator, obsada i głosy t1
-             for v, r in refs.items() if v not in VOICES and r.get('wav') and os.path.exists(os.path.join(ROOT, r['wav']))}
-    chosen = {}
+             for v, r in refs.items() if r.get('wav') and os.path.exists(os.path.join(ROOT, r['wav']))}
+    chosen = load('choice.json', {})
     for voice in VOICES:
+        if voice in refs:
+            continue        # przyjęty wcześniej: referencja jest już w taken
         lo, hi = F0_RANGE[VOICES[voice][0]]
         gender, instruct, text, seeds = VOICES[voice]
         mine = [n for n, c in scan.items() if c['voice'] == voice and c['seed'] in seeds
@@ -117,12 +125,14 @@ def choose():
     save('choice.json', chosen)
 
 
-def adopt():
+def adopt(names=()):
     import soundfile as sf
     scan, chosen = load('scan.json'), load('choice.json')
     path = os.path.join(paths.REFS, 'refs.json')
     refs = json.load(open(path, encoding='utf-8'))
     for voice, name in chosen.items():
+        if voice in refs if not names else voice not in names:
+            continue        # przyjęty wcześniej (E21, E22 mogły go zmienić): tylko z nazwą w wierszu poleceń
         c = scan[name]
         wav = os.path.join(paths.REFS, voice + '.wav')
         shutil.copyfile(os.path.join(ROOT, c['wav']), wav)
@@ -135,7 +145,7 @@ def adopt():
 
 if __name__ == '__main__':
     commands = {'design': design, 'choose': choose, 'adopt': adopt}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+    if len(sys.argv) < 2 or sys.argv[1] not in commands or len(sys.argv) > 2 and sys.argv[1] != 'adopt':
         raise SystemExit(__doc__)
     sys.stdout.reconfigure(encoding='utf-8')
-    commands[sys.argv[1]]()
+    commands[sys.argv[1]](*([sys.argv[2:]] if len(sys.argv) > 2 else []))

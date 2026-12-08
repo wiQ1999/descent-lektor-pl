@@ -1,0 +1,423 @@
+{
+ "_info": "E22 (D120, 2026-12-08): 8 nowych głosów mówców z luk do zmiany po odsłuchu (wybory automatu z new_voices_prod.py odrzucone). Po trzy kierunki na postać przez wysokość, wiek i akcent OmniVoice, bez obróbki, 2 ziarna na kierunek, 1 kandydat na kierunek. Zdanie próbki to własne zdanie w stylu postaci z voice_designs_prod.json (nie tekst gry).",
+ "nv_q2_krasnolud_ranny@chrapliwy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ranny",
+  "title": "Krasnolud ranny 1: chrapliwy",
+  "instructs": [
+   "male, elderly, very low pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ech… dajcie mi chwilę, bracie. Kości mam całe, ale głowa wciąż mi się kręci.",
+  "note": "krasnolud uratowany w Q2, ledwo przytomny; słaby, wdzięczny",
+  "cps": 10.5
+ },
+ "nv_q2_krasnolud_ranny@słaby": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ranny",
+  "title": "Krasnolud ranny 2: słaby",
+  "instructs": [
+   "male, elderly, moderate pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ech… dajcie mi chwilę, bracie. Kości mam całe, ale głowa wciąż mi się kręci.",
+  "note": "krasnolud uratowany w Q2, ledwo przytomny; słaby, wdzięczny",
+  "cps": 10.5
+ },
+ "nv_q2_krasnolud_ranny@krępy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ranny",
+  "title": "Krasnolud ranny 3: krępy",
+  "instructs": [
+   "male, middle-aged, low pitch, australian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ech… dajcie mi chwilę, bracie. Kości mam całe, ale głowa wciąż mi się kręci.",
+  "note": "krasnolud uratowany w Q2, ledwo przytomny; słaby, wdzięczny",
+  "cps": 10.5
+ },
+ "nv_q2_krasnolud_ksiegi@basowy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ksiegi",
+  "title": "Krasnolud z księgami 1: basowy",
+  "instructs": [
+   "male, middle-aged, very low pitch"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ostrożnie z tymi tomami! Trzy pokolenia kronik, a wy je depczecie jak siano.",
+  "note": "krasnolud uratowany w Q2, zbiera rozsypane księgi; zaskoczony, zaaferowany"
+ },
+ "nv_q2_krasnolud_ksiegi@rubaszny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ksiegi",
+  "title": "Krasnolud z księgami 2: rubaszny",
+  "instructs": [
+   "male, middle-aged, low pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ostrożnie z tymi tomami! Trzy pokolenia kronik, a wy je depczecie jak siano.",
+  "note": "krasnolud uratowany w Q2, zbiera rozsypane księgi; zaskoczony, zaaferowany"
+ },
+ "nv_q2_krasnolud_ksiegi@zrzędliwy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_q2_krasnolud_ksiegi",
+  "title": "Krasnolud z księgami 3: zrzędliwy",
+  "instructs": [
+   "male, elderly, low pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Ostrożnie z tymi tomami! Trzy pokolenia kronik, a wy je depczecie jak siano.",
+  "note": "krasnolud uratowany w Q2, zbiera rozsypane księgi; zaskoczony, zaaferowany"
+ },
+ "nv_ta_staruszka@piskliwa": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 1: piskliwa",
+  "instructs": [
+   "female, elderly, very high pitch"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@przejęta": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 2: przejęta",
+  "instructs": [
+   "female, elderly, high pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@chrapliwa": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 3: chrapliwa",
+  "instructs": [
+   "female, elderly, low pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_elfka@głęboka": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_elfka",
+  "title": "Stara elfka łuczniczka 1: głęboka",
+  "instructs": [
+   "female, elderly, very low pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Za moich czasów strzała leciała prosto, a łucznik spał spokojnie. Teraz już tylko to drugie.",
+  "note": "stara elfka łuczniczka odpoczywająca pod drzewem; ciepła, figlarna, senna",
+  "cps": 10.5
+ },
+ "nv_ta_elfka@ciepła": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_elfka",
+  "title": "Stara elfka łuczniczka 2: ciepła",
+  "instructs": [
+   "female, middle-aged, low pitch, portuguese accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Za moich czasów strzała leciała prosto, a łucznik spał spokojnie. Teraz już tylko to drugie.",
+  "note": "stara elfka łuczniczka odpoczywająca pod drzewem; ciepła, figlarna, senna",
+  "cps": 10.5
+ },
+ "nv_ta_elfka@figlarna": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_elfka",
+  "title": "Stara elfka łuczniczka 3: figlarna",
+  "instructs": [
+   "female, elderly, moderate pitch, canadian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Za moich czasów strzała leciała prosto, a łucznik spał spokojnie. Teraz już tylko to drugie.",
+  "note": "stara elfka łuczniczka odpoczywająca pod drzewem; ciepła, figlarna, senna",
+  "cps": 10.5
+ },
+ "nv_ta2_weteran@bas": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_weteran",
+  "title": "Weteran z drogi 1: bas",
+  "instructs": [
+   "male, elderly, very low pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Widziałem, jak mgła połyka całe wioski. Dobrze, że ktoś jeszcze o tym pamięta.",
+  "note": "strażnik na drodze, pamięta Krainę Mgieł; poważny, życzliwy",
+  "cps": 11.0
+ },
+ "nv_ta2_weteran@surowy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_weteran",
+  "title": "Weteran z drogi 2: surowy",
+  "instructs": [
+   "male, middle-aged, low pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Widziałem, jak mgła połyka całe wioski. Dobrze, że ktoś jeszcze o tym pamięta.",
+  "note": "strażnik na drodze, pamięta Krainę Mgieł; poważny, życzliwy",
+  "cps": 11.0
+ },
+ "nv_ta2_weteran@dobroduszny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_weteran",
+  "title": "Weteran z drogi 3: dobroduszny",
+  "instructs": [
+   "male, elderly, moderate pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Widziałem, jak mgła połyka całe wioski. Dobrze, że ktoś jeszcze o tym pamięta.",
+  "note": "strażnik na drodze, pamięta Krainę Mgieł; poważny, życzliwy",
+  "cps": 11.0
+ },
+ "nv_ta2_jezdziec@rześki": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_jezdziec",
+  "title": "Jeździec Wolnych Miast 1: rześki",
+  "instructs": [
+   "male, young adult, high pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Patrol z Wolnych Miast, zatrzymaliśmy się tylko na chwilę. Droga przed wami jest czysta.",
+  "note": "jeździec Wolnych Miast w patrolu; rześki, uprzejmy, służbowy"
+ },
+ "nv_ta2_jezdziec@swobodny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_jezdziec",
+  "title": "Jeździec Wolnych Miast 2: swobodny",
+  "instructs": [
+   "male, young adult, moderate pitch, australian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Patrol z Wolnych Miast, zatrzymaliśmy się tylko na chwilę. Droga przed wami jest czysta.",
+  "note": "jeździec Wolnych Miast w patrolu; rześki, uprzejmy, służbowy"
+ },
+ "nv_ta2_jezdziec@służbowy": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_jezdziec",
+  "title": "Jeździec Wolnych Miast 3: służbowy",
+  "instructs": [
+   "male, young adult, high pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Patrol z Wolnych Miast, zatrzymaliśmy się tylko na chwilę. Droga przed wami jest czysta.",
+  "note": "jeździec Wolnych Miast w patrolu; rześki, uprzejmy, służbowy"
+ },
+ "nv_ta2_straznik_dziczy@niski": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_straznik_dziczy",
+  "title": "Strażnik Dziczy 1: niski",
+  "instructs": [
+   "male, middle-aged, very low pitch, canadian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Las zabiera i las oddaje. Dziękuję, że skróciliście cierpienie tego stworzenia.",
+  "note": "Strażnik Dziczy po skróceniu męki zwierzęcia; spokojny, rzeczowy",
+  "cps": 11.0
+ },
+ "nv_ta2_straznik_dziczy@spokojny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_straznik_dziczy",
+  "title": "Strażnik Dziczy 2: spokojny",
+  "instructs": [
+   "male, middle-aged, low pitch, indian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Las zabiera i las oddaje. Dziękuję, że skróciliście cierpienie tego stworzenia.",
+  "note": "Strażnik Dziczy po skróceniu męki zwierzęcia; spokojny, rzeczowy",
+  "cps": 11.0
+ },
+ "nv_ta2_straznik_dziczy@leśny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_straznik_dziczy",
+  "title": "Strażnik Dziczy 3: leśny",
+  "instructs": [
+   "male, elderly, low pitch, australian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Las zabiera i las oddaje. Dziękuję, że skróciliście cierpienie tego stworzenia.",
+  "note": "Strażnik Dziczy po skróceniu męki zwierzęcia; spokojny, rzeczowy",
+  "cps": 11.0
+ },
+ "nv_ta2_zolnierz_harriet@prosty": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_zolnierz_harriet",
+  "title": "Żołnierz baronessy Harriet 1: prosty",
+  "instructs": [
+   "male, young adult, moderate pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Rozkaz to rozkaz, a ten akurat wykonuję z przyjemnością. Proszę, to dla was.",
+  "note": "żołnierz z prezentem od baronessy Harriet; prosty, życzliwy"
+ },
+ "nv_ta2_zolnierz_harriet@tubalny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_zolnierz_harriet",
+  "title": "Żołnierz baronessy Harriet 2: tubalny",
+  "instructs": [
+   "male, young adult, low pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Rozkaz to rozkaz, a ten akurat wykonuję z przyjemnością. Proszę, to dla was.",
+  "note": "żołnierz z prezentem od baronessy Harriet; prosty, życzliwy"
+ },
+ "nv_ta2_zolnierz_harriet@jasny": {
+  "g": "male",
+  "kind": "new",
+  "voice": "nv_ta2_zolnierz_harriet",
+  "title": "Żołnierz baronessy Harriet 3: jasny",
+  "instructs": [
+   "male, middle-aged, high pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Rozkaz to rozkaz, a ten akurat wykonuję z przyjemnością. Proszę, to dla was.",
+  "note": "żołnierz z prezentem od baronessy Harriet; prosty, życzliwy"
+ }
+}

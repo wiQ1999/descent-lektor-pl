@@ -591,6 +591,9 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
    - Vaerix „…i zmarli są…”: przeciągnięta końcówka w tempie 1,0, bez przycinania (zrobione, fragment `211aac420d9e0da8`);
    - zapis wielokropka „...” zamiast „…” w OmniVoice: próbki sześciu głosów, decyzja po odsłuchu (`analysis/work/compare/e22_recast/kropki/`);
    - kontrola wielokropka w `evaluate` i `analysis/tools/ellipsis_check.py`: urwane ostatnie słowo daje ponowne podejście (10 z 301 wybranych podejść m4);
+   - kontrola wielokropka, wersja 2 (2026-12-07): reguły ze wzoru ElevenLabs (urwane, pośpiech, intonacja, głośniej, środek kwestii), próbki zapisu w OmniVoice (`kropki_zakres/`), wybór zapisu i strategii w QA;
+   - mowa postaci w wartościach luk: podział zdań na głosy (`units`), 15 nowych głosów OmniVoice dla nowych ról (casting `new_voices_prod.py`), reszta w istniejących głosach;
+   - generowanie (zgoda 2026-12-07: ok. 148 fragmentów OmniVoice, 9 ElevenLabs za ok. 250 kr.) i ponowne podejścia z uwagą „wielokropek”;
    - potem paczki i wydanie.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.

@@ -251,7 +251,7 @@ Wersja produkcyjna (E17, D107): wydanie `m4` na bazie `m3`, reguły t1 w całej 
 .venv/Scripts/python -I -m lektor build --release m4
 ```
 
-- Nowe głosy `nv_*` projektuje OmniVoice z profili postaci (`omni` w `analysis/tools/voice_designs_prod.json`): trzy ziarna na profil, wybór automatem, referencje do `refs.json`. Potem przebudowa bazy `m4`:
+- Nowe głosy `nv_*` projektuje OmniVoice z profili postaci (`omni` w `analysis/tools/voice_designs_prod.json`): trzy ziarna na profil, wybór automatem, referencje do `refs.json`. `design`, `choose` i `adopt` pomijają głosy już przyjęte w `refs.json` (wiele zmieniło potem referencję w E21 i E22). Ponowne przyjęcie głosu z tego skryptu: `adopt nv_x`. Potem przebudowa bazy `m4`:
 
 ```bash
 "$LOCALAPPDATA/LektorPL/envs/omnivoice/Scripts/python.exe" -I analysis/tools/new_voices_prod.py design
@@ -391,7 +391,7 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 .venv/Scripts/python -I analysis/tools/recast_m4.py adopt nv_x=A nv_y=-
 ```
 
-- Kwestie zakończone wielokropkiem (E22, D120): `evaluate` mierzy czas ostatniego słowa (znaczniki słów Whispera) i przy krótszym niż `ELLIPSIS_MIN_S` daje uwagę `wielokropek`, a `select` zleca ponowne podejście wolniej. Starsze podejścia sprawdza skrypt (`--dry-run` tylko raport, bez niego dopisuje pomiar do `evals.jsonl`; potem `select` i `generate --retake`):
+- Kwestie z wielokropkiem (E22, D120): `evaluate` mierzy ostatnie słowo i słowa przed wielokropkiem w środku kwestii (znaczniki słów Whispera; reguły w `evaluate.ellipsis_faults`). Przy uwadze `wielokropek` `select` zleca ponowne podejście wolniej. Starsze podejścia sprawdza skrypt (`--dry-run` tylko raport, bez niego dopisuje pomiar do `evals.jsonl`; potem `select` i `generate --retake`):
 
 ```bash
 .venv/Scripts/python -I analysis/tools/ellipsis_check.py --release m4 --engine omnivoice [--chosen] [--dry-run] [--report plik.json]

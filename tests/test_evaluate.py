@@ -117,6 +117,55 @@ def test_ellipsis_last_word():
     lost = [{'text': ' mi', 'timestamp': (2.16, 2.44)}, {'text': ' się...', 'timestamp': (2.44, 2.66)}]
     good = [{'text': ' się,', 'timestamp': (2.46, 2.64)}, {'text': ' że...', 'timestamp': (2.64, 3.2)}]
     assert E.last_word_s(cut, text) == 0.1 and E.last_word_s(lost, text) == 0.0 and E.last_word_s(good, text) == 0.56
+    extra = good + [{'text': ' dnia.', 'timestamp': (3.2, 3.4)}]              # dodatkowe słowo po ostatnim
+    name = [{'text': ' Drajs.', 'timestamp': (0.0, 0.9)}]                     # imię zapisane inaczej
+    assert E.last_word_s(extra, text) == 0.0 and E.last_word_s(name, 'Drys…') == 0.9
     med = {'narrator': 0.8}
     assert E.problems(evals(last_word_s=0.1), med) == ['wielokropek']
     assert E.problems(evals(last_word_s=0.56), med) == []
+
+
+def test_ellipsis_last_word_stretch():
+    """E22: ostatnie słowo przed wielokropkiem wolniejsze niż reszta kwestii (wzór ElevenLabs, ELLIPSIS_MIN_STRETCH)."""
+    text = 'Musimy się z nimi rozprawić…'
+    head = [{'text': ' Musimy', 'timestamp': (0.0, 0.6)}, {'text': ' się', 'timestamp': (0.6, 0.9)},
+            {'text': ' z', 'timestamp': (0.9, 1.0)}, {'text': ' nimi', 'timestamp': (1.0, 1.4)}]
+    slow = head + [{'text': ' rozprawić...', 'timestamp': (1.4, 2.6)}]      # 0,13 s na literę wobec 0,1
+    rushed = head + [{'text': ' rozprawić...', 'timestamp': (1.4, 1.9)}]    # 0,056 s na literę
+    assert E.last_word_stretch(slow, text) == 1.33 and E.last_word_stretch(rushed, text) == 0.56
+    assert E.last_word_stretch(head[-1:] + slow[-1:], text) is None         # za mało słów do porównania
+    assert E.last_word_stretch(head, text) is None                          # Whisper nie słyszy ostatniego słowa
+    med = {'narrator': 0.8}
+    assert E.problems(evals(last_word_s=0.5, last_word_stretch=0.56), med) == ['wielokropek']
+    assert E.problems(evals(last_word_s=1.2, last_word_stretch=1.33), med) == []
+    assert E.ellipsis_faults({'last_word_s': 0.6, 'last_word_stretch': 0.9}) == ['pospiech']    # próg 0,95 po odsłuchu
+
+
+def test_ellipsis_tone_and_rise():
+    """E22: zawieszony głos kończy frazę (kropka albo wielokropek u Whispera) i cichnie, a nie rośnie."""
+    import numpy as np
+    text = 'Musimy się z nimi rozprawić…'
+    head = [{'text': ' Musimy', 'timestamp': (0.0, 0.6)}]
+    end = lambda t: head + [{'text': ' rozprawić' + t, 'timestamp': (0.6, 1.6)}]
+    assert [E.end_tone(end(t), text) for t in ('...', '.', ',', '', '?')] == [None, None, ',', '', '?']
+    assert E.end_tone(end('?'), 'Co z nimi zrobisz?…') is None                 # pytanie w tekście
+    sr = 16000
+    y = np.zeros(int(1.6 * sr))
+    y[int(0.6 * sr):int(1.1 * sr)] = 0.1
+    y[int(1.1 * sr):int(1.6 * sr)] = 0.01                                      # cichnie o 20 dB
+    assert E.last_word_rise(y, end('...'), text) == -20.0
+    y[int(0.6 * sr):int(1.1 * sr)], y[int(1.1 * sr):int(1.6 * sr)] = 0.01, 0.1   # rośnie o 20 dB
+    assert E.last_word_rise(y, end('...'), text) == 20.0
+    assert E.ellipsis_faults({'last_word_s': 1.0, 'last_word_stretch': 1.2, 'last_word_tone': ',', 'last_word_rise': 5.0})         == ['intonacja', 'glosniej']
+
+
+def test_mid_ellipses():
+    """E22: wielokropek w środku kwestii: rozciągnięcie słowa przed nim (słowa wyrównane po pisowni)."""
+    text = 'Ja nie wiem… może jutro przyjdę…'
+    ch = [{'text': ' Ja', 'timestamp': (0.0, 0.3)}, {'text': ' nie', 'timestamp': (0.3, 0.6)},
+          {'text': ' wiem...', 'timestamp': (0.6, 1.4)}, {'text': ' może', 'timestamp': (1.8, 2.2)},
+          {'text': ' jutro', 'timestamp': (2.2, 2.7)}, {'text': ' przyjdę.', 'timestamp': (2.7, 3.4)}]
+    assert E.mid_ellipses(ch, text) == [2.0]                               # wielokropek na końcu pomija
+    assert E.mid_ellipses(ch[:2] + ch[3:], text) == []                     # Whisper nie słyszy słowa przed nim
+    assert E.has_mid_ellipsis(text) and not E.has_mid_ellipsis('Ja nie wiem...')
+    assert E.ellipsis_faults({'mid_stretch': 0.8}) == ['srodek'] and E.ellipsis_faults({'mid_stretch': 1.1}) == []

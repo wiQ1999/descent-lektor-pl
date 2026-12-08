@@ -1,3 +1,4 @@
+import json
 """Podział okien narratora na głosy postaci i jedno tempo narratora (E16, D101). Zdania testowe własne."""
 from lektor import build as B
 from lektor import direction as D
@@ -105,9 +106,44 @@ def test_prod_overrides_cover_t1_and_use_known_voice_forms():
     prod = S.load_overrides(release='m4')
     assert set(t1) <= set(prod)
     for key, v in prod.items():
-        voices = v['pieces'] if isinstance(v, dict) else [v] if isinstance(v, str) else v
+        voices = (v.get('pieces') or v['units']) if isinstance(v, dict) else [v] if isinstance(v, str) else v
         assert all(x == 'narrator' or x.startswith(('arg:', 'nv_')) or x.isalpha() for x in voices), key
         assert 'nv_ynfernael' not in voices, key
+
+
+def test_units_split_sentences_and_dashes():
+    """E22: zdanie narracji tuż po wypowiedzi bez półpauzy (tekst gry) dostaje własny kawałek."""
+    text = 'zrobię to, ale… Ola wchodzi mu w słowo. – Nie teraz. Później!'
+    assert S.units(text) == ['zrobię to, ale…', 'Ola wchodzi mu w słowo.', 'Nie teraz.', 'Później!']
+    assert S.units('Czekaj… może jutro.') == ['Czekaj… może jutro.']
+    assert S.parts('K', text, {'K': {'units': ['brynn', 'narrator', 'syrus', 'syrus']}}) == [
+        ('brynn', 'zrobię to, ale…'), ('narrator', 'Ola wchodzi mu w słowo.'), ('syrus', 'Nie teraz. Później!')]
+
+
+def test_value_with_speech_becomes_line(monkeypatch):
+    """E22 (D120): wartość luki z mową dzielona na głosy jako osobna kwestia; luka czyta wtedy audio tej kwestii."""
+    monkeypatch.setattr(B.speakers, 'load_overrides', lambda **_: {'V2': ['nv_gap']})
+    monkeypatch.setattr(B.scope, 'slot_keys', lambda *a: ['V1', 'V2', 'V3'])
+    terms = {'V1': {'text': 'Syrus kiwa głową. – Idziemy – mówi Syrus.'},
+             'V2': {'text': 'Ktoś macha do was. – Dzień dobry!'},
+             'V3': {'text': 'Droga prowadzi przez las.'}}
+    r = {'key': 'K', 'tts': 1, 'voice': 'narrator', 'category': 'zdarzenie', 'group': 'travel_act1',
+         'text_raw': 'Spotkanie. {0}', 'args': [{'type': 'LocalizationKey', 'ref': 'V1'}], 'hero_variant': []}
+    out = B.split_voices(B.value_lines([r], terms, {}, 'm4'), 'm4')
+    assert {x['key']: [v for v, _ in x['split']] for x in out} == {
+        'V1': ['narrator', 'syrus', 'narrator'], 'V2': ['narrator', 'nv_gap']}
+    assert B.value_lines([r], terms, {}, 'm3') == []
+
+
+def test_values_overrides_use_known_voice_forms():
+    values = json.load(open(S.VALUE_OVERRIDES['m4'], encoding='utf-8'))
+    prod = json.load(open(S.RELEASE_OVERRIDES['m4'], encoding='utf-8'))
+    assert not (set(values) - {'_opis'}) & set(prod)
+    for key, v in values.items():
+        if key.startswith('_'):
+            continue
+        voices = v.get('pieces') or v.get('units') if isinstance(v, dict) else v
+        assert all(x == 'narrator' or x.startswith('nv_') or x.isalpha() for x in voices), key
 
 
 def test_t1_rules_scope():

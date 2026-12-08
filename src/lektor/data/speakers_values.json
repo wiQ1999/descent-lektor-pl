@@ -1,0 +1,263 @@
+{
+ "_opis": "E22 (D120): głos każdej wypowiedzi w wartościach luk (klucze z tekstem gry) z mową postaci; format jak speakers_prod.json, a {\"units\": [...]} to głos każdego zdania i kawałka między półpauzami (speakers.units), gdy gra nie oddzieliła mowy od narracji. Mówcy bez imienia: istniejące głosy nv_* według roli.",
+ "ITEM_UNDYING_SKULL_BANDIT_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_BANDIT_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_BERSERKER_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_BERSERKER_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_BLOODWITCH_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_BLOODWITCH_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_CENTURION_1": {
+  "pieces": [
+   "narrator",
+   "nv_glos",
+   "nv_glos"
+  ]
+ },
+ "ITEM_UNDYING_SKULL_CENTURION_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_DOOMCALLER_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_DOOMCALLER_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_DRAGON_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_DRAGON_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_FAE_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_FAE_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_GOLEM_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_GOLEM_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_HARBINGER_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_HARBINGER_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_MERCENARY_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_MERCENARY_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_REANIMATE_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_REANIMATE_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_SALAMANDER_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_SALAMANDER_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_SHADE_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_SHADE_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_VAMPIRE_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_VAMPIRE_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_VIPER_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_VIPER_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_WIGHT_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_WIGHT_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_WOLF_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_WOLF_2": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_ZEALOT_1": [
+  "nv_glos"
+ ],
+ "ITEM_UNDYING_SKULL_ZEALOT_2": [
+  "nv_glos"
+ ],
+ "A2Q02_TRIAL_BEGIN": [
+  "morant",
+  "morant"
+ ],
+ "A2Q02_VERDICT_DONE": [
+  "magrit",
+  "magrit"
+ ],
+ "A2Q03_VIRTUE_CHOICE_COURIER_GREIGORY_RESULT": [
+  "nv_edgar"
+ ],
+ "A2Q03_VIRTUE_CHOICE_COURIER_ZACHARETH_RESULT": [
+  "nv_edgar"
+ ],
+ "A2Q08_VETA_BATTLE_MODE": [
+  "veta"
+ ],
+ "ENEMY_DEFEND_BOSS_NAZGESH": {
+  "units": [
+   "nv_nazgesh",
+   "narrator",
+   "nv_nazgesh",
+   "nv_nazgesh",
+   "narrator"
+  ]
+ },
+ "Q2_PERSON_1_SAVED_KEHLI": [
+  "nv_q2_krasnolud_ranny"
+ ],
+ "Q2_PERSON_6_SAVED_KEHLI": [
+  "nv_q2_krasnolud_ksiegi"
+ ],
+ "REFUGE_ENTER_BRYNN": [
+  "outlaw",
+  "outlaw"
+ ],
+ "REFUGE_ENTER_GALADEN": {
+  "units": [
+   "outlaw",
+   "narrator",
+   "galaden"
+  ]
+ },
+ "REFUGE_ENTER_KEHLI": {
+  "units": [
+   "outlaw",
+   "outlaw",
+   "kehli",
+   "narrator",
+   "kehli",
+   "kehli",
+   "narrator",
+   "chance",
+   "narrator",
+   "kehli",
+   "kehli",
+   "kehli"
+  ]
+ },
+ "RIDDLE_FAIL_1_VAERIX": [
+  "vaerix",
+  "vaerix"
+ ],
+ "TERRAIN_CAULDRON_KEHLI_WILDCARD_09": [
+  "kehli"
+ ],
+ "WIN_BRYNN_2": {
+  "units": [
+   "brynn",
+   "narrator",
+   "brynn",
+   "brynn"
+  ]
+ },
+ "TRAVEL_34": {
+  "units": [
+   "narrator",
+   "nv_ta_staruszka",
+   "nv_ta_staruszka",
+   "nv_ta_staruszka",
+   "narrator"
+  ]
+ },
+ "TRAVEL_36": [
+  "nv_ta_szlachcic"
+ ],
+ "TRAVEL_40": [
+  "nv_ta_gnom_gniewny"
+ ],
+ "TRAVEL_6": [
+  "nv_ta_gnomka"
+ ],
+ "TRAVEL_8": {
+  "units": [
+   "narrator",
+   "nv_ta_elfka",
+   "nv_ta_elfka",
+   "narrator",
+   "nv_ta_elfka",
+   "nv_ta_elfka",
+   "narrator"
+  ]
+ },
+ "TRAVEL_UNDRYING_2": [
+  "nv_glos",
+  "nv_glos",
+  "nv_glos"
+ ],
+ "TRAVEL_EVENT_A2_30_1": [
+  "nv_ta2_weteran"
+ ],
+ "TRAVEL_EVENT_A2_30_2": [
+  "nv_ta2_weteran"
+ ],
+ "TRAVEL_EVENT_A2_32_1": [
+  "nv_ta2_jezdziec"
+ ],
+ "TRAVEL_EVENT_A2_32_2": [
+  "nv_ta2_jezdziec"
+ ],
+ "TRAVEL_EVENT_A2_34_1": [
+  "nv_ta2_gnomka_kupcowa"
+ ],
+ "TRAVEL_EVENT_A2_34_2": [
+  "nv_ta2_gnomka_kupcowa"
+ ],
+ "TRAVEL_EVENT_A2_35_1": [
+  "nv_ta2_straznik_dziczy"
+ ],
+ "TRAVEL_EVENT_A2_49_1": [
+  "nv_ta2_zolnierz_harriet"
+ ],
+ "TRAVEL_EVENT_A2_50_1": [
+  "nv_ta2_kurier_pryor"
+ ],
+ "TRAVEL_EVENT_A2_50_2": [
+  "nv_ta2_kurier_pryor"
+ ],
+ "TRAVEL_EVENT_A2_50_3": [
+  "nv_ta2_kurier_pryor"
+ ],
+ "TRAVEL_EVENT_A2_54_1": [
+  "nv_ta2_elfka_aymhelin",
+  "nv_ta2_elfka_aymhelin"
+ ],
+ "TRAVEL_EVENT_A2_54_2": [
+  "nv_ta2_elfka_aymhelin"
+ ]
+}
