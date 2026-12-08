@@ -54,10 +54,47 @@ ELLIPSIS_MAX_RISE_DB = 3.0
 # słowa i wystarcza samo rozciągnięcie. ElevenLabs (51 wielokropków w 60 kwestiach): 5. centyl 0,95, mediana 1,5;
 # poniżej 0,9 tylko 2. OmniVoice (127 w 140 kwestiach): mediana 1,24, poniżej 0,9 13.
 ELLIPSIS_MID_MIN_STRETCH = 0.9
+# E22: kwestia kończąca się samogłoską. Końcowy odcinek o małej liczbie przejść przez zero (samogłoska, nie „s” ani „t”)
+# głośniejszy niż mediana mowy -30 dB ma trwać co najmniej 90 ms i sięgać mediany -13 dB. Whisper dopisuje zgubioną
+# samogłoskę z kontekstu („Frest” -> „Frestu”), więc kontrola tekstu tego nie widzi. Żołnierz Harriet (odsłuch: „u”
+# zgubione albo mocno wyciszone w 6 próbkach): wykryte 5; losowe zakończenia na samogłoskę: OmniVoice 2 z 60, ElevenLabs 2 z 25.
+# Na całej grze reguła oznacza 918 z 8363 wybranych podejść, a odsłuch 24 z nich potwierdził 4 (D120), więc nie jest
+# uwagą: przy kilku podejściach `select` woli to z wyraźną samogłoską na końcu, ale nie zleca ponownego podejścia.
+END_VOWEL_MIN_MS, END_VOWEL_MIN_DB, END_VOWEL_ZCR = 90, -13.0, 0.25
+VOWELS = 'aąeęioóuy'
 
 
 def ends_with_ellipsis(text):
     return text.rstrip().endswith(('…', '...'))
+
+
+def ends_with_vowel(text):
+    """Ostatnia litera kwestii (bez interpunkcji) to samogłoska; kwestii z wielokropkiem na końcu nie liczymy."""
+    if ends_with_ellipsis(text):
+        return False
+    letters = re.sub(r'[^\w]+$', '', text.strip())
+    return bool(letters) and letters[-1].lower() in VOWELS
+
+
+def final_vowel(y, sr=16000):
+    """(ms, dB) końcowej samogłoski: ostatni odcinek mowy o małej liczbie przejść przez zero, bez cichego wybrzmienia;
+    dB to szczyt odcinka wobec mediany mowy. (0, None), gdy mowa kończy się głoską szumiącą albo zwartą."""
+    import librosa
+    import numpy as np
+    rms = librosa.feature.rms(y=y, frame_length=400, hop_length=160)[0]
+    db = 20 * np.log10(rms + 1e-6)
+    zcr = librosa.feature.zero_crossing_rate(y, frame_length=400, hop_length=160)[0]
+    speech = np.where(db > db.max() - 40)[0]
+    if not len(speech):
+        return 0, None
+    med, end = float(np.median(db[speech])), speech[-1]
+    k = end
+    while k >= 0 and zcr[k] < END_VOWEL_ZCR:
+        k -= 1
+    run = db[k + 1:end + 1]
+    if not len(run):
+        return 0, None
+    return int((run > med - 30).sum()) * 10, round(float(run.max() - med), 1)
 
 
 def has_mid_ellipsis(text):
@@ -330,6 +367,8 @@ class Scorer:
         out['sim'] = round(float(self.embed(y) @ ref), 3) if speech >= 1.5 and ref is not None else None
         out['end_rms'], out['end_gap'] = speech_end(y)
         out['pause'] = longest_pause(y)
+        if ends_with_vowel(text) and speech >= MIN_SPEECH_S:
+            out['end_vowel_ms'], out['end_vowel_db'] = final_vowel(y)
         if self.asr is not None and (ends_with_ellipsis(text) or has_mid_ellipsis(text)) and speech >= MIN_SPEECH_S:
             out.update(self.last_word(y, text))
         return out
@@ -416,6 +455,12 @@ def evaluate(acts=None, fp32=False, asr=True, until=None, later=(), groups=None)
                       file=sys.stderr, flush=True)
 
 
+def vowel_cut(e):
+    """E22: końcowa samogłoska zgubiona albo mocno wyciszona (final_vowel)."""
+    ms, db = e.get('end_vowel_ms'), e.get('end_vowel_db')
+    return ms is not None and (ms < END_VOWEL_MIN_MS or db is not None and db < END_VOWEL_MIN_DB)
+
+
 def problems(e, sim_median):
     """Powody odrzucenia podejścia (pusta lista: zaakceptowane)."""
     if e['speech_s'] < MIN_SPEECH_S:
@@ -479,9 +524,10 @@ def select():
         for e in es:
             e['problems'] = problems(e, sim_median) + (['odsluch'] if e['take'] in rejected.get(fid, ()) else [])
         # Przy tych samych uwagach wygrywa podejście sprawdzone Whisperem (D96).
-        # Podejście odrzucone w odsłuchu przegrywa z każdym innym (D116).
+        # Podejście odrzucone w odsłuchu przegrywa z każdym innym (D116). Przy tym samym CER wygrywa wyraźna samogłoska
+        # na końcu kwestii (E22, vowel_cut).
         best = min(es, key=lambda e: ('odsluch' in e['problems'], len(e['problems']) > 0, e.get('asr') is None, round(e['cer'] / 0.02),
-                                      -(e['sim'] or 0), e['take']))
+                                      vowel_cut(e), -(e['sim'] or 0), e['take']))
         choice[fid] = {'take': best['take'], 'voice': best['voice'], 'speed': best['speed'], 'problems': best['problems'],
                        'cer': best['cer'], 'sim': best['sim'], 'cps': best['cps'], 'takes': len(es),
                        'asr': best.get('asr') is not None}

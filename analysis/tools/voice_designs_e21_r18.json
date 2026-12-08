@@ -1,0 +1,105 @@
+{
+ "_info": "E22 (D120, 2026-12-08): staruszka z chaty, żaden kandydat rundy 17 nie pasował (bez uwag). Sześć innych kierunków przez wiek, wysokość i akcent, 2 ziarna, 1 kandydat na kierunek.",
+ "nv_ta_staruszka@ciepła": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 1: ciepła",
+  "instructs": [
+   "female, elderly, moderate pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@drżąca": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 2: drżąca",
+  "instructs": [
+   "female, elderly, high pitch, indian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@dojrzała": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 3: dojrzała",
+  "instructs": [
+   "female, middle-aged, low pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@niska": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 4: niska",
+  "instructs": [
+   "female, elderly, very low pitch"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@wiejska": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 5: wiejska",
+  "instructs": [
+   "female, elderly, moderate pitch, korean accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@energiczna": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 6: energiczna",
+  "instructs": [
+   "female, middle-aged, moderate pitch, canadian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 1,
+  "fx": [],
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ }
+}

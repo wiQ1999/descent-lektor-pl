@@ -169,3 +169,20 @@ def test_mid_ellipses():
     assert E.mid_ellipses(ch[:2] + ch[3:], text) == []                     # Whisper nie słyszy słowa przed nim
     assert E.has_mid_ellipsis(text) and not E.has_mid_ellipsis('Ja nie wiem...')
     assert E.ellipsis_faults({'mid_stretch': 0.8}) == ['srodek'] and E.ellipsis_faults({'mid_stretch': 1.1}) == []
+
+
+def test_final_vowel():
+    import numpy as np
+    """E22: koniec na samogłosce (ton, mało przejść przez zero) wobec końca na głosce szumiącej (szum) i wyciszonej samogłoski."""
+    sr = 16000
+    t = np.arange(int(0.5 * sr)) / sr
+    vowel = (0.3 * np.sin(2 * np.pi * 150 * t)).astype(np.float32)
+    noise = (0.1 * np.random.default_rng(1).standard_normal(int(0.15 * sr))).astype(np.float32)
+    ms, db = E.final_vowel(np.concatenate([vowel, noise, vowel[:3200]]))
+    assert ms >= 180 and db > -3
+    assert E.final_vowel(np.concatenate([vowel, noise]))[0] < E.END_VOWEL_MIN_MS
+    ms, db = E.final_vowel(np.concatenate([vowel, noise, 0.02 * vowel[:3200]]))     # samogłoska ok. 34 dB ciszej
+    assert E.vowel_cut({'end_vowel_ms': ms, 'end_vowel_db': db})
+    assert E.ends_with_vowel('Z pozdrowieniami z Frestu.') and not E.ends_with_vowel('Idziemy dalej!') and not E.ends_with_vowel('Może…')
+    assert E.vowel_cut({'end_vowel_ms': 0, 'end_vowel_db': None}) and not E.vowel_cut({'end_vowel_ms': 150, 'end_vowel_db': -5.0})
+    assert not E.vowel_cut({})

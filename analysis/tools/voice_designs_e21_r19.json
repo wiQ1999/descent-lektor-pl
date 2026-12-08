@@ -1,0 +1,96 @@
+{
+ "_info": "E22 (D120, 2026-12-08): staruszka z chaty, rundy 17–18 bez starczej barwy. Wybór użytkownika: OmniVoice z obróbką referencji (drżenie, chrypka, wyżej), trzy podstawy z rund 17–18 × trzy warianty obróbki, tylko warianty z obróbką.",
+ "nv_ta_staruszka@ciepła": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 1: ciepła",
+  "instructs": [
+   "female, elderly, moderate pitch, american accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 2,
+  "fx": [
+   {
+    "tremor": 0.2,
+    "rasp": 0.15
+   },
+   {
+    "tremor": 0.3,
+    "shift": 1
+   },
+   {
+    "rasp": 0.3,
+    "tremor": 0.1
+   }
+  ],
+  "fx_only": true,
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@przejęta": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 2: przejęta",
+  "instructs": [
+   "female, elderly, high pitch, british accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 2,
+  "fx": [
+   {
+    "tremor": 0.2,
+    "rasp": 0.15
+   },
+   {
+    "tremor": 0.3,
+    "shift": 1
+   },
+   {
+    "rasp": 0.3,
+    "tremor": 0.1
+   }
+  ],
+  "fx_only": true,
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ },
+ "nv_ta_staruszka@chrapliwa": {
+  "g": "female",
+  "kind": "new",
+  "voice": "nv_ta_staruszka",
+  "title": "Staruszka z chaty 3: chrapliwa",
+  "instructs": [
+   "female, elderly, low pitch, russian accent"
+  ],
+  "seeds": [
+   211,
+   1009
+  ],
+  "picks": 2,
+  "fx": [
+   {
+    "tremor": 0.2,
+    "rasp": 0.15
+   },
+   {
+    "tremor": 0.3,
+    "shift": 1
+   },
+   {
+    "rasp": 0.3,
+    "tremor": 0.1
+   }
+  ],
+  "fx_only": true,
+  "text": "Poczekaj, dziecko! Sen mi się przyśnił, wyraźny jak dzień, i ty w nim byłeś. Weź to ode mnie.",
+  "note": "stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona"
+ }
+}

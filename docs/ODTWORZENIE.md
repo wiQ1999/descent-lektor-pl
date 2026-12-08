@@ -397,6 +397,12 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 .venv/Scripts/python -I analysis/tools/ellipsis_check.py --release m4 --engine omnivoice [--chosen] [--dry-run] [--report plik.json]
 ```
 
+- Ucięta albo wyciszona samogłoska na końcu kwestii (E22, D120): `evaluate.final_vowel` mierzy ją w nowych podejściach, a `select` woli przy tym samym CER podejście z wyraźną samogłoską. Pomiar starszych podejść dopisuje (bez Whispera, na CPU):
+
+```bash
+.venv/Scripts/python -I analysis/tools/end_vowel_check.py --release m4 [--engine omnivoice|elevenlabs] [--chosen] [--dry-run] [--report plik.json]
+```
+
 ## 7. Plugin i paczka
 
 ```bash

@@ -488,3 +488,25 @@ Zamiana (2026-12-05, po odsłuchu próbek rundy 5):
 | `delphyndra` | ElevenLabs `eleven_v4` | podgląd F2 opisu f rundy 4 Leviraxa: bardzo stara smocza władczyni, niski, żwirowy głos; `Lektor PL - Delphyndra E22` (`WAYosTB1zQn4EFKyeZbF`) | referencja `delphyndra` w `refs.json` (stary klon OmniVoice) |
 
 Kronikarz (`nv_a2q8_kronikarz`, 2026-12-05): głos z E21 brzmiał robotycznie. Rundy 14–15 `recast_e21.py` (same opisy wieku i wysokości) dały 6 prawie identycznych próbek. W rundzie 16 cztery kierunki brzmienia przez akcenty i skrajne wysokości; wybór B z kierunku „ciepły baryton gawędziarza”: `male, elderly, low pitch, british accent`, ziarno 211, 105 Hz, referencja 8,07 s, SHA `bb12dcf9`. Klon bez opisu akcentu przeczytał wszystkie 11 kwestii bez błędów automatu. Dawny głos zostaje w `refs.json` jako `nv_a2q8_kronikarz_e21`.
+
+## E22: mówcy z luk (D120)
+
+Wartości luk z mową postaci (`speakers_values.json`) czytają istniejące głosy, gdy to fabularnie ta sama postać (Edgar, czaszka, postacie z imieniem), a 15 nowych ról dostało głosy OmniVoice z profili w `voice_designs_prod.json` (`groups: e22_values`). Pierwsze propozycje: `new_voices_prod.py` (3 ziarna, wybór automatu); osiem odrzuconych w odsłuchu przeszło przez rundę 17 `recast_e21.py` (3 kierunki przez wysokość, wiek i akcent), staruszka przez rundy 18 (inne kierunki) i 19 (obróbka referencji: chrypka i drżenie). Żołnierz Harriet i staruszka czytają wolniej (tempo w stylu referencji).
+
+| Głos | Rola | Opis OmniVoice | Ziarno | Źródło | Referencja |
+|---|---|---|---|---|---|
+| `nv_nazgesh` | smocza hybryda Nazgesh, przywódca wyznawców Levirax w walce; władczy, warczący okrzyk | `male, middle-aged, very low pitch` | 37 | `new_voices_prod.py` | 7,0 s, SHA `d4806901` |
+| `nv_q2_krasnolud_ranny` | krasnolud uratowany w Q2, ledwo przytomny; słaby, wdzięczny | `male, elderly, moderate pitch, british accent` | 1009 | runda 17 | 6,37 s, SHA `9f63c12d` |
+| `nv_q2_krasnolud_ksiegi` | krasnolud uratowany w Q2, zbiera rozsypane księgi; zaskoczony, zaaferowany | `male, elderly, low pitch, american accent` | 211 | runda 17 | 5,11 s, SHA `f4201d54` |
+| `nv_ta_staruszka` | stara kobieta z chaty, śniła o bohaterze; przejęta, zdyszana, natchniona | `female, elderly, low pitch, russian accent, rasp 0.3, tremor 0.1` | 1009 | runda 19 | 7,31 s, SHA `864f6df8`, tempo ×0,85 |
+| `nv_ta_szlachcic` | okradziony szlachcic; krzyk za złodziejem, potem wdzięczny | `male, middle-aged, high pitch` | 23 | `new_voices_prod.py` | 6,52 s, SHA `cb55912d` |
+| `nv_ta_gnom_gniewny` | gnom w tłumie, oskarża krasnoluda o kradzież; wściekły, piskliwy | `male, elderly, high pitch` | 11 | `new_voices_prod.py` | 5,88 s, SHA `c9c6aeb4` |
+| `nv_ta_gnomka` | gnomka kuglarka, gra w trzy kubki; zawiedziona, zadziorna | `female, young adult, high pitch` | 11 | `new_voices_prod.py` | 6,68 s, SHA `ba9e0629` |
+| `nv_ta_elfka` | stara elfka łuczniczka odpoczywająca pod drzewem; ciepła, figlarna, senna | `female, elderly, moderate pitch, canadian accent` | 211 | runda 17 | 7,89 s, SHA `c55ebaa1` |
+| `nv_ta2_weteran` | strażnik na drodze, pamięta Krainę Mgieł; poważny, życzliwy | `male, elderly, moderate pitch, american accent` | 211 | runda 17 | 5,99 s, SHA `20b6b6e7` |
+| `nv_ta2_jezdziec` | jeździec Wolnych Miast w patrolu; rześki, uprzejmy, służbowy | `male, young adult, high pitch, british accent` | 1009 | runda 17 | 7,08 s, SHA `93dd59df` |
+| `nv_ta2_gnomka_kupcowa` | gnomka z kupieckiej grupy w drodze do Riverwatch; radosna, wdzięczna | `female, middle-aged, high pitch` | 11 | `new_voices_prod.py` | 7,16 s, SHA `fd7e16b9` |
+| `nv_ta2_straznik_dziczy` | Strażnik Dziczy po skróceniu męki zwierzęcia; spokojny, rzeczowy | `male, middle-aged, low pitch, indian accent` | 1009 | runda 17 | 5,68 s, SHA `3adcd7f0` |
+| `nv_ta2_zolnierz_harriet` | żołnierz z prezentem od baronessy Harriet; prosty, życzliwy | `male, middle-aged, high pitch, british accent` | 1009 | runda 17 | 5,17 s, SHA `04e09960`, tempo ×0,85 |
+| `nv_ta2_kurier_pryor` | kurier baronessy Pryor; uroczysty, potem posępny po jej śmierci | `male, middle-aged, moderate pitch` | 23 | `new_voices_prod.py` | 6,41 s, SHA `42c6765f` |
+| `nv_ta2_elfka_aymhelin` | elfka z Aymhelin, łowczyni sług wroga; chłodna, zdystansowana | `female, young adult, low pitch` | 37 | `new_voices_prod.py` | 7,32 s, SHA `1b788b13` |
