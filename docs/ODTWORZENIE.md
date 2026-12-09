@@ -391,7 +391,7 @@ Rundy 2–4 (Levirax i Delphyndra, `voice_designs_e22_r<N>.json`): te same kroki
 .venv/Scripts/python -I analysis/tools/recast_m4.py adopt nv_x=A nv_y=-
 ```
 
-- Kwestie z wielokropkiem (E22, D120): `evaluate` mierzy ostatnie słowo i słowa przed wielokropkiem w środku kwestii (znaczniki słów Whispera; reguły w `evaluate.ellipsis_faults`). Przy uwadze `wielokropek` `select` zleca ponowne podejście wolniej. Starsze podejścia sprawdza skrypt (`--dry-run` tylko raport, bez niego dopisuje pomiar do `evals.jsonl`; potem `select` i `generate --retake`):
+- Kwestie z wielokropkiem (E22, D120): `evaluate` mierzy ostatnie słowo i słowa przed wielokropkiem w środku kwestii (znaczniki słów Whispera; reguły w `evaluate.ellipsis_faults`). Przy uwadze `wielokropek` `select` zleca ponowne podejście wolniej. Starsze podejścia sprawdza skrypt (`--dry-run` tylko raport, bez niego dopisuje pomiar do `evals.jsonl`; potem `select` i `generate --retake`). Przed ponownymi podejściami mierzymy wszystkie podejścia, nie tylko wybrane (`--chosen`): podejście bez pomiaru nie ma uwagi, więc `select` wybrałby je zamiast nowego:
 
 ```bash
 .venv/Scripts/python -I analysis/tools/ellipsis_check.py --release m4 --engine omnivoice [--chosen] [--dry-run] [--report plik.json]

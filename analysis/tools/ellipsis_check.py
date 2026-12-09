@@ -12,7 +12,8 @@ Wielokropek to zawieszony głos: wzorem są podejścia ElevenLabs. Reguły na zn
   najmniejsze w kwestii).
 Nowe podejścia sprawdza już `evaluate`; ten skrypt dopisuje pomiar do ocen starszych podejść (ten sam wpis
 w evals.jsonl z polami `last_word_*` i `mid_stretch`), więc `select` daje im uwagę „wielokropek” i zleca ponowne podejście wolniej,
-jak przy uciętej końcówce.
+jak przy uciętej końcówce. Przed ponownymi podejściami mierzymy wszystkie podejścia (bez --chosen): podejście bez
+pomiaru nie ma uwagi, więc select wybrałby je zamiast nowego.
 
   .venv/Scripts/python -I analysis/tools/ellipsis_check.py --release m4 [--engine omnivoice|elevenlabs]
       [--chosen] [--limit N] [--report plik.json] [--dry-run]
