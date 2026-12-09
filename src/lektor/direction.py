@@ -92,9 +92,12 @@ SPLIT_RELEASES = ('m4',)
 SPLIT_RULES = ((r'(?i)(?<!\w)hrm+(?!\w)[.!?…,]*', 'Hmm.', None, SPEED_MIN),
                (r'^Zaraz!', 'Zaraz!', ('vaerix',), 1.0),
                # E22 (D120): przeciągnięte, wyciszane „są…” wymaga wolniejszego tempa (po VOICE_SPEED 1,0)
-               (r'Mgły dryfują i zmarli są…', 'Mgły dryfują i zmarli są…', ('vaerix',), round(1 / 1.2, 4)))
+               (r'Mgły dryfują i zmarli są…', 'Mgły dryfują i zmarli są…', ('vaerix',), round(1 / 1.2, 4)),
+               # E22 (D120, odsłuch 2026-12-09): zawieszone zakończenie za krótkie we wszystkich podejściach
+               (r'Leci mniej więcej tak\.\.\.', 'Leci mniej więcej tak...', ('kehli',), 1.0),
+               (r'Czy to nie trochę…', 'Czy to nie trochę…', ('narrator',), 1.0))
 # E22 (D120): fragmenty bez przycinania ciszy w finalize, gdy wybrzmiewająca końcówka jest częścią kwestii
-NO_TRIM_TEXTS = {'Mgły dryfują i zmarli są…'}
+NO_TRIM_TEXTS = {'Mgły dryfują i zmarli są…', 'Leci mniej więcej tak...', 'Czy to nie trochę…'}
 
 
 def voice_speed(voice, speed, release):

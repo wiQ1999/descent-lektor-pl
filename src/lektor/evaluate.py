@@ -525,9 +525,9 @@ def select():
             e['problems'] = problems(e, sim_median) + (['odsluch'] if e['take'] in rejected.get(fid, ()) else [])
         # Przy tych samych uwagach wygrywa podejście sprawdzone Whisperem (D96).
         # Podejście odrzucone w odsłuchu przegrywa z każdym innym (D116). Przy tym samym CER wygrywa wyraźna samogłoska
-        # na końcu kwestii (E22, vowel_cut).
+        # na końcu kwestii (E22, vowel_cut), a przed nią mniej uwag kontroli wielokropka (ellipsis_faults).
         best = min(es, key=lambda e: ('odsluch' in e['problems'], len(e['problems']) > 0, e.get('asr') is None, round(e['cer'] / 0.02),
-                                      vowel_cut(e), -(e['sim'] or 0), e['take']))
+                                      len(ellipsis_faults(e)), vowel_cut(e), -(e['sim'] or 0), e['take']))
         choice[fid] = {'take': best['take'], 'voice': best['voice'], 'speed': best['speed'], 'problems': best['problems'],
                        'cer': best['cer'], 'sim': best['sim'], 'cps': best['cps'], 'takes': len(es),
                        'asr': best.get('asr') is not None}

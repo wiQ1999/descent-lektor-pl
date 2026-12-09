@@ -58,6 +58,11 @@ def test_split_pieces_interjections():
     out, speeds = split_pieces([('text', 'vaerix', 'Hrm. Mgły dryfują i zmarli są…')], 'm4')
     assert [p[2] for p in out] == ['Hmm.', 'Mgły dryfują i zmarli są…']
     assert D.voice_speed('vaerix', speeds['Mgły dryfują i zmarli są…'], 'm4') == 1.0
+    # każda kwestia bez przycinania końcówki jest osobnym kawałkiem z własnym tempem (D120)
+    for text in D.NO_TRIM_TEXTS:
+        voice = next(v for p, r, v, s in D.SPLIT_RULES if r == text)[0]
+        out, speeds = split_pieces([('text', voice, text)], 'm4')
+        assert out == [('text', voice, text)] and text in speeds
 
 
 def test_drop_repeat():

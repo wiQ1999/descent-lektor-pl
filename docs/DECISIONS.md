@@ -1356,6 +1356,7 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - Zgoda na koszt (QA 2026-12-07): ok. 148 fragmentów OmniVoice i 9 fragmentów ElevenLabs (ok. 250 kr.).
   - Generowanie (2026-12-08/09): ElevenLabs 9 fragmentów za 256 kr. (klucz API 73 194 z 80 000), OmniVoice z trzema rundami ponownych podejść. Pokrycie m4 pełne (7871 z 7871 kwestii). Wszystkie 15 nowych głosów mają audio (24 fragmenty).
   - Luka w kontroli wielokropka: `ellipsis_check --chosen` zmierzył tylko podejścia wybrane, więc starsze podejście bez pomiaru nie miało uwagi i `select` wybrał je zamiast nowego (55 z 69 oznaczonych fragmentów). Pomiar wszystkich 820 podejść OmniVoice: 118 z 455 dotąd niezmierzonych z uwagą. Po trzech kolejnych rundach (34, 24, 18 fragmentów) uwaga „wielokropek” została przy 40 fragmentach (najlepsze z podejść). Przed ponownymi podejściami mierzymy wszystkie podejścia (`docs/ODTWORZENIE.md`).
+  - Odsłuch przed wydaniem (2026-12-09): jeździec `5663652a1ee5576d` ze złączonym „jak wiele” odrzucony (`rejected.json`). Za krótkie zawieszone zakończenie Kehli i narratora poprawiają reguły `direction.SPLIT_RULES` w tempie 1,0 i `NO_TRIM_TEXTS`: kwestia Kehli w całości, u narratora osobny fragment z ostatnim zdaniem (cytat zostaje w tempie 1,4). `select` przy tym samym CER woli podejście z mniejszą liczbą uwag kontroli wielokropka (9 wyborów zmienionych).
   - `audio-report` pomija w czasie GPU podejścia przejęte ręcznie z próbek (Vaerix „są…”), które nie mają `gen_s`.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
