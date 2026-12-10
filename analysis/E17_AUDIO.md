@@ -4,13 +4,13 @@ Wygenerowano przez `python -I -m lektor audio-report`. Model `omnivoice-08be0b4-
 
 ## Czas generowania
 
-Podejść: **23938** (1902104 znaków, 2518.8 min audio). Czas GPU: **97.0 h**, czyli **0.184 s na znak** i RTF 2.31 (mediana RTF podejść 2.51). Szczyt VRAM: 3.11 GB.
+Podejść: **23942** (1902489 znaków, 2519.3 min audio). Czas GPU: **97.0 h**, czyli **0.184 s na znak** i RTF 2.31 (mediana RTF podejść 2.51). Szczyt VRAM: 3.11 GB.
 
 | znaki fragmentu | podejścia | średnio s | s na znak |
 |---|---|---|---|
 | 0–29 | 5387 | 9.3 | 0.540 |
-| 30–79 | 8552 | 11.8 | 0.223 |
-| 80–159 | 7342 | 17.8 | 0.158 |
+| 30–79 | 8554 | 11.8 | 0.223 |
+| 80–159 | 7344 | 17.8 | 0.158 |
 | 160– | 2657 | 25.4 | 0.127 |
 
 Z T1 przejęte 6378 fragmentów bez generowania.
@@ -19,9 +19,9 @@ Na znak nowego tekstu (z podejściami bohaterów i ponownymi): 0.300 s. Cała gr
 
 ## Automat (D38)
 
-Fragmentów: **19565**. Z ponownym podejściem: 872. Bez zaakceptowanego podejścia po ponownym: **190** (koncowka 98, cer 65, wielokropek 40, barwa 12, tempo 12, zgubiony_fragment 3, cisza 1).
+Fragmentów: **19569**. Z ponownym podejściem: 872. Bez zaakceptowanego podejścia po ponownym: **190** (koncowka 100, cer 65, wielokropek 37, barwa 12, tempo 12, zgubiony_fragment 3, cisza 1).
 
-Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17910** z 19565. Pozostałe 1655 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
+Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozostałe 1655 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
 
 | głos | fragmenty | podejścia ocenione | CER wybranych (mediana) | barwa (mediana) | odrzucone |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17910** z 19565. Pozo
 | mok | 30 | 23 | 0.000 | 0.950 | 0 |
 | morant | 50 | 53 | 0.000 | 0.927 | 0 |
 | nara | 34 | 36 | 0.000 | 0.950 | 0 |
-| narrator | 11508 | 8641 | 0.000 | 0.926 | 69 |
+| narrator | 11512 | 8645 | 0.000 | 0.926 | 69 |
 | navoth | 37 | 39 | 0.000 | 0.903 | 0 |
 | nekrul | 23 | 93 | 0.000 | 0.890 | 9 |
 | nv_a2q11_medyk | 1 | 1 | 0.000 | 0.893 | 0 |
@@ -187,4 +187,4 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17910** z 19565. Pozo
 
 ## Pokrycie M4
 
-Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13793 / 13994 (98.6%)**. Wartości luk z zaakceptowanym audio: 54937 / 57913.
+Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13793 / 13994 (98.6%)**. Wartości luk z zaakceptowanym audio: 54941 / 57917.

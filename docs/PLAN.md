@@ -595,6 +595,7 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
    - mowa postaci w wartościach luk: podział zdań na głosy (`units`), 15 nowych głosów OmniVoice dla nowych ról (casting `new_voices_prod.py`), reszta w istniejących głosach;
    - generowanie (zgoda 2026-12-07: ok. 148 fragmentów OmniVoice, 9 ElevenLabs za ok. 250 kr.) i ponowne podejścia z uwagą „wielokropek”;
    - potem paczki i wydanie.
+7. Odsłuch i test w grze (2026-12-09/10): poprawki trzech kwestii z odsłuchu (jeździec, Kehli, zakończenie narratora w podejściu 3), sesja Q7 z lokalną paczką (licznik „zero” przed pierwszym odczytem, obrony wrogów z misji, łup z ulepszonym przedmiotem), replay 17 sesji z gry. Wydanie v1.2.0 (plugin 1.1.1) za zgodą użytkownika 2026-12-10.
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
 
