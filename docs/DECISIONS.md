@@ -1363,6 +1363,7 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
     - punktor listy łupu („- Owijka…”) psuł rodzaj „ulepszony/-a/-e” (`normalize.UPGRADE_LEAD`), więc łup z ulepszonym przedmiotem był niepełny.
   - Opis zakresu m4 w `wersja.txt` paczki: cała gra (`bundle.SCOPES`).
   - `audio-report` pomija w czasie GPU podejścia przejęte ręcznie z próbek (Vaerix „są…”), które nie mają `gen_s`.
+  - Wydanie v1.2.0 (QA 2026-12-10: numer v1.2.0, plugin bez zmian 1.1.1; zakończenie narratora `ad9d011ca3b3c122` w podejściu 3, pozostałe w `rejected.json`; wydanie bez ponownej sesji w grze). Paczki z commitu `7f97096`: 13 994 kwestii, 19 569 fragmentów. Gracze v1.1.1 pobierają ok. 60 MB (program i warstwa audio). Sprawdzone: świeża instalacja komendą z lokalnego serwera do folderu testowego z atrapą gry i odinstalowanie, aktualizacja instalacji użytkownika, sumy części obu manifestów, indeks Maca, `bash -n` instalatora Maca (bez zmian od v1.0.0).
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
