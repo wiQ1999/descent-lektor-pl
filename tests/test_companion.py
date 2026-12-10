@@ -55,6 +55,7 @@ LINES = [   # klucz, kategoria, przełącznik, tts, tekst
     ('CUTSCENE', 'narracja', 'narracja', 0, 'Przerywnik.'),
     ('ACT', 'aktywacje', 'aktywacje', 1, 'Wróg atakuje {0}'),
     ('GOAL_COUNT', 'cel_misji', 'cele', 1, 'Znajdź klucz ({0}/4)'),
+    ('GOAL_RAW', 'cel_misji', 'cele', 1, 'Znajdź klucz ({0}/4)'),
     ('GOAL_PAIR', 'cel_misji', 'cele', 1, 'Uratuj mnichów ({0} z {1})'),
     ('UI_CONTINUE', 'opcja_wyboru', 'okna_wyboru', 1, 'Kontynuuj'),
     ('SAY', 'dialog', 'dialogi', 1, 'Ruszajmy.'),
@@ -88,6 +89,9 @@ SEGMENTS = [    # klucz, idx, rodzaj, luka, typ luki, fragment, pauza po
     ('GOAL_PAIR', 1, 'text', None, None, None, 0.0),       # E22: przyimek „z” czytany z wartością drugiej luki
     ('GOAL_PAIR', 2, 'slot', 1, 'VariableInt', None, 0.0),
     ('GOAL_COUNT', 2, 'text', None, None, 'f_of4', 0.0),
+    ('GOAL_RAW', 0, 'text', None, None, 'f_goal', 0.1),
+    ('GOAL_RAW', 1, 'slot', 0, 'RawText', None, 0.06),
+    ('GOAL_RAW', 2, 'text', None, None, 'f_of4', 0.0),
     ('SAY', 0, 'text', None, None, 'f_say', 0.0),
     ('SAY#brynn', 0, 'text', None, None, 'f_say_brynn', 0.0),
     ('TREASURE', 0, 'slot', 1, 'RawText', None, 0.0),
@@ -105,7 +109,7 @@ VALUES = [
     ('GOAL_COUNT', 0, '3', 'f_three'), ('GOAL_COUNT', 0, '0', 'f_zero'),
     ('GOAL_PAIR', 0, '3', 'f_three'), ('GOAL_PAIR', 1, '4', 'f_of4'),
     ('UI_ENEMYDEFENSIVE_REMINDER', 0, 'ENEMY_DEFEND_ZEALOT', 'f_bandit'),
-    (LOOT, 0, 'do ekwipunku trafia', 'f_loot_head'), (LOOT, 0, 'złoto', 'f_gold'), (LOOT, 0, '15', 'f_fifteen'),
+    (LOOT, 0, 'do ekwipunku trafia', 'f_loot_head'), (LOOT, 0, 'złoto', 'f_gold'), (LOOT, 0, '15', 'f_fifteen'), (LOOT, 0, '0', 'f_zero'),
     (LOOT, 0, 'mikstura zdrowia', 'f_potion'),
     (FEATS, 0, 'HERO_KEHLI_NAME', 'f_keli'), (FEATS, 0, 'FEAT_X_DESC', 'f_map_name'),
 ]
@@ -185,6 +189,7 @@ def test_goal_with_empty_counter_reads_zero(lib):
     assert fids(u) == ['f_goal', 'f_zero', 'f_of4'] and not u.missing
     assert lib.resolve('GOAL_COUNT', [], text='Znajdź klucz').missing == ['luka:VariableInt']
     assert lib.resolve('SPAWN', [], text='(/4)').missing == ['luka:EntityName']
+    assert fids(lib.resolve('GOAL_RAW', [], text='Znajdź klucz (/4)')) == ['f_goal', 'f_zero', 'f_of4']   # licznik jako RawText
 
 
 def test_hero_variant_chosen_by_speaker(lib):

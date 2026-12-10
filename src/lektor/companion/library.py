@@ -122,9 +122,9 @@ class Library:
     def zero_counter(self, key):
         """Argumenty z zerem w lukach liczbowych celu, którego licznik gra jeszcze nie wpisała (E22)."""
         slots = {s['arg']: s['arg_type'] for s in self.segments.get(key, []) if s['kind'] == 'slot' and s['arg'] >= 0}
-        if not slots or any(t != 'VariableInt' for t in slots.values()):
+        if not slots or any(t not in ('VariableInt', 'RawText') for t in slots.values()):   # licznik bywa RawText (Q2)
             return []
-        return [{'i': i, 'type': 'VariableInt', 'as_key': '0', 'value': '0'} for i in range(max(slots) + 1)]
+        return [{'i': i, 'type': slots.get(i, 'VariableInt'), 'as_key': '0', 'value': '0'} for i in range(max(slots) + 1)]
 
     def arg_hero(self, key, args):
         """E16 (D101): bohater z luki {N} kwestii narratora, gdy jego wypowiedź ma własną wersję (ARG:N)."""
