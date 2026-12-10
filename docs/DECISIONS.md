@@ -1357,6 +1357,11 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - Generowanie (2026-12-08/09): ElevenLabs 9 fragmentów za 256 kr. (klucz API 73 194 z 80 000), OmniVoice z trzema rundami ponownych podejść. Pokrycie m4 pełne (7871 z 7871 kwestii). Wszystkie 15 nowych głosów mają audio (24 fragmenty).
   - Luka w kontroli wielokropka: `ellipsis_check --chosen` zmierzył tylko podejścia wybrane, więc starsze podejście bez pomiaru nie miało uwagi i `select` wybrał je zamiast nowego (55 z 69 oznaczonych fragmentów). Pomiar wszystkich 820 podejść OmniVoice: 118 z 455 dotąd niezmierzonych z uwagą. Po trzech kolejnych rundach (34, 24, 18 fragmentów) uwaga „wielokropek” została przy 40 fragmentach (najlepsze z podejść). Przed ponownymi podejściami mierzymy wszystkie podejścia (`docs/ODTWORZENIE.md`).
   - Odsłuch przed wydaniem (2026-12-09): jeździec `5663652a1ee5576d` ze złączonym „jak wiele” odrzucony (`rejected.json`). Za krótkie zawieszone zakończenie Kehli i narratora poprawiają reguły `direction.SPLIT_RULES` w tempie 1,0 i `NO_TRIM_TEXTS`: kwestia Kehli w całości, u narratora osobny fragment z ostatnim zdaniem (cytat zostaje w tempie 1,4). `select` przy tym samym CER woli podejście z mniejszą liczbą uwag kontroli wielokropka (9 wyborów zmienionych).
+  - Sesja w grze z lokalną paczką (2026-12-10, Q7): nakładka i dialogi działają. Poprawki ze zgłoszenia i z replayu dziennika:
+    - cel misji przed pierwszym odczytem licznika przychodzi z tekstem „(/2)” bez argumentów, więc narrator pomijał „zero”. Companion czyta wtedy zero w lukach liczbowych (`library.EMPTY_COUNTER`, `zero_counter`);
+    - obrony wrogów z misji (`ENEMY_Q7_XENITH_DEFEND`, smok, zły Brynn, zły Galaden) nie miały wartości luki przypomnienia o obronie, bo `scope` brał tylko `ENEMY_DEFEND_*`: 4 nowe fragmenty narratora;
+    - punktor listy łupu („- Owijka…”) psuł rodzaj „ulepszony/-a/-e” (`normalize.UPGRADE_LEAD`), więc łup z ulepszonym przedmiotem był niepełny.
+  - Opis zakresu m4 w `wersja.txt` paczki: cała gra (`bundle.SCOPES`).
   - `audio-report` pomija w czasie GPU podejścia przejęte ręcznie z próbek (Vaerix „są…”), które nie mają `gen_s`.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)

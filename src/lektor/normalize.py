@@ -145,7 +145,7 @@ GLYPH_TERMS = {'': 'TERM_DAMAGE', '': 'TERM_FATIGUE', '': 'TERM_HEALTH_
 # Ikona ulepszenia po nazwie przedmiotu (D103): przymiotnik przed nazwą w rodzaju jej pierwszego wyrazu.
 UPGRADE_GLYPH = ''
 UPGRADE_NAME = re.compile(r'([^,:;.!?\n]*?)[ \t]*')
-UPGRADE_LEAD = re.compile(r'^(.*(?:^|\s)(?:i|oraz|albo|lub)\s+|\s*)(.*)$', re.S)     # nazwa po ostatnim spójniku
+UPGRADE_LEAD = re.compile(r'^(.*(?:^|\s)(?:i|oraz|albo|lub)\s+|\s*(?:[-–•]\s+)?)(.*)$', re.S)     # nazwa po ostatnim spójniku
 UPGRADED_FORMS = {'m': 'ulepszony', 'f': 'ulepszona', 'n': 'ulepszone', 'pl': 'ulepszone', 'mp': 'ulepszeni'}
 # Pierwszy wyraz nazwy, którego rodzaju nie widać po końcówce (liczba mnoga, żeński na spółgłoskę).
 HEAD_GENDER = {'opiekunowie': 'mp', 'baszty': 'pl', 'bełty': 'pl', 'rękawiczki': 'pl', 'gogle': 'pl', 'karwasze': 'pl',

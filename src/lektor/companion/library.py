@@ -17,6 +17,8 @@ from .. import normalize as N
 
 SPRITE = re.compile(r'<sprite=\d+>')
 KEY = re.compile(r'\b[A-Z][A-Z0-9_]+\b')
+# E22: cel misji przed pierwszym odczytem licznika: gra pokazuje „(/2)” bez argumentów, a na ekranie zaraz „(0/2)”
+EMPTY_COUNTER = re.compile(r'\(\s*/\s*\d')
 LIST_GAP = 0.15         # między wartościami listy {n} (np. kilku wrogów)
 LOOT = '@LOOT'          # slot_values: teksty listy łupu (D51)
 FEATS = '@FEATS'        # slot_values: nazwy wyzwań (klucz opisu) i imiona bohaterów (l16)
@@ -110,9 +112,19 @@ class Library:
         if line is None:
             return Utterance(key, missing=['klucz'])
         u = Utterance(key, line['category'], line['toggle'], via=via, tts=bool(line['tts']))
+        args = list(args or [])
+        if not args and text and EMPTY_COUNTER.search(text):
+            args = self.zero_counter(key)
         if u.tts:
-            self._fill(u, key, list(args or []), depth)
+            self._fill(u, key, args, depth)
         return u
+
+    def zero_counter(self, key):
+        """Argumenty z zerem w lukach liczbowych celu, którego licznik gra jeszcze nie wpisała (E22)."""
+        slots = {s['arg']: s['arg_type'] for s in self.segments.get(key, []) if s['kind'] == 'slot' and s['arg'] >= 0}
+        if not slots or any(t != 'VariableInt' for t in slots.values()):
+            return []
+        return [{'i': i, 'type': 'VariableInt', 'as_key': '0', 'value': '0'} for i in range(max(slots) + 1)]
 
     def arg_hero(self, key, args):
         """E16 (D101): bohater z luki {N} kwestii narratora, gdy jego wypowiedź ma własną wersję (ARG:N)."""

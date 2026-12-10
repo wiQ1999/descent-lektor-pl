@@ -1,6 +1,7 @@
 """Normalizacja: znaczniki, ikony i liczby z odmianą. Zdania testowe są własne, nie z gry."""
 import pytest
 
+from lektor import normalize as N
 from lektor.normalize import cardinal, clean_markup, normalize, ordinal
 
 DMG = '<link=TERM_DAMAGE>X</link>'
@@ -84,6 +85,11 @@ def test_icons_without_word_get_glossary_name(text, expected):
 def test_upgrade_icon_becomes_adjective_before_name(text, expected):
     """D103: ikona ulepszenia po nazwie przedmiotu, przymiotnik w rodzaju nazwy."""
     assert normalize(text) == expected
+
+
+def test_upgrade_after_list_bullet():
+    """E22: punktor listy łupu przed nazwą nie zmienia rodzaju przymiotnika."""
+    assert N.upgraded('Dodano:\n  - Szara peleryna \uf5e2 (receptura).') == 'Dodano:\n  - ulepszona Szara peleryna (receptura).'
 
 
 @pytest.mark.parametrize('text, expected', [

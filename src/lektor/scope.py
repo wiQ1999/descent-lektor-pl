@@ -415,7 +415,8 @@ def collect(game, terms, release='m1', only=None):
                     refs[key].append({'key': key, 'role': 'message', 'node_type': 'PreviewKey',
                                       'kind': G.source_kind(bundle), 'bundle': bundle, 'owner': owner, 'graph': None,
                                       'seq': None, 'conds': [], 'speakers': [], 'args': []})
-            var_keys[DEFENSE_VAR] |= {k for k in terms if k.startswith('ENEMY_DEFEND_')}
+            # E22: także obrony wrogów z misji (np. ENEMY_Q7_XENITH_DEFEND), nie tylko ENEMY_DEFEND_*
+            var_keys[DEFENSE_VAR] |= {k for k in terms if k.startswith('ENEMY_DEFEND_') or re.match(r'ENEMY_\w+_DEFEND$', k)}
             # D103: podglądy wybierane w kodzie gry i luki z kluczem przedmiotu z łupu
             for key in CODE_PREVIEWS:
                 if key not in group_of and (terms.get(key) or {}).get('text'):

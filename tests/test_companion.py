@@ -21,6 +21,7 @@ FRAGMENTS = {           # id: (tekst, sekundy)
     'f_bandit': ('bandyta', 0.25),
     'f_witch': ('czarna wiedźma', 0.25),
     'f_three': ('trzy', 0.25),
+    'f_zero': ('zero', 0.25),
     'f_goal': ('Znajdź klucz.', 0.5),
     'f_found': ('Zdobywasz', 0.5),
     'f_choice': ('Idziemy dalej.', 0.5),
@@ -101,7 +102,7 @@ VALUES = [
     ('COUNT', 0, '3', 'f_three'),
     ('NEW_GOAL', 0, 'GOAL', None),
     ('ACT', 0, 'ENEMY_BANDIT', 'f_bandit'),
-    ('GOAL_COUNT', 0, '3', 'f_three'),
+    ('GOAL_COUNT', 0, '3', 'f_three'), ('GOAL_COUNT', 0, '0', 'f_zero'),
     ('GOAL_PAIR', 0, '3', 'f_three'), ('GOAL_PAIR', 1, '4', 'f_of4'),
     ('UI_ENEMYDEFENSIVE_REMINDER', 0, 'ENEMY_DEFEND_ZEALOT', 'f_bandit'),
     (LOOT, 0, 'do ekwipunku trafia', 'f_loot_head'), (LOOT, 0, 'złoto', 'f_gold'), (LOOT, 0, '15', 'f_fifteen'),
@@ -176,6 +177,14 @@ def test_counter_reads_number_and_total_only(lib):
     assert fids(u) == ['f_three', 'f_of4'] and u.complete
     u = lib.resolve('GOAL_PAIR', [num('3', 0), num('4', 1)])
     assert fids(u) == ['f_three', 'f_of4'] and not u.missing
+
+
+def test_goal_with_empty_counter_reads_zero(lib):
+    # gra wysyła cel przed pierwszym odczytem licznika: tekst „(/4)” bez argumentów, na ekranie „(0/4)”
+    u = lib.resolve('GOAL_COUNT', [], text='Znajdź klucz (/4)')
+    assert fids(u) == ['f_goal', 'f_zero', 'f_of4'] and not u.missing
+    assert lib.resolve('GOAL_COUNT', [], text='Znajdź klucz').missing == ['luka:VariableInt']
+    assert lib.resolve('SPAWN', [], text='(/4)').missing == ['luka:EntityName']
 
 
 def test_hero_variant_chosen_by_speaker(lib):
