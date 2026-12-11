@@ -1365,6 +1365,51 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - `audio-report` pomija w czasie GPU podejścia przejęte ręcznie z próbek (Vaerix „są…”), które nie mają `gen_s`.
   - Wydanie v1.2.0 (QA 2026-12-10: numer v1.2.0, plugin bez zmian 1.1.1; zakończenie narratora `ad9d011ca3b3c122` w podejściu 3, pozostałe w `rejected.json`; wydanie bez ponownej sesji w grze). Paczki z commitu `7f97096`: 13 994 kwestii, 19 569 fragmentów. Gracze v1.1.1 pobierają ok. 60 MB (program i warstwa audio). Sprawdzone: świeża instalacja komendą z lokalnego serwera do folderu testowego z atrapą gry i odinstalowanie, aktualizacja instalacji użytkownika, sumy części obu manifestów, indeks Maca, `bash -n` instalatora Maca (bez zmian od v1.0.0).
 
+### D121 · 2026-12-11 · E23: zgłoszenia z gry na prywatny kanał Discord
+**Decyzja:**
+- Zgłoszenie z nakładki (E18) companion wysyła webhookiem na prywatny kanał serwera Discord projektu (właściciel: użytkownik). Kopia zostaje w `zgloszenia/` jak dotąd.
+- Odrzucone warianty:
+  - GitHub Issues prosto z gry: token w publicznej paczce pozwala też edytować i zamykać issues, konto GitHub gracza wymaga logowania każdego gracza, a pośrednik w chmurze to dodatkowa infrastruktura;
+  - Sentry, Supabase, Google Forms: dane u kolejnej firmy, brak zrzutu albo brak powiadomień;
+  - zip do ręcznego wysłania: nie trafia od razu.
+- Zgoda: okno zgody pojawia się przy zgłoszeniu, dopóki zgoda nie jest zapisana (QA 2026-12-11, zastępuje pierwotne „przy każdym zgłoszeniu”). Szczegóły w planie poniżej. Bez zgody i bez sieci zgłoszenie zostaje lokalnie.
+- Wysyłamy tylko minimum potrzebne do poprawki (QA 2026-12-11): podstawę (kategoria, opis gracza, klucz kwestii, głos, id fragmentów, ustawienia lektora, wersja paczki, system) oraz zrzut ekranu, zdarzenia z ostatnich 60 s i historię z kolejką (same klucze i id). Teksty fragmentów nie wychodzą, bo odczytamy je lokalnie z bazy po id. Bez ścieżek z nazwą konta, nazwy komputera i innych identyfikatorów. Informację dla gracza (co, dokąd, jak długo, jak poprosić o usunięcie) dostaje `LICENSE.md` (D76).
+- URL webhooka leży poza repo (`.env.discord.local`, ignorowany, wzór w śledzonym `.env.discord.local.example`), a `bundle` wpisuje go do paczki (QA 2026-12-11). Wyciek URL pozwala tylko pisać na kanał: wtedy nowy webhook i wydanie z nowym adresem (aktualizacja pobiera tylko zmienioną część).
+- Kanał forum, osobny wątek na zgłoszenie (QA 2026-12-11). Kategoria stoi w nazwie wątku, bez tagów nadawanych z paczki, więc zmiana kategorii nie wymaga zmian na serwerze. Tagi stanu (np. nowe, poprawione) użytkownik nadaje ręcznie. Kanały forum są tylko na serwerach w trybie społeczności (dokumentacja Discorda).
+- Odczyt zgłoszeń przez agenta później: bot z prawem odczytu kanału, własny skrypt albo MCP społeczności po QA (oficjalnego MCP Discorda do czatu nie ma).
+- MCP dokumentacji Discorda (oficjalny, `https://docs.discord.com/mcp`, tylko odczyt) w `.mcp.json` jako `discord-docs`.
+- Do sprawdzenia: warunki Discorda i przekazanie danych do USA.
+
+**Test webhooka (2026-12-11, serwer i kanał założone przez użytkownika, URL w `.env.discord.local`):**
+- Zgłoszenie próbne bez danych z gry (embed z kategorią, kluczem, głosem i wersją, zrzut zastępczy PNG w embedzie przez `attachment://`, `zgloszenie.json` jako załącznik): HTTP 200 w 1,6 s, `urllib` ze stdlib w `multipart/form-data` z `payload_json`.
+- Limit załącznika: 19 MiB przechodzi (13 s), 21 MiB daje 413 (`40005`). Zgadza się z dokumentacją: 20 MiB na plik, 25 MiB na całe żądanie (`discord-docs`). Zrzut PNG mieści się bez zmniejszania.
+- Limit tempa webhooka: 5 żądań w koszyku, odnowienie po ok. 1 s (nagłówki `x-ratelimit-*`). Companion czeka według `x-ratelimit-reset-after` i ponawia po 429.
+- Certyfikaty: Python z paczki Windows (python-build-standalone 3.12.15, OpenSSL 3.5.9) łączy się z discord.com bez `certifi`. Domyślny `User-Agent` urllib dostaje 403 od Discorda, więc companion wysyła własny (`LektorPL (…, wersja)`). Mac do sprawdzenia: python-build-standalone na macOS nie czyta pęku kluczy systemu, więc pewnie potrzebne będzie `certifi`.
+
+**Plan E23 (QA 2026-12-11, `docs/PLAN.md` E23):**
+1. Serwer (robi użytkownik): tryb społeczności (wymaga kanału zasad i kanału aktualizacji), prywatny kanał forum `zgłoszenia` z tagami stanu, webhook na tym kanale i jego URL w `.env.discord.local`. Webhook kanału tekstowego z testu usuwamy.
+2. Repo: `.env.discord.local.example` (wiersz `DISCORD_WEBHOOK_URL=`) i wyjątek w `.gitignore`.
+3. Nakładka (plugin):
+   - plansza kategorii 1–6 z opcjonalnym polem opisu (do ok. 300 znaków); gdy pole ma fokus, klawisze nie trafiają do gry ani do skrótów;
+   - po zatwierdzeniu, jeśli `[zgloszenia] zgoda` nie jest `true`, okno zgody: co wysyłamy i dokąd, że wybór zapisuje się w pliku `ustawienia.toml` paczki (`[zgloszenia] zgoda`, tam można go zmienić), i tylko dwa przyciski: „Zgadzam się” i „Nie zgadzam się”;
+   - zgoda zapisuje się w pliku i zgłoszenie wychodzi; niezgoda zapisuje zgłoszenie tylko lokalnie, a okno wraca przy następnym zgłoszeniu; przy zapisanej zgodzie okna nie ma;
+   - ten sam przebieg dla „Zgłoś” z historii; komunikat po wszystkim: wysłane, zapisane lokalnie albo do wysłania później.
+4. Companion:
+   - zdarzenie `report` z polami `opis` i `wyslij`, lokalny `zgloszenie.json` pełny jak dotąd;
+   - nowy moduł wysyłki z białą listą pól: kwestia, gra teraz, kolejka i historia jako klucze, głos i id fragmentów (bez `text` i ścieżek plików); zdarzenia z 60 s bez pól z tekstem gry, ze ścieżkami skróconymi do nazwy pliku;
+   - wątek forum: nazwa „[kategoria] klucz · głos · początek opisu” (do 100 znaków), embed jak w teście, załączniki `ekran.png` i `zgloszenie.json`, `allowed_mentions` puste, żeby opis nie mógł oznaczać ludzi;
+   - TLS zawsze przez `certifi` (ten sam tor na Windows i Macu), własny `User-Agent`, obsługa 429 według `x-ratelimit-reset-after`; zrzut ponad 19 MiB idzie jako JPEG;
+   - kolejka: niewysłane zgłoszenia ze zgodą mają znacznik w swoim folderze i wychodzą przy następnym starcie companiona albo po udanej wysyłce, z limitem prób;
+   - zgoda w `ustawienia.toml` przez istniejący zapis ustawień (`control`), stan zgody w `state` dla nakładki.
+5. Paczka: `bundle` czyta `.env.discord.local` i zapisuje adres w pliku konfiguracyjnym paczki; bez pliku wysyłka jest wyłączona (paczki deweloperskie). `certifi` w `requirements.in`, ponowna kompilacja `requirements-win.txt` i `requirements-mac.txt` z sumami. Szablon `ustawienia.toml` z sekcją `[zgloszenia]`.
+6. Dokumentacja: `LICENSE.md` (co, dokąd, jak długo, usunięcie na prośbę), odesłanie w `docs/INSTRUKCJA.md`, `docs/NAKLADKA_TEST.md`, `docs/ODTWORZENIE.md`, `CLAUDE.md`.
+7. Sprawdzenia przed testem użytkownika:
+   - pytest bez sieci: biała lista (brak tekstów gry, ścieżek i nazwy konta), multipart, nazwa wątku, 429, kolejka, zapis zgody;
+   - `dotnet build`, replay sesji z gry ze zgłoszeniami bez wysyłki;
+   - prawdziwe zgłoszenia na kanał forum z Pythona paczki Windows (`certifi`, wątek, załączniki, kolejka po odcięciu sieci);
+   - paczka Maca: `certifi` w kołach dla `aarch64-apple-darwin`, ścieżka `certifi.where()` w rozpakowanej paczce, `bash -n` skryptów.
+8. Test użytkownika: lokalnie na Windows i na Macu u znajomego (`docs/E23_ZGLOSZENIA_TEST.md`), potem wydanie v1.3.0 za zgodą.
+
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
 - Unity Audio jest wyłączone w obu buildach (`globalgamemanagers` → `AudioManager.m_DisableAudio = true`). Dźwięk gra obsługuje przez Wwise.

@@ -599,6 +599,21 @@ Cel: nowe profile ElevenLabs Laurel, L'trand i Veta, Levirax w akcie 2 w głosie
 
 **Kryteria ukończenia:** wybrane głosy w `direction.py` i `docs/CASTING.md`, pełne audio kwestii zmienionych głosów (`release_coverage.py`), testy przechodzą, paczki zbudowane, commit.
 
+## E23 · Zgłoszenia z gry na Discord (D121)
+
+Cel: zgłoszenie z nakładki trafia od razu do wątku na prywatnym kanale forum serwera Discord projektu. Zgoda gracza jest zapisana w `ustawienia.toml`, a wysyłane jest tylko minimum danych. Kopia zostaje lokalnie.
+
+1. Serwer: tryb społeczności, kanał forum `zgłoszenia`, webhook (użytkownik). Test webhooka zrobiony 2026-12-11 (D121).
+2. `.env.discord.local.example` i wyjątek w `.gitignore`.
+3. Nakładka: opcjonalny opis na planszy kategorii, okno zgody („Zgadzam się” albo „Nie zgadzam się”), dopóki zgoda nie jest zapisana.
+4. Companion: wysyłka z białą listą pól, wątek forum z kategorią w nazwie, `certifi`, kolejka niewysłanych.
+5. Paczka: adres webhooka z `.env.discord.local`, `certifi` w kołach obu systemów, sekcja `[zgloszenia]` w `ustawienia.toml`.
+6. Dokumentacja: `LICENSE.md`, `docs/INSTRUKCJA.md`, `docs/NAKLADKA_TEST.md`, `docs/ODTWORZENIE.md`.
+7. Sprawdzenia: pytest bez sieci, build pluginu, replay, prawdziwe zgłoszenia z Pythona paczki Windows, koła i `certifi` paczki Maca.
+8. Test użytkownika na Windows i na Macu u znajomego (`docs/E23_ZGLOSZENIA_TEST.md`), potem wydanie v1.3.0 za zgodą.
+
+**Kryteria ukończenia:** zgłoszenie z gry tworzy wątek z opisem, zrzutem i oczyszczonym JSON-em na obu systemach; bez zgody i bez sieci zostaje lokalnie; testy przechodzą; commit.
+
 ## E12 · Katalog treści gry (później)
 
 Uporządkowanie treści całej gry do nagrania: kategorie, mówcy, scenariusze, przedmioty i miejsce na poprawki, np. zapis fonetyczny. Sposób przechowywania dobieram sam (D77). Katalog leży w projekcie, w `analysis/work/`, poza Git (D76). Plan etapu przedstawię przed startem.

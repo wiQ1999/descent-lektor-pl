@@ -9,6 +9,10 @@
         "3.13",
         "${CLAUDE_PROJECT_DIR:-.}/analysis/tools/elevenlabs/launch_mcp.py"
       ]
+    },
+    "discord-docs": {
+      "type": "http",
+      "url": "https://docs.discord.com/mcp"
     }
   }
 }

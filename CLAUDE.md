@@ -187,7 +187,10 @@ uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py [--p
 - Arkusz porównawczy głosów (E11): `.venv/Scripts/python -I analysis/tools/voice_compare.py pick|status|score|sheet`, opisy wariantów w `analysis/tools/voice_designs_e11.json`, szablon stron `voice_compare.html`, wyniki w `analysis/work/compare/e11/`.
 - Arkusz obsady E14 (nowe postacie i złoczyńcy): `analysis/tools/voice_compare_e14.py` (kroki w nagłówku skryptu, `design` i `clone` w środowisku OmniVoice), opisy w `voice_designs_e14.json`, wyniki w `analysis/work/compare/e14/`. Katalog wyjściowy MCP ElevenLabs tworzymy przed wywołaniem.
 - Płatne narzędzia wywołujemy tylko za zgodą użytkownika. Testy automatyczne nie łączą się z siecią.
+
 - Hooki z `.claude/settings.json` zapisują koszt każdego płatnego wywołania. Log nie zawiera tekstów.
+
+Zgłoszenia na Discord (E23, D121): webhook tworzy wątek na prywatnym kanale forum. Zgoda gracza jest w `ustawienia.toml` (`[zgloszenia] zgoda`), a okno zgody pojawia się, dopóki jej nie ma. Wysyłamy tylko minimum danych (bez tekstów gry i ścieżek). URL webhooka w nieśledzonym `.env.discord.local`. Dokumentacja Discorda: serwer MCP `discord-docs` (`.mcp.json`, tylko odczyt).
 
 - Python uruchamiamy z `-I`.
 - `analysis/tools/normalize_pl.py` to nakładka na `lektor.normalize`; skrypty E0 wymagają pakietu `lektor` w `.venv`.
