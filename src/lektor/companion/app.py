@@ -23,11 +23,15 @@ import time
 
 from . import config as C
 from . import control as K
+from . import discord as D
 from .director import Director
 from .library import Library
 from .player import NullPlayer, Player
 
 END = object()
+SEND_NOTICES = {'wyslane': 'Zgłoszenie wysłane autorowi lektora',
+                'pozniej': 'Brak połączenia: zgłoszenie zostanie wysłane później',
+                'blad': 'Nie udało się wysłać zgłoszenia (zostaje na tym komputerze)'}
 
 
 def log_dir():
@@ -167,10 +171,12 @@ class Remote:
     """Polecenia i zgłoszenia z gry oraz stan odsyłany do nakładki pluginu."""
     HEARTBEAT_S = 1.0
 
-    def __init__(self, cfg, director, link, log, logs=None, save=True):
+    def __init__(self, cfg, director, link, log, logs=None, save=True, sender=None):
         self.cfg, self.director, self.link, self.log = cfg, director, link, log
         self.reports = K.reports_dir(logs or log_dir())
         self.save = save
+        self.sender = sender                            # wysyłka na Discord (E23, D121) albo None
+        self.consent = bool((cfg.get('zgloszenia') or {}).get('zgoda', False))
         self.events = collections.deque(maxlen=800)    # (czas odbioru, zdarzenie pluginu)
         self.sent_version, self.sent_at, self.count = None, -1e9, 0
 
@@ -180,13 +186,26 @@ class Remote:
         if name not in ('control', 'report'):
             self.events.append((recv, ev))
             return False
-        if name == 'control':
+        if name == 'control' and ev.get('cmd') == 'zgoda':
+            self._consent(bool(ev.get('value')))
+        elif name == 'control':
             what = self.director.control(ev.get('cmd'), ev.get('value'), recv)
             if what and self.save:
                 self._store(*what)
         else:
             self._report(ev, recv)
         return True
+
+    def _consent(self, value):
+        """Zgoda gracza na wysyłanie zgłoszeń: zapis w ustawienia.toml ([zgloszenia] zgoda)."""
+        self.consent = value
+        self.director.version += 1
+        self.log({'ev': 'consent', 'value': value})
+        if self.save:
+            try:
+                K.set_setting(self.cfg['file'], 'zgoda', value, 'zgloszenia')
+            except OSError as e:
+                self.log({'ev': 'setting_error', 'key': 'zgoda', 'error': str(e)})
 
     def _store(self, key, section):
         d = self.director
@@ -198,12 +217,20 @@ class Remote:
             self.log({'ev': 'setting_error', 'key': key, 'error': str(e)})
 
     def _report(self, ev, recv):
-        folder = ev.get('dir') or os.path.join(self.reports, time.strftime('%Y%m%d-%H%M%S'))
+        # Replay nie pisze do folderu zgłoszenia z dziennika (to folder gracza): zgłoszenie trafia obok dzienników replayu.
+        folder = (ev.get('dir') if self.save else None) or os.path.join(self.reports, time.strftime('%Y%m%d-%H%M%S'))
         try:
             path = K.write_report(folder, ev, self.director, list(self.events), list(getattr(self.log, 'recent', [])), recv)
             self.count += 1
-            self.log({'ev': 'report', 'category': ev.get('category'), 'token': ev.get('token'), 'dir': os.path.basename(folder)})
-            self.director._say('Zgłoszenie zapisane: %s' % K.CATEGORIES.get(ev.get('category'), 'inne'))
+            online = bool(ev.get('wyslij')) and self.consent and self.sender is not None
+            self.log({'ev': 'report', 'category': ev.get('category'), 'token': ev.get('token'), 'dir': os.path.basename(folder),
+                      'opis': bool(ev.get('opis')), 'send': online})
+            if online:
+                D.mark_pending(folder)
+                self.sender.submit(folder)
+                self.director._say('Wysyłanie zgłoszenia…')
+            else:
+                self.director._say('Zgłoszenie zapisane na tym komputerze: %s' % K.CATEGORIES.get(ev.get('category'), 'inne'))
             return path
         except (OSError, ValueError, TypeError) as e:
             self.log({'ev': 'report_error', 'error': repr(e)})
@@ -213,9 +240,23 @@ class Remote:
     def message(self, now):
         return {'ev': 'state', **self.director.state(now), 'keys': self.cfg.get('skroty') or K.KEYS,
                 'categories': [{'id': k, 'label': v} for k, v in K.CATEGORIES.items()],
-                'reports': self.count, 'reports_dir': self.reports, 'model': self.director.lib.model}
+                'reports': self.count, 'reports_dir': self.reports, 'model': self.director.lib.model,
+                'report_online': self.sender is not None, 'report_consent': self.consent}
+
+    def results(self):
+        """Wyniki wysyłki z wątku Sendera jako komunikaty w grze (tylko dla zgłoszeń z tej sesji)."""
+        if self.sender is None:
+            return
+        while True:
+            try:
+                folder, outcome, announce = self.sender.results.get_nowait()
+            except queue.Empty:
+                return
+            if announce:
+                self.director._say(SEND_NOTICES.get(outcome, SEND_NOTICES['blad']))
 
     def pump(self, now):
+        self.results()
         if not self.link.connected:
             return
         d = self.director
@@ -260,7 +301,16 @@ def run(cfg, replay=None, audio=True, speed=1.0, max_gap=None, tcp=False, drain=
     inbox = queue.Queue()
     plugin_lag = []
     link = Link()
-    remote = Remote(cfg, director, link, log, logs, save=not replay)
+    sender = None
+    url = None if replay else D.webhook_url()
+    if url:
+        reports = K.reports_dir(logs or log_dir())
+        consent = lambda: remote.consent
+        sender = D.Sender(url, reports, consent, D.package_version(os.path.dirname(os.path.abspath(cfg['file'])) if cfg.get('file') else None), log)
+    remote = Remote(cfg, director, link, log, logs, save=not replay, sender=sender)
+    if sender:
+        sender.start()
+    log({'ev': 'report_channel', 'online': sender is not None})
     started = next_check = time.perf_counter()
     reason = None
     if not replay:

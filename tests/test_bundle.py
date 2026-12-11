@@ -21,6 +21,7 @@ def fake(tmp_path, monkeypatch):
     for name in B.PLUGIN_FILES:
         (bin_dir / name).write_bytes(b'MZ' + name.encode())
     monkeypatch.setattr(B, 'PLUGIN_BIN', str(bin_dir))
+    monkeypatch.setattr(B, 'write_webhook', lambda dest: False)       # adres webhooka sprawdza test_discord
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w') as z:
         z.writestr('x86/winhttp.dll', b'doorstop x86')

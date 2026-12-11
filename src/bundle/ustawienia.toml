@@ -48,6 +48,13 @@ menu = "Ctrl+L"                         # otwiera albo zamyka menu lektora
 [podsumowanie]
 statystyki = true           # false: okno podsumowania gry bez paneli lektora
 
+# Zgłoszenia błędów z gry: zgoda na wysyłanie ich na prywatny serwer Discord autora lektora.
+# Wysyłane są kategoria, opis, klucz kwestii, głos, ustawienia lektora, wersja, system, zrzut ekranu i zdarzenia
+# z ostatniej minuty, bez tekstów gry i bez nazw z dysku. Szczegóły w LICENSE.md. Kopia zgłoszenia zawsze zostaje
+# w folderze zgloszenia. Gra pyta o zgodę przy zgłoszeniu, dopóki tu jest false.
+[zgloszenia]
+zgoda = false               # true: zgłoszenia wychodzą bez pytania; false: pytanie przy każdym zgłoszeniu
+
 # Start lektora razem z grą.
 [plugin]
 autostart = true            # false: lektor nie startuje sam (tylko do testów)

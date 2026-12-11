@@ -12,7 +12,7 @@ Plugin 0.5.0 (E18, D110). Próbę zrobiliśmy na branchu `feature/in-game-overla
   | Ctrl+M | wycisza albo włącza lektora |
   | Ctrl+R | powtarza ostatnią kwestię |
   | Ctrl+S | ucina bieżącą kwestię |
-  | Ctrl+B | zgłoszenie błędu: zrzut ekranu, potem cyfra 1–6 (0 albo Backspace anuluje) |
+  | Ctrl+B | zgłoszenie błędu: zrzut ekranu, kategoria (cyfra 1–6 albo klik), opcjonalny opis, Enter; Esc, 0 albo Backspace anuluje (E23) |
   | Ctrl+L | menu lektora |
 
   Skróty można zmienić w `ustawienia.toml`, w sekcji `[skroty]`.
@@ -29,7 +29,8 @@ Plugin 0.5.0 (E18, D110). Próbę zrobiliśmy na branchu `feature/in-game-overla
   Zmiany tempa, głośności, statystyk i kategorii zapisują się od razu w `ustawienia.toml`.
 - **Zgłoszenia** trafiają do folderu `zgloszenia\<data-godzina>\` w paczce. Każde ma:
   - `ekran.png`;
-  - `zgloszenie.json`: kategorię, kwestię z kluczami, głosem i fragmentami nagrań oraz ostatnie 60 s zdarzeń pluginu i companiona.
+  - `zgloszenie.json`: kategorię, opis gracza, kwestię z kluczami, głosem i fragmentami nagrań oraz ostatnie 60 s zdarzeń pluginu i companiona;
+  - za zgodą gracza (E23, D121) także wątek na kanale forum Discord: `wyslane.json` po wysyłce albo `do_wyslania.json` z liczbą prób. Lista kontrolna: `docs/E23_ZGLOSZENIA_TEST.md`.
 
 ## Przygotowanie (Windows)
 

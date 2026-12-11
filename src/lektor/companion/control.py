@@ -12,6 +12,7 @@ import time
 TEMPO_MIN, TEMPO_MAX, TEMPO_STEP = 0.8, 1.6, 0.1
 VOLUME_STEP = 0.1
 REPORT_WINDOW_S = 60.0          # ile sekund zdarzeń przed zgłoszeniem trafia do pliku
+OPIS_MAX = 300                  # opis gracza w zgłoszeniu (E23, D121)
 
 CATEGORIES = {                  # id z pluginu -> opis (kolejność = cyfry 1–6 w grze)
     'glos': 'zły głos',
@@ -174,6 +175,7 @@ def write_report(folder, ev, director, plugin_events, companion_events, now):
         'czas': time.strftime('%Y-%m-%d %H:%M:%S'),
         'kategoria': ev.get('category'),
         'opis_kategorii': CATEGORIES.get(ev.get('category')),
+        'opis': (ev.get('opis') or '').strip()[:OPIS_MAX],
         'z_historii': bool(token),
         'zrzut': os.path.basename(ev['shot']) if ev.get('shot') else None,
         'plugin': ev.get('plugin'),

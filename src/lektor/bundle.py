@@ -54,7 +54,7 @@ NOTICES = (os.path.join(paths.ROOT, 'LICENSE.md'), os.path.join(SRC, 'UZNANIE_AU
 LICENSES = 'licencje'
 LEKTOR = ('__init__.py', 'normalize.py', 'paths.py', 'companion/__init__.py', 'companion/__main__.py',
           'companion/app.py', 'companion/config.py', 'companion/control.py', 'companion/director.py', 'companion/library.py',
-          'companion/player.py')     # companion bez modułów E2 i E3
+          'companion/player.py', 'companion/discord.py')     # companion bez modułów E2 i E3
 UV_PLATFORM = {'win': 'x86_64-pc-windows-msvc', 'mac': 'aarch64-apple-darwin'}
 # site-packages względem folderu paczki: Windows od razu, Mac po rozpakowaniu Pythona przez Zainstaluj.command
 SITE = {'win': ('python', 'Lib', 'site-packages'), 'mac': ('python', 'lib', 'python3.12', 'site-packages')}
@@ -188,6 +188,18 @@ def copy_lektor(dest):
         shutil.copy2(os.path.join(src, rel), dst)
 
 
+def write_webhook(dest):
+    """Adres webhooka kanału zgłoszeń z .env.discord.local (E23, D121) obok modułu wysyłki; bez niego wysyłka jest wyłączona."""
+    from .companion import discord
+    url = os.environ.get(discord.ENV, '').strip() or discord.dev_url(os.path.join(paths.ROOT, discord.DEV_FILE))
+    if not url.startswith(discord.PREFIXES):
+        print('Uwaga: brak adresu webhooka w %s, paczka bez wysyłki zgłoszeń na Discord.' % discord.DEV_FILE)
+        return False
+    with open(os.path.join(dest, 'lektor', 'companion', discord.FILE), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(url + '\n')
+    return True
+
+
 def copy_data(dest):
     """Baza wydania i audio z manifestu (tylko pliki, które manifest wskazuje).
 
@@ -298,6 +310,7 @@ def build_common(common):
     os.makedirs(new)
     copy_plugin(new)
     copy_lektor(new)
+    write_webhook(new)
     fragments = copy_data(new)
     for path in NOTICES:
         shutil.copy2(path, new)

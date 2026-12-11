@@ -190,7 +190,7 @@ uv run --no-project --python 3.13 analysis/tools/elevenlabs/usage_report.py [--p
 
 - Hooki z `.claude/settings.json` zapisują koszt każdego płatnego wywołania. Log nie zawiera tekstów.
 
-Zgłoszenia na Discord (E23, D121): webhook tworzy wątek na prywatnym kanale forum. Zgoda gracza jest w `ustawienia.toml` (`[zgloszenia] zgoda`), a okno zgody pojawia się, dopóki jej nie ma. Wysyłamy tylko minimum danych (bez tekstów gry i ścieżek). URL webhooka w nieśledzonym `.env.discord.local`. Dokumentacja Discorda: serwer MCP `discord-docs` (`.mcp.json`, tylko odczyt).
+Zgłoszenia na Discord (E23, D121): webhook tworzy wątek na prywatnym kanale forum (`companion/discord.py`: biała lista pól `outgoing`, `Scrubber`, wątek `Sender` z kolejką `do_wyslania.json`/`wyslane.json`, TLS przez `certifi`). Zgoda gracza jest w `ustawienia.toml` (`[zgloszenia] zgoda`, `control` `zgoda`, w stanie `report_consent`), a okno zgody w nakładce pojawia się, dopóki jej nie ma; plansza kategorii ma opcjonalny opis, a póki okno jest otwarte, klawiatura nie steruje grą (`InputLock`). Wysyłamy tylko minimum danych (bez tekstów gry i ścieżek, LICENSE.md pkt 9). URL webhooka w nieśledzonym `.env.discord.local`, w paczce `lektor/companion/webhook.txt`. Test: `docs/E23_ZGLOSZENIA_TEST.md`. Dokumentacja Discorda: serwer MCP `discord-docs` (`.mcp.json`, tylko odczyt).
 
 - Python uruchamiamy z `-I`.
 - `analysis/tools/normalize_pl.py` to nakładka na `lektor.normalize`; skrypty E0 wymagają pakietu `lektor` w `.venv`.

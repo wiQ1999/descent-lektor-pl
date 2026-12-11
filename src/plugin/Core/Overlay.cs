@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using FFG.Core;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LektorPL.Core
@@ -15,6 +17,10 @@ namespace LektorPL.Core
     /// Menu lektora to uGUI w stylu podmenu gry (PlMenu). Okno zgłoszenia to IMGUI; pod nim leży przezroczysty obraz uGUI, żeby kliknięcia nie trafiały w planszę
     /// (gra sprawdza EventSystem.IsPointerOverGameObject). Gra ignoruje sterowanie kamerą przy wciśniętym Ctrl/Alt,
     /// więc domyślne skróty to Ctrl+klawisz.
+    ///
+    /// Zgłoszenie (E23, D121): zrzut ekranu, plansza kategorii z opcjonalnym opisem, a gdy companion ma adres webhooka
+    /// i gracz nie zapisał zgody, okno zgody na wysyłkę na Discord („Zgadzam się” albo „Nie zgadzam się”). Póki okno
+    /// zgłoszenia jest otwarte, klawiatura nie steruje grą (InputController.EnableInputs, nawigacja uGUI).
     /// </summary>
     internal sealed class Overlay
     {
@@ -43,13 +49,19 @@ namespace LektorPL.Core
 
         private bool _menu;
 
-        // Zgłoszenie: zrzut w klatce _captureFrame (po zamknięciu menu), potem wybór kategorii.
+        // Zgłoszenie: zrzut w klatce _captureFrame (po zamknięciu menu), potem kategoria z opisem i ewentualnie zgoda.
+        private const int OpisMax = 300;
+        private const string OpisControl = "lektor_opis";
         private int _captureFrame = -1;
         private long _reportToken;
         private string _reportDir, _reportShot;
+        private int _category = -1;
+        private string _opis = "";
+        private bool _consentStep, _typing;
+        private readonly InputLock _inputLock = new InputLock();
 
-        private GUIStyle _panel, _title, _small, _button, _toastStyle;
-        private Texture2D _bg;
+        private GUIStyle _panel, _title, _small, _button, _buttonOn, _field, _toastStyle;
+        private Texture2D _bg, _bgOn;
 
         public Overlay(EventLog log, Sender sender, string logDirectory)
         {
@@ -147,10 +159,30 @@ namespace LektorPL.Core
             }
         }
 
-        private void FinishReport(string category)
+        /// <summary>Companion ma adres webhooka (wysyłka możliwa) i czy gracz zapisał zgodę w ustawienia.toml.</summary>
+        private bool Online => Connected && Json.Bool(_state, "report_online");
+        private bool Consent => Json.Bool(_state, "report_consent");
+
+        /// <summary>Zatwierdzenie kategorii i opisu: okno zgody, gdy wysyłka jest możliwa, a zgody brak.</summary>
+        private void ConfirmCategory()
         {
-            var line = _log.New("report").Str("category", category).Str("dir", _reportDir).Str("shot", _reportShot)
-                .Str("plugin", Bootstrap.Version);
+            if (_category < 0) { Toast("Wybierz kategorię (1–6)"); return; }
+            if (Online && !Consent) { _consentStep = true; return; }
+            FinishReport(Online && Consent);
+        }
+
+        private void AnswerConsent(bool agree)
+        {
+            if (agree) Send(_log.New("control").Str("cmd", "zgoda").Bool("value", true));
+            FinishReport(agree);
+        }
+
+        private void FinishReport(bool send)
+        {
+            string opis = (_opis ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
+            var line = _log.New("report").Str("category", Categories[2 * _category]).Str("dir", _reportDir).Str("shot", _reportShot)
+                .Str("plugin", Bootstrap.Version).Bool("wyslij", send);
+            if (opis.Length > 0) line.Str("opis", opis.Length > OpisMax ? opis.Substring(0, OpisMax) : opis);
             if (_reportToken > 0) line.Int("token", _reportToken);
             if (!Send(line)) Toast("Zgłoszenie: zapisany sam zrzut ekranu");
             ResetReport();
@@ -168,6 +200,10 @@ namespace LektorPL.Core
             _reportDir = _reportShot = null;
             _reportToken = 0;
             _captureFrame = -1;
+            _category = -1;
+            _opis = "";
+            _consentStep = _typing = false;
+            GUIUtility.keyboardControl = 0;
         }
 
         // ---------- klatka ----------
@@ -178,8 +214,8 @@ namespace LektorPL.Core
             {
                 if (_captureFrame >= 0 && Time.frameCount == _captureFrame)
                     ScreenCapture.CaptureScreenshot(_reportShot);
-                if (Choosing) ChooseKeys();
-                else Hotkeys();
+                if (Choosing) { _inputLock.Hold(); ChooseKeys(); }
+                else { _inputLock.Release(); Hotkeys(); }
                 _menuUi.Update(_menu);
                 if (_menu && (_menuUi.GameSubmenuOpened || !_menuUi.Available)) _menu = false;
                 if (_blocker == null) _blocker = new Blocker();
@@ -202,16 +238,22 @@ namespace LektorPL.Core
             else if (Pressed("zglos")) StartReport(0);
         }
 
+        private static bool Digit(int n) { return Input.GetKeyDown(KeyCode.Alpha0 + n) || Input.GetKeyDown(KeyCode.Keypad0 + n); }
+
         private void ChooseKeys()
         {
+            if (_consentStep)
+            {
+                if (Digit(1)) AnswerConsent(true);
+                else if (Digit(2) || Input.GetKeyDown(KeyCode.Escape)) AnswerConsent(false);
+                return;
+            }
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) { ConfirmCategory(); return; }
+            if (Input.GetKeyDown(KeyCode.Escape)) { CancelReport(); return; }
+            if (_typing) return;                                // cyfry i Backspace piszą w polu opisu
             for (int i = 0; i < Categories.Length / 2; i++)
-                if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
-                {
-                    FinishReport(Categories[2 * i]);
-                    return;
-                }
-            if (Input.GetKeyDown(KeyCode.Alpha0) || Input.GetKeyDown(KeyCode.Keypad0) || Input.GetKeyDown(KeyCode.Backspace))
-                CancelReport();
+                if (Digit(i + 1)) _category = i;
+            if (Digit(0) || Input.GetKeyDown(KeyCode.Backspace)) CancelReport();
         }
 
         private bool Pressed(string action)
@@ -257,16 +299,54 @@ namespace LektorPL.Core
 
         private void DrawChooser()
         {
-            var r = new Rect((W - 520f) / 2f, (H - 420f) / 2f, 520f, 420f);
+            if (_consentStep) { DrawConsent(); return; }
+            var r = new Rect((W - 560f) / 2f, (H - 640f) / 2f, 560f, 640f);
             GUILayout.BeginArea(r, _panel);
             GUILayout.Label("Zgłoszenie błędu lektora", _title);
-            GUILayout.Label(_reportToken > 0 ? "Kwestia z historii. Zrzut ekranu zapisany." : "Zrzut ekranu zapisany. Co się stało?", _small);
+            GUILayout.Label(_reportToken > 0 ? "Kwestia z historii. Zrzut ekranu zapisany. Co się stało?"
+                : "Zrzut ekranu zapisany. Co się stało?", _small);
             GUILayout.Space(8f);
             for (int i = 0; i < Categories.Length / 2; i++)
-                if (GUILayout.Button((i + 1) + ".  " + Categories[2 * i + 1], _button))
-                    FinishReport(Categories[2 * i]);
+                if (GUILayout.Button((i + 1) + ".  " + Categories[2 * i + 1], i == _category ? _buttonOn : _button))
+                {
+                    _category = i;
+                    GUIUtility.keyboardControl = 0;
+                }
+            GUILayout.Space(10f);
+            GUILayout.Label("Opis (nieobowiązkowy, do " + OpisMax + " znaków). Kliknij pole, żeby pisać:", _small);
+            GUI.SetNextControlName(OpisControl);
+            _opis = GUILayout.TextField(_opis ?? "", OpisMax, _field, GUILayout.Height(72f));
+            _typing = GUI.GetNameOfFocusedControl() == OpisControl;
             GUILayout.Space(6f);
-            if (GUILayout.Button("0.  Anuluj", _button)) CancelReport();
+            GUILayout.Label(!Online ? "Zgłoszenie zostanie zapisane na tym komputerze (folder zgloszenia)."
+                : Consent ? "Zgłoszenie zostanie wysłane autorowi lektora (zgoda zapisana w ustawienia.toml)."
+                : "Po zatwierdzeniu zapytamy o zgodę na wysłanie zgłoszenia autorowi lektora.", _small);
+            GUILayout.Space(6f);
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Dalej (Enter)", _button)) ConfirmCategory();
+            if (GUILayout.Button("Anuluj (Esc)", _button)) CancelReport();
+            GUILayout.EndHorizontal();
+            GUILayout.EndArea();
+        }
+
+        private void DrawConsent()
+        {
+            var r = new Rect((W - 600f) / 2f, (H - 520f) / 2f, 600f, 520f);
+            GUILayout.BeginArea(r, _panel);
+            GUILayout.Label("Wysłać zgłoszenie autorowi lektora?", _title);
+            GUILayout.Space(6f);
+            GUILayout.Label("Zgłoszenie trafi na prywatny serwer Discord autora lektora. Wysyłamy kategorię, Twój opis, klucz "
+                + "kwestii, głos, ustawienia lektora, wersję lektora i systemu, zrzut ekranu oraz zdarzenia z ostatniej minuty, "
+                + "bez tekstów gry i bez nazw z dysku. Zrzut pokazuje to, co było na ekranie. Szczegóły w pliku LICENSE.md.", _small);
+            GUILayout.Space(6f);
+            GUILayout.Label("Zgoda zapisuje się w pliku <b>ustawienia.toml</b> w folderze lektora (sekcja [zgloszenia], "
+                + "zgoda = true). Tam możesz ją wycofać.", _small);
+            GUILayout.Space(6f);
+            GUILayout.Label("Bez zgody zgłoszenie zostaje tylko na tym komputerze (folder zgloszenia), a przy następnym "
+                + "zgłoszeniu zapytamy znowu.", _small);
+            GUILayout.FlexibleSpace();
+            if (GUILayout.Button("1.  Zgadzam się", _button)) AnswerConsent(true);
+            if (GUILayout.Button("2.  Nie zgadzam się", _button)) AnswerConsent(false);
             GUILayout.EndArea();
         }
 
@@ -287,6 +367,11 @@ namespace LektorPL.Core
             _small = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true, richText = true };
             _small.normal.textColor = new Color(0.75f, 0.72f, 0.66f);
             _button = new GUIStyle(GUI.skin.button) { fontSize = 17, padding = new RectOffset(10, 10, 6, 6) };
+            _bgOn = Solid(new Color(0.45f, 0.34f, 0.14f, 1f));
+            _buttonOn = new GUIStyle(_button) { fontStyle = FontStyle.Bold };
+            _buttonOn.normal.background = _buttonOn.hover.background = _buttonOn.active.background = _bgOn;
+            _buttonOn.normal.textColor = _buttonOn.hover.textColor = new Color(1f, 0.92f, 0.70f);
+            _field = new GUIStyle(GUI.skin.textField) { fontSize = 17, wordWrap = true, padding = new RectOffset(8, 8, 6, 6) };
             _toastStyle = new GUIStyle(GUI.skin.box) { fontSize = 22, alignment = TextAnchor.MiddleCenter, padding = new RectOffset(16, 16, 8, 8) };
             _toastStyle.normal.background = _bg;
             _toastStyle.normal.textColor = new Color(0.93f, 0.91f, 0.86f);
@@ -334,6 +419,44 @@ namespace LektorPL.Core
                 _rect.sizeDelta = new Vector2(r.width, r.height);
                 _root.SetActive(true);
             }
+        }
+    }
+
+    /// <summary>
+    /// Klawiatura bez wpływu na grę, póki okno zgłoszenia jest otwarte: gra czyta klawisze w InputController
+    /// (WASD, Q/E, Z/X, R, Enter i Spacja dalej, Esc ustawienia), a uGUI w nawigacji EventSystem. Stan sprzed
+    /// blokady wraca po zamknięciu okna; gdy gra w tym czasie włączy wejście, blokada wyłącza je znowu.
+    /// </summary>
+    internal sealed class InputLock
+    {
+        private readonly List<KeyValuePair<InputController, bool>> _held = new List<KeyValuePair<InputController, bool>>();
+        private EventSystem _events;
+        private bool _navigation, _active;
+
+        public void Hold()
+        {
+            if (!_active)
+            {
+                _active = true;
+                _held.Clear();
+                foreach (InputController c in UnityEngine.Object.FindObjectsOfType<InputController>())
+                    _held.Add(new KeyValuePair<InputController, bool>(c, c.EnableInputs));
+                _events = EventSystem.current;
+                if (_events != null) { _navigation = _events.sendNavigationEvents; _events.sendNavigationEvents = false; }
+            }
+            foreach (var kv in _held)
+                if (kv.Key != null && kv.Key.EnableInputs) kv.Key.EnableInputs = false;
+        }
+
+        public void Release()
+        {
+            if (!_active) return;
+            _active = false;
+            foreach (var kv in _held)
+                if (kv.Key != null) kv.Key.EnableInputs = kv.Value;
+            _held.Clear();
+            if (_events != null) _events.sendNavigationEvents = _navigation;
+            _events = null;
         }
     }
 

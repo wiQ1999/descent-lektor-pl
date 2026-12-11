@@ -94,6 +94,7 @@ LocalLow/
 .env.*
 !.env.example
 !.env.elevenlabs.local.example
+!.env.discord.local.example
 Thumbs.db
 .DS_Store
 desktop.ini
@@ -112,3 +113,6 @@ desktop.ini
 .codex/
 .agents/
 AGENTS.md
+
+# Adres webhooka zgłoszeń wpisywany do paczki przez `lektor bundle` (E23, D121)
+src/lektor/companion/webhook.txt

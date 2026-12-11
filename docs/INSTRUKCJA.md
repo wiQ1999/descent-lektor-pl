@@ -146,10 +146,10 @@ Zmiany tempa, głośności, statystyk i kategorii zapisują się od razu w `usta
 | Ctrl + M | wycisza albo włącza lektora |
 | Ctrl + R | powtarza ostatnią kwestię |
 | Ctrl + S | ucina bieżącą kwestię |
-| Ctrl + B | zgłoszenie błędu: zrzut ekranu, potem cyfra 1–6 z rodzajem błędu (0 anuluje) |
+| Ctrl + B | zgłoszenie błędu: zrzut ekranu, rodzaj błędu (cyfra 1–6), opcjonalny opis, Enter (Esc anuluje) |
 | Ctrl + L | otwiera albo zamyka menu lektora |
 
-Zgłoszenia trafiają do folderu `zgloszenia` w folderze lektora: każde ma zrzut ekranu i plik z opisem kwestii.
+Zgłoszenia trafiają do folderu `zgloszenia` w folderze lektora: każde ma zrzut ekranu i plik z opisem kwestii. Za Twoją zgodą zgłoszenie od razu trafia też do autora lektora (prywatny kanał na Discordzie). Gra pyta o zgodę przy zgłoszeniu, dopóki w `ustawienia.toml` jest `[zgloszenia] zgoda = false`. Co jest wysyłane i jak wycofać zgodę: punkt 9 w `LICENSE.md`.
 
 <!-- mac -->
 Na Macu skróty używają klawisza Control, nie Command.
