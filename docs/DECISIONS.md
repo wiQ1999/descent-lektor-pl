@@ -1410,6 +1410,14 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
    - paczka Maca: `certifi` w kołach dla `aarch64-apple-darwin`, ścieżka `certifi.where()` w rozpakowanej paczce, `bash -n` skryptów.
 8. Test użytkownika: lokalnie na Windows i na Macu u znajomego (`docs/E23_ZGLOSZENIA_TEST.md`), potem wydanie v1.3.0 za zgodą.
 
+**Sprawdzenia przed testem użytkownika (2026-12-11–13, kroki 2–7 w commicie `5d636c4`):**
+- pytest 432 zaliczone; `dotnet build` Loader i BepInEx bez ostrzeżeń; replay sesji 2026-12-10 z pełnym pokryciem. Replay nie nadpisuje już zgłoszenia gracza (wcześniej `ev['dir']` z dziennika wskazywał prawdziwy folder).
+- Czyszczenie prawdziwego zgłoszenia z 2026-12-10: bez katalogu domowego, nazwy konta i komputera; z tekstów okien, argumentów (`value`, a `as_key` niesie tłumaczenie klucza, więc wychodzi jako `true`/`false`) i nagród nie wychodzi nic. Zostają klucze, imiona postaci i nazwy scen Unity.
+- Zrzut ponad 19 MiB nie idzie (zostaje lokalnie, w embedzie uwaga); zmiana wobec planu (JPEG), bo zrzut PNG gry ma kilka MiB.
+- Python paczki Windows z `certifi` 2026.10.23: zgłoszenie próbne bez danych z gry założyło wątek na kanale forum (`wyslane.json` z id wątku). Wcześniejsza próba na webhooku kanału tekstowego dała 400 `220003` („Webhooks can only create threads in forum channels”), co potwierdza potrzebę kanału forum.
+- Kolejka: wysyłka bez sieci (symulowany `URLError`) zostawia `do_wyslania.json` z jedną próbą; nowy `Sender` po starcie wysyła ją bez komunikatu w grze i usuwa znacznik.
+- Paczka Maca: koła `certifi` dla `aarch64-apple-darwin` w `python/site-packages` (`lektor.sh` kopiuje je do `lib/python3.12/site-packages` przy instalacji), `webhook.txt` i `discord.py` w paczce, `bash -n` skryptów bez błędów. Pythona z paczki Maca na Windows uruchomić się nie da: TLS na Macu sprawdza test u znajomego.
+
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 
 - Unity Audio jest wyłączone w obu buildach (`globalgamemanagers` → `AudioManager.m_DisableAudio = true`). Dźwięk gra obsługuje przez Wwise.
