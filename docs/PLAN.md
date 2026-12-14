@@ -609,10 +609,10 @@ Cel: zgłoszenie z nakładki trafia od razu do wątku na prywatnym kanale forum 
 4. Companion: wysyłka z białą listą pól, wątek forum z kategorią w nazwie, `certifi`, kolejka niewysłanych.
 5. Paczka: adres webhooka z `.env.discord.local`, `certifi` w kołach obu systemów, sekcja `[zgloszenia]` w `ustawienia.toml`.
 6. Dokumentacja: `LICENSE.md`, `docs/INSTRUKCJA.md`, `docs/NAKLADKA_TEST.md`, `docs/ODTWORZENIE.md`.
-7. Sprawdzenia: pytest bez sieci, build pluginu, replay, prawdziwe zgłoszenia z Pythona paczki Windows, koła i `certifi` paczki Maca.
-8. Test użytkownika na Windows i na Macu u znajomego (`docs/E23_ZGLOSZENIA_TEST.md`), potem wydanie v1.3.0 za zgodą.
+7. Sprawdzenia: pytest bez sieci, build pluginu, replay, prawdziwe zgłoszenia z Pythona paczki Windows, koła i `certifi` paczki Maca. Zrobione 2026-12-13 (D121).
+8. Test użytkownika na Windows (`docs/E23_ZGLOSZENIA_TEST.md`), zrobiony 2026-12-14. Po teście zrzut w JPEG do 1920 px zamiast PNG. Test Maca pominięty (QA 2026-12-14). Potem próba aktualizacji ze starszych wersji i wydanie v1.3.0 za zgodą.
 
-**Kryteria ukończenia:** zgłoszenie z gry tworzy wątek z opisem, zrzutem i oczyszczonym JSON-em na obu systemach; bez zgody i bez sieci zostaje lokalnie; testy przechodzą; commit.
+**Kryteria ukończenia:** zgłoszenie z gry tworzy wątek z opisem, zrzutem i oczyszczonym JSON-em (sprawdzone na Windows; na Macu ta sama ścieżka kodu, `certifi` w paczce); bez zgody i bez sieci zostaje lokalnie; testy przechodzą; commit.
 
 ## E12 · Katalog treści gry (później)
 

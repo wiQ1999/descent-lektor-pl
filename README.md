@@ -14,6 +14,7 @@ Projekt działa na Windows i na Macu z Apple Silicon. Szczegóły i uzasadnienie
 - Warunki korzystania: [LICENSE.md](LICENSE.md).
 - Repozytorium nie zawiera treści gry (tekstów, grafik, nagrań, kodu), modeli ani wygenerowanego audio. Narzędzia odtwarzają je lokalnie z kopii aplikacji użytkownika.
 - Gotowe paczki dla Windows i Maca (audio, plugin, companion, instalator i instrukcja) są w [wydaniach GitHub Releases](https://github.com/wiQ1999/descent-lektor-pl/releases). Lektora instaluje i aktualizuje jedna komenda (PowerShell na Windows, Terminal na Macu), która pobiera z wydania tylko zmienione części. Instrukcja dla graczy: [docs/INSTRUKCJA.md](docs/INSTRUKCJA.md).
+- Błąd lektora gracz zgłasza z gry (Ctrl+B albo menu „PL”). Zgłoszenie zostaje na jego komputerze, a za jego zgodą trafia też na prywatny kanał autora na Discordzie, bez tekstów gry i nazw z dysku (punkt 9 w [LICENSE.md](LICENSE.md)).
 
 ## Odtworzenie od zera
 

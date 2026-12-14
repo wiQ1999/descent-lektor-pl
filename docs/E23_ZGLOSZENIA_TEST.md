@@ -1,6 +1,8 @@
 # E23: test zgłoszeń na Discord (Windows i Mac)
 
-Plugin 1.2.0, paczki testowe przed wydaniem v1.3.0 (D121). Zgłoszenie z gry ma założyć wątek na kanale forum `zgłoszenia` z opisem, zrzutem ekranu i plikiem `zgloszenie.json`. Bez zgody albo bez sieci zgłoszenie zostaje tylko na komputerze.
+Plugin 1.2.0, paczki testowe przed wydaniem v1.3.0 (D121). Zgłoszenie z gry ma założyć wątek na kanale forum `zgłoszenia` z opisem, zrzutem ekranu (`ekran.jpg`, do 1920 px szerokości) i plikiem `zgloszenie.json`. Bez zgody albo bez sieci zgłoszenie zostaje tylko na komputerze.
+
+Wynik: Windows zaliczony 2026-12-14 (kroki 4–6 i 8, potem zrzut w JPEG). Część Maca pominęliśmy (QA 2026-12-14); zostaje do testu u gracza z Makiem.
 
 ## Przed testem (autor)
 
