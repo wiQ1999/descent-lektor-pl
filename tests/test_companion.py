@@ -65,6 +65,8 @@ LINES = [   # klucz, kategoria, przełącznik, tts, tekst
     ('MAP_DESC', 'opis_misji', 'opis_misji', 1, 'Stara wieża czeka.'),
     ('DOTS', 'dialog', 'dialogi', 1, '…'),
     ('UI_FEAT_COMPLETED', 'system_nagroda', 'nagrody', 1, 'Wyzwanie ukończone!'),
+    ('QGOAL', 'cel_misji', 'cele', 1, 'Znajdź klucz.'),             # E24: ten sam klucz z tekstem innej misji
+    ('QGOAL@q10', 'cel_misji', 'cele', 1, 'Pokonajcie {0}, a potem wróć do wioski.'),
 ]
 SEGMENTS = [    # klucz, idx, rodzaj, luka, typ luki, fragment, pauza po
     ('HELLO', 0, 'text', None, None, 'f_hello', 0.3),
@@ -99,6 +101,9 @@ SEGMENTS = [    # klucz, idx, rodzaj, luka, typ luki, fragment, pauza po
     ('MAP_DESC', 0, 'text', None, None, 'f_map_desc', 0.0),
     ('DOTS', 0, 'text', None, None, None, 0.0),
     ('UI_FEAT_COMPLETED', 0, 'text', None, None, 'f_feat', 0.0),
+    ('QGOAL', 0, 'text', None, None, 'f_goal', 0.0),
+    ('QGOAL@q10', 0, 'slot', 0, 'EntityName', None, 0.1),
+    ('QGOAL@q10', 1, 'text', None, None, 'f_goal2', 0.0),
 ]
 VALUES = [
     ('SPAWN', 0, 'ENEMY_BANDIT', 'f_bandit'), ('SPAWN', 0, 'ENEMY_WITCH', 'f_witch'), ('SPAWN', 0, 'HERO_KEHLI', 'f_keli'),
@@ -106,6 +111,7 @@ VALUES = [
     ('COUNT', 0, '3', 'f_three'),
     ('NEW_GOAL', 0, 'GOAL', None),
     ('ACT', 0, 'ENEMY_BANDIT', 'f_bandit'),
+    ('QGOAL@q10', 0, 'ENEMY_BANDIT', 'f_bandit'),
     ('GOAL_COUNT', 0, '3', 'f_three'), ('GOAL_COUNT', 0, '0', 'f_zero'),
     ('GOAL_PAIR', 0, '3', 'f_three'), ('GOAL_PAIR', 1, '4', 'f_of4'),
     ('UI_ENEMYDEFENSIVE_REMINDER', 0, 'ENEMY_DEFEND_ZEALOT', 'f_bandit'),
@@ -663,3 +669,14 @@ def test_companion_module_help():
     import sys
     r = subprocess.run([sys.executable, '-I', '-m', 'lektor.companion', '--help'], capture_output=True, text=True, encoding='utf-8')
     assert r.returncode == 0 and '--parent-pid' in r.stdout and '--test' in r.stdout
+
+
+def test_quest_variant_follows_window_text(lib):
+    """E24: klucz z tekstem innej misji (OBJECTIVE_01 w Q5 i Q10) daje wersję o tekście najbliższym oknu."""
+    assert lib.variants['QGOAL'] == ['QGOAL', 'QGOAL@q10']
+    u = lib.resolve('QGOAL', [], 'Znajdź klucz.')
+    assert (u.key, [p[0] for p in u.pieces]) == ('QGOAL', ['f_goal'])
+    u = lib.resolve('QGOAL', [{'i': 0, 'type': 'EntityName', 'as_key': 'ENEMY_BANDIT', 'value': 'Bandyta'}],
+                    'Pokonajcie <b>Bandyta</b>, a potem wróć do wioski.')
+    assert (u.key, [p[0] for p in u.pieces], u.complete) == ('QGOAL@q10', ['f_bandit', 'f_goal2'], True)
+    assert lib.resolve('QGOAL').key == 'QGOAL'      # bez tekstu okna: wersja bazowa

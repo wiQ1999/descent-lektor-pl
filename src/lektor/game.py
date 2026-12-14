@@ -56,7 +56,9 @@ class Game:
             yield o, t, self._class_cache[k]
 
     def terms(self, game_order=False):
-        """Klucz → {text (PL), en, sources}. Źródła: CSV z loc/pl i loc/en oraz zasoby I2.
+        """Klucz → {text (PL), en, sources, quest}. Źródła: CSV z loc/pl i loc/en oraz zasoby I2.
+        quest: {bundel qloc/…: tekst PL} z lokalizacji misji, którą gra dodaje przy wczytaniu misji (LevelLoader);
+        ten sam klucz (np. OBJECTIVE_01) ma w różnych misjach różne teksty (E24).
         game_order: klucz z kilku tabel CSV ma tekst z tabeli wczytanej przez grę później (CSV_ORDER, D98);
         bez niego zostaje tekst pierwszej tabeli w bundlu (m1, m2)."""
         terms, rank = {}, {}
@@ -96,8 +98,11 @@ class Game:
                     pi, ei = langs.index('pl'), langs.index('en') if 'en' in langs else None
                     for tm in src['mTerms']:
                         tl = tm['Languages']
-                        add(tm['Term'], tl[pi] if pi < len(tl) else '', 'i2:' + t['m_Name'],
+                        text = tl[pi] if pi < len(tl) else ''
+                        add(tm['Term'], text, 'i2:' + t['m_Name'],
                             tl[ei] if ei is not None and ei < len(tl) else None)
+                        if name.startswith('qloc/') and text:
+                            terms[tm['Term']].setdefault('quest', {})[name] = text
         return terms
 
     def graphs(self, name):

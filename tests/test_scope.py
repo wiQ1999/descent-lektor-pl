@@ -183,3 +183,33 @@ def test_unique_enemy_name_without_sing_key_is_an_entity_value():
                'ENEMY_GOLEM_1': {'keys': ['ENEMY_DEFEND_GOLEM', 'ENEMY_GOLEM_1_PLUR', 'ENEMY_GOLEM_1_SING']},
                'ENEMY_FAE_RU_SPAWN': {'keys': ['FAE_RU_SPAWN_GROUP']}}
     assert scope.unique_enemy_names(enemies, sorted(enemies)) == {'Q2_GOLEM'}
+
+
+@pytest.mark.parametrize('bundle, owner, loc', [
+    ('d3/quests/box1/story/q5', 'DT Setup 1', 'qloc/act1/story_quest_5'),
+    ('d3/quests/box1/story/q4', '', 'qloc/act1/story_quest_4_s'),
+    ('d3/quests/box1/side/s2', '', 'qloc/act1/side_quest_2'),
+    ('d3/quests/dle04/story/q3', '', 'qloc/act2/act2_quest_3'),
+    ('d3/act1', 'TANGERINE Q10 Intro', 'qloc/act1/story_quest_10'),
+    ('d3/act2', 'A2 Q07 Arrival', 'qloc/act2/act2_quest_7'),
+    ('d3/cityevents', 'City Event', None),
+])
+def test_quest_loc(bundle, owner, loc):
+    assert scope.quest_loc(bundle, owner) == loc
+
+
+def test_quest_texts_base_from_own_quest_and_variants():
+    """E24: tekst bazowy z lokalizacji misji, w której graf używa klucza; inne teksty to wersje KLUCZ@misja."""
+    term = {'text': 'Tekst Q10.', 'sources': ['i2:Q10 Localization', 'i2:Q11 Localization', 'i2:Q5 Localization'],
+            'quest': {'qloc/act1/story_quest_10': 'Tekst Q10.', 'qloc/act1/story_quest_11': 'Tekst Q10.',
+                      'qloc/act1/story_quest_5': 'Tekst Q5.'}}
+    rs = [{'bundle': 'd3/quests/box1/story/q5', 'owner': 'DT Setup 1'}]
+    assert scope.quest_texts(term, rs) == ('Tekst Q5.', {'qloc/act1/story_quest_10': 'Tekst Q10.'})
+    assert scope.loc_tag('qloc/act1/story_quest_10') == 'q10' and scope.loc_tag('qloc/act2/act2_quest_3') == 'a2q3'
+
+
+def test_quest_texts_global_table_wins():
+    """Klucz z tabel gry (CSV) gra czyta z nich także w misji: bez wersji."""
+    term = {'text': 'Opis.', 'sources': ['csv:MainLocalization', 'i2:Q7 Localization'],
+            'quest': {'qloc/act1/story_quest_7': 'Inny opis.'}}
+    assert scope.quest_texts(term, []) == ('Opis.', {})

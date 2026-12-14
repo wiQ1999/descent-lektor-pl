@@ -614,6 +614,18 @@ Cel: zgłoszenie z nakładki trafia od razu do wątku na prywatnym kanale forum 
 
 **Kryteria ukończenia:** zgłoszenie z gry tworzy wątek z opisem, zrzutem i oczyszczonym JSON-em (sprawdzone na Windows; na Macu ta sama ścieżka kodu, `certifi` w paczce); bez zgody i bez sieci zostaje lokalnie; testy przechodzą; commit.
 
+## E24 · Teksty kluczy z lokalizacji misji (D122)
+
+Cel: każda misja czyta swój tekst klucza, który ma różne teksty w lokalizacjach misji (np. cel `OBJECTIVE_01` w Q5 i Q10–Q12). Poprawka wchodzi do wydania v1.3.0 razem z E23.
+
+1. Przyczyna: lokalizacja misji w I2 i kolejność źródeł (D122).
+2. Baza: wersje `KLUCZ@misja`, tekst bazowy z misji pierwszego węzła; companion wybiera wersję po tekście okna.
+3. Audio m4: nowe fragmenty OmniVoice (`e14_run.sh`), ocena, `finalize`.
+4. Sprawdzenia: pytest, replay wszystkich dzienników, wybór wersji na tekstach bazy.
+5. Paczka testowa, instalacja u użytkownika i test w grze (`docs/E24_Q5_TEST.md`).
+
+**Kryteria ukończenia:** cel Q5 po wczytaniu zapisu i komunikaty startowe Q5 czytane tekstem Q5; replay bez braków spoza znanych; testy przechodzą; commit.
+
 ## E12 · Katalog treści gry (później)
 
 Uporządkowanie treści całej gry do nagrania: kategorie, mówcy, scenariusze, przedmioty i miejsce na poprawki, np. zapis fonetyczny. Sposób przechowywania dobieram sam (D77). Katalog leży w projekcie, w `analysis/work/`, poza Git (D76). Plan etapu przedstawię przed startem.

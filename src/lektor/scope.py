@@ -241,6 +241,48 @@ def all_args(rs):
     return out
 
 
+def quest_loc(bundle, owner=''):
+    """Bundel lokalizacji misji (qloc/…), którą gra dodaje przy wczytaniu misji grafu; None poza misją (E24)."""
+    m = re.match(r'd3/quests/(box1|dle04)/(story|side)/[qs](\d+)$', bundle or '')
+    if m:
+        act, kind, n = m.groups()
+        if act == 'dle04':
+            return 'qloc/act2/act2_quest_' + n
+        return 'qloc/act1/%s_quest_%s%s' % (kind, n, '_s' if (kind, n) == ('story', '4') else '')
+    group = m3_group(bundle, owner) if bundle in ('d3/act1', 'd3/act2') else None
+    m = re.fullmatch(r'a([12])_(s?)q(\d+)', group or '')
+    if not m:
+        return None
+    if m.group(1) == '2':
+        return 'qloc/act2/act2_quest_' + m.group(3)
+    return 'qloc/act1/%s_quest_%s%s' % ('side' if m.group(2) else 'story', m.group(3), '_s' if m.group(3) == '4' and not m.group(2) else '')
+
+
+def loc_tag(loc):
+    """Znacznik wersji kwestii z lokalizacji misji: story_quest_10 → q10, side_quest_1 → sq1, act2_quest_3 → a2q3."""
+    m = re.match(r'(story|side|act2)_quest_(\d+)', loc.rsplit('/', 1)[-1])
+    return {'story': 'q', 'side': 'sq', 'act2': 'a2q'}[m.group(1)] + m.group(2)
+
+
+def quest_texts(term, rs):
+    """(tekst bazowy, {bundel qloc: tekst innej wersji}) klucza z różnymi tekstami w lokalizacjach misji (E24).
+    Tekst bazowy to tekst misji pierwszego węzła z kluczem (bez niego tekst gry), wersje to pozostałe różne teksty."""
+    quest = term.get('quest') or {}
+    # Gra szuka klucza w źródłach w kolejności dodania (LocalizationManager.TryGetTranslation): tekst z tabel gry
+    # wygrywa z lokalizacją misji, a między misjami wygrywa misja wczytana w sesji najwcześniej.
+    if len(set(quest.values()) | {term['text']}) < 2 or any(not s.startswith('i2:') for s in term['sources']) \
+            or len(quest) < sum(s.startswith('i2:') for s in term['sources']):
+        return term['text'], {}
+    own = next((loc for loc in (quest_loc(r.get('bundle'), r.get('owner')) for r in rs) if loc in quest), None)
+    base = quest[own] if own else term['text']
+    seen, out = {base}, {}
+    for loc in sorted(quest, key=lambda x: (len(x), x)):
+        if quest[loc] not in seen:
+            seen.add(quest[loc])
+            out[loc] = quest[loc]
+    return base, out
+
+
 def theme_mask(names):
     return sum(THEMES.get(n.strip(), 0) for n in (names or '').split(','))
 
@@ -329,8 +371,11 @@ def collect(game, terms, release='m1', only=None):
     var_keys, name_vars, loot_vars = defaultdict(set), set(), set()
     taken = set()
 
+    loc_group = {}      # E24: bundel lokalizacji misji → grupa wydania jej grafów (q8 z M2, a1_q5 z M3)
+
     def take(gr, group):
         taken.add(gr['hash'])
+        loc_group.setdefault(quest_loc(gr['bundle'], gr['owner']), group)
         for ln in G.graph_lines(gr, terms):
             group_of.setdefault(ln['key'], group)
             refs[ln['key']].append(ln)
@@ -450,8 +495,9 @@ def collect(game, terms, release='m1', only=None):
             cat = G.fallback_category(term)
         speakers = sorted({s for r in rs for s in r['speakers']})
         main = next((r for r in rs if r['role'] == 'message' and r['args']), rs[0] if rs else {})
+        text, variants = quest_texts(term, refs.get(key, [])) if release == 'm3' else (term['text'], {})
         records.append({
-            'key': key, 'group': group, 'category': cat, 'text_raw': term['text'],
+            'key': key, 'group': group, 'category': cat, 'text_raw': text,
             'speakers': [s.replace('STORY_CHARACTER_', '') for s in speakers],
             'voice': voice_for(cat, speakers),
             'hero_variant': sorted({c for r in rs for c in r['conds'] if c.startswith('HERO:')}),
@@ -460,6 +506,12 @@ def collect(game, terms, release='m1', only=None):
             'args': (all_args(refs.get(key, [])) if release != 'm1' else merged_args(main, rs)) or CODE_ARGS.get(key, []),
             'tts': 0 if cat == 'napisy_cutscenek' else 1,  # przerywniki mają dubbing (D14)
         })
+        # E24: ten sam klucz ma w lokalizacjach misji różne teksty (OBJECTIVE_01 w Q5 i Q10–Q12). Wersja KLUCZ@misja
+        # dla każdego innego tekstu; companion wybiera wersję po tekście okna.
+        for loc, vtext in variants.items():
+            vrs = [r for r in refs.get(key, []) if quest_loc(r.get('bundle'), r.get('owner')) == loc]
+            records.append(dict(records[-1], key='%s@%s' % (key, loc_tag(loc)), group=loc_group.get(loc, group),
+                                text_raw=vtext, args=all_args(vrs) or records[-1]['args']))
     by_key = {r['key']: r for r in records}
     for key, twin in CODE_TWINS.items():
         if key in by_key and twin in by_key:

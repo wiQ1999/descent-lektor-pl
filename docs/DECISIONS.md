@@ -1421,10 +1421,23 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - Mac (Git Bash z atrapami `codesign`, `pbcopy`, `pgrep`, `xattr`, PlistBuddy i `tar` z dowiązaniami jako skróty, `python3` paczki zastąpiony Pythonem paczki Windows z kodem lektora z folderu Maca): wszystkie zaliczone. Usunięte pliki starych wersji jak na Windows (365, 19428, 11839), `certifi` w `python/lib/python3.12/site-packages`, stary `python/site-packages` zdjęty, ustawienia i pliki gracza jak wyżej. Nadmiarowe były tylko `__pycache__` z kontroli importu (Python tworzy je też na Macu).
   - Instalacja użytkownika (v1.2.0 z ręcznie dograną wersją testową E23) zaktualizowana komendą: ustawienia bez zmian (zgoda `true` została, jedna sekcja `[zgloszenia]`), brak plików spoza manifestu; ponowne uruchomienie mówi „Lektor jest aktualny”.
   - Pułapki próby (nie instalatora): `shasum` z Git Bash dopisuje `\` przed sumą, gdy ścieżka ma ukośniki wsteczne (na Macu ich nie ma), a przekierowanie `*>` w PowerShell 5.1 zamienia pasek postępu `curl` na błąd (próbę uruchamiamy w osobnym procesie).
-- Replay sesji 2026-12-14: 45 okien, jeden brak spoza E23. Po wczytaniu zapisu w Q5 gra pokazuje cel z tekstem spoza lokalizacji gry (ani w bazie, ani w terminach I2), a plugin zgłasza dla niego klucz `OBJECTIVE_01` (cel „Pokonajcie: {0}. ({1}/2)” z innej części misji) bez argumentów. Companion pomija taki cel. Ten sam przypadek był w dzienniku t1 (D120).
+- Replay sesji 2026-12-14: 45 okien, jeden brak spoza E23: cel `OBJECTIVE_01` po wczytaniu zapisu w Q5 bez odczytu. Przyczyna i poprawka w D122 (tekst z lokalizacji misji, nie z tabel gry).
 - Python paczki Windows z `certifi` 2026.10.23: zgłoszenie próbne bez danych z gry założyło wątek na kanale forum (`wyslane.json` z id wątku). Wcześniejsza próba na webhooku kanału tekstowego dała 400 `220003` („Webhooks can only create threads in forum channels”), co potwierdza potrzebę kanału forum.
 - Kolejka: wysyłka bez sieci (symulowany `URLError`) zostawia `do_wyslania.json` z jedną próbą; nowy `Sender` po starcie wysyła ją bez komunikatu w grze i usuwa znacznik.
 - Paczka Maca: koła `certifi` dla `aarch64-apple-darwin` w `python/site-packages` (`lektor.sh` kopiuje je do `lib/python3.12/site-packages` przy instalacji), `webhook.txt` i `discord.py` w paczce, `bash -n` skryptów bez błędów. Pythona z paczki Maca na Windows uruchomić się nie da: TLS na Macu sprawdza test u znajomego.
+
+### D122 · 2026-12-14 · E24: teksty kluczy z lokalizacji misji
+
+- Przy wczytaniu misji gra dodaje do źródeł I2 jej własną lokalizację (`qloc/<akt>/<misja>`, `LevelLoader`). Ten sam klucz ma w lokalizacjach misji różne teksty: `OBJECTIVE_01` w Q5 to inny cel niż w Q10, Q11 i Q12. Gra szuka klucza w źródłach w kolejności dodania (`LocalizationManager.TryGetTranslation`): tabele gry wygrywają z lokalizacją misji, a między misjami wygrywa misja wczytana w sesji najwcześniej.
+- Baza miała jeden tekst na klucz, z pierwszej lokalizacji w bundlach. Skutki w akcie 1 (Q5, Q8–Q12):
+  - cel Q5 po wczytaniu zapisu bez odczytu (kwestia z lukami innej misji, gra bez argumentów);
+  - w Q5 komunikaty `SETUP_02`–`SETUP_04`, `7A_PLACE`, `TABLE_DONE` i `SYRUS_AMBITION_PAYOFF` czytane tekstem Q11 albo Q12. Replay liczył je jako pełne, bo sprawdza klucz, nie tekst.
+- Poprawka:
+  - `Game.terms` zapisuje teksty lokalizacji misji (`quest`);
+  - `scope.quest_texts` daje kwestii bazowej tekst misji jej pierwszego węzła, a każdy inny tekst to wersja `KLUCZ@misja` (np. `OBJECTIVE_01@q10`) w grupie tej misji, z argumentami jej węzłów. Klucz z tabel gry wersji nie dostaje;
+  - companion wybiera wersję o tekście najbliższym tekstowi okna (`Library.quest_variant`, bez tekstu wersja bazowa).
+- Audio: `e14_run.sh` (`REL=m4 ELEVEN=0 ASR_FP32=1`), trzy rundy ponownych podejść. Trzy cele Q5 z nazwiskiem Greysdon zostały z uwagą automatu (CER 0,07–0,14 przez zapis „Grace Dona” w Whisperze, końcówka), mowa do końca pliku; odsłuch w teście `docs/E24_Q5_TEST.md`.
+- m4: 34 nowe kwestie (w tym wersje bohaterów `SETUP_03@q12#…`), 10 poprawionych tekstów w Q5, 47 nowych fragmentów (ok. 3,3 tys. znaków, OmniVoice). Wybór wersji: wszystkie 45 wersje rozpoznane po własnym tekście; w dziennikach z gry cel i komunikaty Q5 z wynikiem 1,0 wobec najwyżej 0,45 dla innych wersji.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
 

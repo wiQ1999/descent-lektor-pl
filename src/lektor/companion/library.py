@@ -17,6 +17,7 @@ from .. import normalize as N
 
 SPRITE = re.compile(r'<sprite=\d+>')
 KEY = re.compile(r'\b[A-Z][A-Z0-9_]+\b')
+SLOT = re.compile(r'\{\d+\}')
 # E22: cel misji przed pierwszym odczytem licznika: gra pokazuje „(/2)” bez argumentów, a na ekranie zaraz „(0/2)”
 EMPTY_COUNTER = re.compile(r'\(\s*/\s*\d')
 LIST_GAP = 0.15         # między wartościami listy {n} (np. kilku wrogów)
@@ -90,6 +91,12 @@ class Library:
         self.gain_db = manifest.get('category_gain_db', {})
         self.model = manifest.get('model')
         # Zapas, gdy klucza okna nie ma w bazie: kwestie bez luk po znormalizowanym tekście.
+        # E24: wersje KLUCZ@misja z tekstem lokalizacji innej misji; companion wybiera je po tekście okna.
+        self.variants = {}
+        for key in self.lines:
+            base = key.split('#')[0].split('@')[0]
+            if '@' in key and '#' not in key and base in self.lines:
+                self.variants.setdefault(base, [base]).append(key)
         self.by_text = {}
         for key, line in self.lines.items():
             if line['tts'] and '#' not in key and not any(s['kind'] == 'slot' for s in self.segments.get(key, [])):
@@ -101,6 +108,7 @@ class Library:
     def resolve(self, key, args=(), text=None, depth=0, hero=None):
         if key == CONFUSION[0] and text and '<EntityName>' in text:
             key = CONFUSION[1]
+        key = self.quest_variant(key, text)
         hero = self.arg_hero(key, args) or hero     # luka {N} wskazuje mówiącego pewniej niż portret okna
         if hero and '%s#%s' % (key, hero) in self.lines:    # VARIABLE_HERO: wersja w głosie bohatera (D17)
             key = '%s#%s' % (key, hero)
@@ -118,6 +126,19 @@ class Library:
         if u.tts:
             self._fill(u, key, args, depth)
         return u
+
+    def quest_variant(self, key, text):
+        """E24: wersja kwestii z tekstem lokalizacji misji najbliższym tekstowi okna (bez tekstu: wersja bazowa).
+        Gra bierze tekst klucza z lokalizacji wczytanej misji, a ten sam klucz ma w misjach różne teksty."""
+        options = self.variants.get(key)
+        if not options or not text:
+            return key
+        shown = squash(N.normalize(N.clean_markup(SPRITE.sub('', text))))
+
+        def score(k):
+            template = squash(SLOT.sub(' ', self.lines[k]['text_norm'] or ''))
+            return difflib.SequenceMatcher(None, shown, template, autojunk=False).ratio()
+        return max(options, key=score)
 
     def zero_counter(self, key):
         """Argumenty z zerem w lukach liczbowych celu, którego licznik gra jeszcze nie wpisała (E22)."""

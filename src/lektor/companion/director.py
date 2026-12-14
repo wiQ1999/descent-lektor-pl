@@ -193,7 +193,8 @@ class Director:
             outcome = 'pusta'           # nic do czytania: sam wielokropek, wskazówka „X WYBIERA…” (D85), pusta luka
         elif not u.pieces:
             outcome = 'brak_audio'
-        elif src == 'objective' and (recv - self.nested.get(u.key, -1e9) < DUP_S or self._read_in_window(ev, recv)):
+        elif src == 'objective' and (recv - self.nested.get(u.key.split('@')[0], -1e9) < DUP_S   # E24: wersja misji
+                                     or self._read_in_window(ev, recv)):
             outcome = 'w_oknie'
         else:
             outcome = 'pełne' if not u.missing else 'częściowe'

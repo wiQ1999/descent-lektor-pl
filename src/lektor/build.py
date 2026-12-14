@@ -332,7 +332,7 @@ def build(path=None, release='m1', only=None):
         return fid
 
     for r in records:
-        r['toggle'] = r.get('toggle') or D.toggle(r['category'], r['key'].split('#')[0], r['group'])
+        r['toggle'] = r.get('toggle') or D.toggle(r['category'], r['key'].split('#')[0].split('@')[0], r['group'])
         if not r['tts']:
             continue
         r['text_norm'] = normalize(r['text_raw'])
