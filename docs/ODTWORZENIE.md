@@ -475,7 +475,7 @@ Od E19 (D111) wydanie jest zwykłe i oznaczone jako najnowsze (`releases/latest/
 ```
 
 Przed wydaniem z instalatorem:
-- `bundle --platform win` i `--platform mac`, potem `bundle --platform win --parts` i `bundle --platform mac --parts`. Pierwsze wydanie z `--fresh` dla obu systemów (jedna warstwa audio); w `dist/online/` leżą wtedy tylko pliki z bieżących manifestów.
+- `bundle --platform win --release m4` i `--platform mac --release m4` (bez `--release` paczka bierze m1), potem `bundle --platform win --parts` i `bundle --platform mac --parts`. Pierwsze wydanie z `--fresh` dla obu systemów (jedna warstwa audio); w `dist/online/` leżą wtedy tylko pliki z bieżących manifestów.
 - W opisie wydania: komenda z `INSTRUKCJA.md` i zdanie dla graczy starej paczki (Windows: instalator zapyta o odinstalowanie, odpowiedź `T`; Mac: nową opcję uruchamiania wkleić w Steam ze schowka).
 - Po wydaniu: komenda z `INSTRUKCJA.md` bez `LEKTOR_ZRODLO` na komputerze z lektorem z komendy (aktualizacja z GitHub) i, jeśli się da, na drugim komputerze (świeża instalacja i ewentualne ostrzeżenie antywirusa).
 
