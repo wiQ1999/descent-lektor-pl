@@ -1437,6 +1437,7 @@ Wycięcie teraz oszczędza ponowne generowanie 263 kwestii w E15.
   - `scope.quest_texts` daje kwestii bazowej tekst misji jej pierwszego węzła, a każdy inny tekst to wersja `KLUCZ@misja` (np. `OBJECTIVE_01@q10`) w grupie tej misji, z argumentami jej węzłów. Klucz z tabel gry wersji nie dostaje;
   - companion wybiera wersję o tekście najbliższym tekstowi okna (`Library.quest_variant`, bez tekstu wersja bazowa).
 - Audio: `e14_run.sh` (`REL=m4 ELEVEN=0 ASR_FP32=1`), trzy rundy ponownych podejść. Trzy cele Q5 z nazwiskiem Greysdon zostały z uwagą automatu (CER 0,07–0,14 przez zapis „Grace Dona” w Whisperze, końcówka), mowa do końca pliku; odsłuch w teście `docs/E24_Q5_TEST.md`.
+- Paczka testowa (commit `fa75972`, nowa warstwa audio 2,8 MB) zainstalowana u użytkownika komendą aktualizacji (pobrane 2 z 7 części, 9 MB, zgoda zachowana). Replay wszystkich 21 dzienników z paczki jej Pythonem i bazą: 638 okien, bez braków, cel Q5 po wczytaniu zapisu czytany. Test w grze: `docs/E24_Q5_TEST.md`.
 - m4: 34 nowe kwestie (w tym wersje bohaterów `SETUP_03@q12#…`), 10 poprawionych tekstów w Q5, 47 nowych fragmentów (ok. 3,3 tys. znaków, OmniVoice). Wybór wersji: wszystkie 45 wersje rozpoznane po własnym tekście; w dziennikach z gry cel i komunikaty Q5 z wynikiem 1,0 wobec najwyżej 0,45 dla innych wersji.
 
 ## Ustalenia z analiz (fakty, na których opierają się decyzje)
