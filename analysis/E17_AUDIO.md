@@ -4,14 +4,14 @@ Wygenerowano przez `python -I -m lektor audio-report`. Model `omnivoice-08be0b4-
 
 ## Czas generowania
 
-Podejść: **23942** (1902489 znaków, 2519.3 min audio). Czas GPU: **97.0 h**, czyli **0.184 s na znak** i RTF 2.31 (mediana RTF podejść 2.51). Szczyt VRAM: 3.11 GB.
+Podejść: **24023** (1907816 znaków, 2526.0 min audio). Czas GPU: **97.3 h**, czyli **0.184 s na znak** i RTF 2.31 (mediana RTF podejść 2.51). Szczyt VRAM: 3.11 GB.
 
 | znaki fragmentu | podejścia | średnio s | s na znak |
 |---|---|---|---|
-| 0–29 | 5387 | 9.3 | 0.540 |
-| 30–79 | 8554 | 11.8 | 0.223 |
-| 80–159 | 7344 | 17.8 | 0.158 |
-| 160– | 2657 | 25.4 | 0.127 |
+| 0–29 | 5394 | 9.3 | 0.540 |
+| 30–79 | 8606 | 11.8 | 0.223 |
+| 80–159 | 7362 | 17.8 | 0.158 |
+| 160– | 2661 | 25.4 | 0.127 |
 
 Z T1 przejęte 6378 fragmentów bez generowania.
 
@@ -19,9 +19,9 @@ Na znak nowego tekstu (z podejściami bohaterów i ponownymi): 0.300 s. Cała gr
 
 ## Automat (D38)
 
-Fragmentów: **19569**. Z ponownym podejściem: 872. Bez zaakceptowanego podejścia po ponownym: **190** (koncowka 100, cer 65, wielokropek 37, barwa 12, tempo 12, zgubiony_fragment 3, cisza 1).
+Fragmentów: **19616**. Z ponownym podejściem: 876. Bez zaakceptowanego podejścia po ponownym: **193** (koncowka 102, cer 67, wielokropek 37, barwa 12, tempo 12, zgubiony_fragment 3, cisza 1).
 
-Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozostałe 1655 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
+Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17961** z 19616. Pozostałe 1655 mają tylko szybką ocenę bez ASR (cisza, tempo, końcówka, barwa, pauzy; D96), więc ich CER w tabeli wynosi 0.
 
 | głos | fragmenty | podejścia ocenione | CER wybranych (mediana) | barwa (mediana) | odrzucone |
 |---|---|---|---|---|---|
@@ -31,14 +31,14 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozo
 | astarra | 55 | 28 | 0.000 | 0.932 | 0 |
 | balthain | 39 | 31 | 0.000 | 0.950 | 1 |
 | bruli | 77 | 33 | 0.000 | 0.948 | 1 |
-| brynn | 1083 | 1894 | 0.000 | 0.919 | 12 |
+| brynn | 1084 | 1897 | 0.000 | 0.919 | 12 |
 | button | 62 | 67 | 0.000 | 0.935 | 1 |
-| chance | 810 | 1562 | 0.000 | 0.900 | 12 |
+| chance | 812 | 1568 | 0.000 | 0.900 | 12 |
 | delphyndra | 16 | 35 | 0.000 | 0.938 | 0 |
 | drys | 17 | 21 | 0.000 | 0.898 | 1 |
 | ducard | 46 | 50 | 0.000 | 0.926 | 1 |
 | flint | 24 | 14 | 0.000 | 0.942 | 0 |
-| galaden | 825 | 1517 | 0.000 | 0.932 | 4 |
+| galaden | 826 | 1520 | 0.000 | 0.932 | 4 |
 | galgoraz | 65 | 59 | 0.000 | 0.945 | 1 |
 | gilliam | 29 | 45 | 0.020 | 0.931 | 2 |
 | grace | 15 | 19 | 0.000 | 0.894 | 0 |
@@ -46,7 +46,7 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozo
 | greysdon | 62 | 35 | 0.000 | 0.880 | 0 |
 | herbie | 18 | 5 | 0.000 | 0.946 | 0 |
 | kathryn | 57 | 51 | 0.000 | 0.922 | 2 |
-| kehli | 949 | 1701 | 0.000 | 0.900 | 5 |
+| kehli | 950 | 1704 | 0.000 | 0.900 | 5 |
 | laurel | 120 | 319 | 0.000 | 0.944 | 1 |
 | levirax | 31 | 62 | 0.000 | 0.943 | 0 |
 | ltrand | 25 | 53 | 0.000 | 0.923 | 0 |
@@ -55,7 +55,7 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozo
 | mok | 30 | 23 | 0.000 | 0.950 | 0 |
 | morant | 50 | 53 | 0.000 | 0.927 | 0 |
 | nara | 34 | 36 | 0.000 | 0.950 | 0 |
-| narrator | 11512 | 8645 | 0.000 | 0.926 | 69 |
+| narrator | 11548 | 8693 | 0.000 | 0.926 | 72 |
 | navoth | 37 | 39 | 0.000 | 0.903 | 0 |
 | nekrul | 23 | 93 | 0.000 | 0.890 | 9 |
 | nv_a2q11_medyk | 1 | 1 | 0.000 | 0.893 | 0 |
@@ -176,9 +176,9 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozo
 | pryor | 12 | 12 | 0.009 | 0.934 | 0 |
 | reneyr | 91 | 101 | 0.000 | 0.930 | 2 |
 | ronan | 74 | 77 | 0.000 | 0.938 | 3 |
-| syrus | 1043 | 1984 | 0.000 | 0.927 | 11 |
+| syrus | 1048 | 1999 | 0.000 | 0.927 | 11 |
 | trevalyn | 40 | 45 | 0.005 | 0.945 | 0 |
-| vaerix | 896 | 3380 | 0.000 | 0.897 | 15 |
+| vaerix | 897 | 3383 | 0.000 | 0.897 | 15 |
 | veta | 52 | 115 | 0.000 | 0.939 | 2 |
 | vraskhar | 59 | 65 | 0.000 | 0.929 | 0 |
 | waiqar | 23 | 25 | 0.000 | 0.953 | 0 |
@@ -187,4 +187,4 @@ Wybrane podejścia sprawdzone Whisperem (z przejętymi): **17914** z 19569. Pozo
 
 ## Pokrycie M4
 
-Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13793 / 13994 (98.6%)**. Wartości luk z zaakceptowanym audio: 54941 / 57917.
+Klucze do syntezy z zaakceptowanym audio wszystkich fragmentów: **13823 / 14027 (98.5%)**. Wartości luk z zaakceptowanym audio: 54964 / 57940.
