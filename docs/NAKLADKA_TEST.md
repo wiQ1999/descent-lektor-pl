@@ -28,7 +28,7 @@ Plugin 0.5.0 (E18, D110). Próbę zrobiliśmy na branchu `feature/in-game-overla
 
   Zmiany tempa, głośności, statystyk i kategorii zapisują się od razu w `ustawienia.toml`.
 - **Zgłoszenia** trafiają do folderu `zgloszenia\<data-godzina>\` w paczce. Każde ma:
-  - `ekran.png`;
+  - `ekran.jpg` (do 1920 px szerokości, od E23; wcześniej `ekran.png`);
   - `zgloszenie.json`: kategorię, opis gracza, kwestię z kluczami, głosem i fragmentami nagrań oraz ostatnie 60 s zdarzeń pluginu i companiona;
   - za zgodą gracza (E23, D121) także wątek na kanale forum Discord: `wyslane.json` po wysyłce albo `do_wyslania.json` z liczbą prób. Lista kontrolna: `docs/E23_ZGLOSZENIA_TEST.md`.
 

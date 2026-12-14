@@ -1,6 +1,6 @@
 """Wysyłka zgłoszeń z gry na kanał forum Discorda (E23, D121).
 
-Zgłoszenie zostaje w zgloszenia/<data-godzina>/ (zgloszenie.json i ekran.png). Gdy gracz zgodził się na wysyłkę
+Zgłoszenie zostaje w zgloszenia/<data-godzina>/ (zgloszenie.json i ekran.jpg, w starszych ekran.png). Gdy gracz zgodził się na wysyłkę
 (`[zgloszenia] zgoda` w ustawienia.toml), companion zakłada wątek na kanale forum przez webhook:
 
   - nazwa wątku: kategoria, klucz kwestii, głos i początek opisu gracza;
@@ -36,7 +36,7 @@ PREFIXES = ('https://discord.com/api/webhooks/', 'https://discordapp.com/api/web
 REPO = 'https://github.com/wiQ1999/descent-lektor-pl'
 SENT, PENDING = 'wyslane.json', 'do_wyslania.json'
 MAX_ATTEMPTS = 5
-SHOTS = (('ekran.jpg', 'image/jpeg'), ('ekran.png', 'image/png'))   # kopia z pluginu (E23), pełny zrzut
+SHOTS = (('ekran.jpg', 'image/jpeg'), ('ekran.png', 'image/png'))   # zrzut z pluginu od E23, starsze zgłoszenia
 MAX_FILE = 19 * 1024 * 1024         # Discord: 20 MiB na plik (test 2026-12-11: 19 MiB przechodzi, 21 MiB to 413)
 OPIS_MAX = 300
 THREAD_MAX = 100

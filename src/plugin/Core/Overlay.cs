@@ -180,11 +180,16 @@ namespace LektorPL.Core
         private void FinishReport(bool send)
         {
             string opis = (_opis ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
+            string jpg = Path.Combine(_reportDir, ShotCopy.Name);
+            if (ShotCopy.Jpeg(_reportShot, jpg))                // jeden zrzut na dysku: JPEG zamiast PNG
+            {
+                try { File.Delete(_reportShot); } catch (Exception) { }
+                _reportShot = jpg;
+            }
             var line = _log.New("report").Str("category", Categories[2 * _category]).Str("dir", _reportDir).Str("shot", _reportShot)
                 .Str("plugin", Bootstrap.Version).Bool("wyslij", send);
             if (opis.Length > 0) line.Str("opis", opis.Length > OpisMax ? opis.Substring(0, OpisMax) : opis);
             if (_reportToken > 0) line.Int("token", _reportToken);
-            if (send) ShotCopy.Jpeg(_reportShot, Path.Combine(_reportDir, ShotCopy.Name));   // przed zdarzeniem: companion wysyła kopię
             if (!Send(line)) Toast("Zgłoszenie: zapisany sam zrzut ekranu");
             ResetReport();
         }
@@ -428,8 +433,8 @@ namespace LektorPL.Core
     /// (WASD, Q/E, Z/X, R, Enter i Spacja dalej, Esc ustawienia), a uGUI w nawigacji EventSystem. Stan sprzed
     /// blokady wraca po zamknięciu okna; gdy gra w tym czasie włączy wejście, blokada wyłącza je znowu.
     /// </summary>
-    /// <summary>Kopia zrzutu do wysyłki (E23): JPEG najwyżej 1920 px szerokości, ok. 0,3–0,8 MiB niezależnie od monitora
-    /// (zrzut PNG z 8K ma kilkadziesiąt MiB, a Discord przyjmuje 20 MiB na plik). Pełny PNG zostaje w folderze zgłoszenia.</summary>
+    /// <summary>Zrzut zgłoszenia (E23): PNG z ScreenCapture zamieniony na JPEG najwyżej 1920 px szerokości, ok. 0,3–0,8 MiB
+    /// niezależnie od monitora (PNG z 8K ma kilkadziesiąt MiB, a Discord przyjmuje 20 MiB na plik). Bez JPEG zostaje PNG.</summary>
     internal static class ShotCopy
     {
         public const string Name = "ekran.jpg";
