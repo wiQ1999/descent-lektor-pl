@@ -184,6 +184,7 @@ namespace LektorPL.Core
                 .Str("plugin", Bootstrap.Version).Bool("wyslij", send);
             if (opis.Length > 0) line.Str("opis", opis.Length > OpisMax ? opis.Substring(0, OpisMax) : opis);
             if (_reportToken > 0) line.Int("token", _reportToken);
+            if (send) ShotCopy.Jpeg(_reportShot, Path.Combine(_reportDir, ShotCopy.Name));   // przed zdarzeniem: companion wysyła kopię
             if (!Send(line)) Toast("Zgłoszenie: zapisany sam zrzut ekranu");
             ResetReport();
         }
@@ -427,6 +428,56 @@ namespace LektorPL.Core
     /// (WASD, Q/E, Z/X, R, Enter i Spacja dalej, Esc ustawienia), a uGUI w nawigacji EventSystem. Stan sprzed
     /// blokady wraca po zamknięciu okna; gdy gra w tym czasie włączy wejście, blokada wyłącza je znowu.
     /// </summary>
+    /// <summary>Kopia zrzutu do wysyłki (E23): JPEG najwyżej 1920 px szerokości, ok. 0,3–0,8 MiB niezależnie od monitora
+    /// (zrzut PNG z 8K ma kilkadziesiąt MiB, a Discord przyjmuje 20 MiB na plik). Pełny PNG zostaje w folderze zgłoszenia.</summary>
+    internal static class ShotCopy
+    {
+        public const string Name = "ekran.jpg";
+        private const int MaxWidth = 1920, Quality = 85;
+
+        public static bool Jpeg(string png, string jpg)
+        {
+            Texture2D src = null, dst = null;
+            RenderTexture prev = RenderTexture.active, a = null;
+            try
+            {
+                if (png == null || !File.Exists(png)) return false;
+                src = new Texture2D(2, 2, TextureFormat.RGB24, false);
+                if (!ImageConversion.LoadImage(src, File.ReadAllBytes(png))) return false;
+                int w = src.width, h = src.height;
+                Texture from = src;
+                while (w / 2 >= MaxWidth)                       // połowienie: bez schodków przy 4K i 8K
+                {
+                    w /= 2; h /= 2;
+                    var half = RenderTexture.GetTemporary(w, h, 0);
+                    half.filterMode = FilterMode.Bilinear;
+                    Graphics.Blit(from, half);
+                    if (a != null) RenderTexture.ReleaseTemporary(a);
+                    from = a = half;
+                }
+                if (w > MaxWidth) { h = h * MaxWidth / w; w = MaxWidth; }
+                var last = RenderTexture.GetTemporary(w, h, 0);
+                Graphics.Blit(from, last);
+                if (a != null) RenderTexture.ReleaseTemporary(a);
+                a = last;
+                RenderTexture.active = a;
+                dst = new Texture2D(w, h, TextureFormat.RGB24, false);
+                dst.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                dst.Apply(false);
+                File.WriteAllBytes(jpg, ImageConversion.EncodeToJPG(dst, Quality));
+                return true;
+            }
+            catch (Exception) { return false; }                // bez kopii companion wyśle PNG, jeśli się zmieści
+            finally
+            {
+                RenderTexture.active = prev;
+                if (a != null) RenderTexture.ReleaseTemporary(a);
+                if (src != null) UnityEngine.Object.Destroy(src);
+                if (dst != null) UnityEngine.Object.Destroy(dst);
+            }
+        }
+    }
+
     internal sealed class InputLock
     {
         private readonly List<KeyValuePair<InputController, bool>> _held = new List<KeyValuePair<InputController, bool>>();

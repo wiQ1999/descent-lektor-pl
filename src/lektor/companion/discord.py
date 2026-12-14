@@ -36,6 +36,7 @@ PREFIXES = ('https://discord.com/api/webhooks/', 'https://discordapp.com/api/web
 REPO = 'https://github.com/wiQ1999/descent-lektor-pl'
 SENT, PENDING = 'wyslane.json', 'do_wyslania.json'
 MAX_ATTEMPTS = 5
+SHOTS = (('ekran.jpg', 'image/jpeg'), ('ekran.png', 'image/png'))   # kopia z pluginu (E23), pełny zrzut
 MAX_FILE = 19 * 1024 * 1024         # Discord: 20 MiB na plik (test 2026-12-11: 19 MiB przechodzi, 21 MiB to 413)
 OPIS_MAX = 300
 THREAD_MAX = 100
@@ -225,7 +226,7 @@ def message(rep, folder, shot):
     if rep.get('opis'):
         embed['description'] = rep['opis']
     if shot:
-        embed['image'] = {'url': 'attachment://ekran.png'}
+        embed['image'] = {'url': 'attachment://' + (shot[0] if isinstance(shot, tuple) else 'ekran.png')}
     return {'username': 'Lektor PL', 'thread_name': thread_name(rep), 'embeds': [embed],
             'allowed_mentions': {'parse': []}}
 
@@ -301,18 +302,26 @@ def post(url, body, ctype, version, opener, sleep):
     return 429, 'limit'
 
 
+def screenshot(folder):
+    """Zrzut do wysyłki: kopia JPEG z pluginu (do 1920 px), a bez niej PNG, jeśli mieści się w limicie Discorda."""
+    for name, ctype in SHOTS:
+        path = os.path.join(folder, name)
+        if os.path.exists(path) and 0 < os.path.getsize(path) <= MAX_FILE:
+            return name, ctype
+    return None
+
+
 def send(url, folder, version=None, opener=urllib.request.urlopen, sleep=time.sleep, scrub=None):
     """Jedna próba wysyłki zgłoszenia z folderu. Zwraca 'wyslane', 'pozniej' (sieć, serwer) albo 'blad' (trwały)."""
     data = read_json(os.path.join(folder, 'zgloszenie.json'))
     if data is None:
         return finish(folder, 'blad', 'brak zgloszenie.json')
     rep = outgoing(data, version or {}, scrub or Scrubber())
-    shot_path = os.path.join(folder, 'ekran.png')
-    shot = os.path.exists(shot_path) and 0 < os.path.getsize(shot_path) <= MAX_FILE
+    shot = screenshot(folder)
     files = []
     if shot:
-        with open(shot_path, 'rb') as fh:
-            files.append(('ekran.png', fh.read(), 'image/png'))
+        with open(os.path.join(folder, shot[0]), 'rb') as fh:
+            files.append((shot[0], fh.read(), shot[1]))
     files.append(('zgloszenie.json', json.dumps(rep, ensure_ascii=False, indent=1).encode('utf-8'), 'application/json'))
     body, ctype = multipart(message(rep, os.path.basename(folder), shot), files)
     try:

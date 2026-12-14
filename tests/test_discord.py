@@ -204,6 +204,17 @@ def test_big_screenshot_is_skipped(tmp_path, monkeypatch):
     assert b'filename="ekran.png"' not in op.requests[0].data and 'bez zrzutu' in op.requests[0].data.decode('utf-8')
 
 
+def test_jpeg_copy_goes_instead_of_big_png(tmp_path, monkeypatch):
+    monkeypatch.setattr(D, 'MAX_FILE', 4)
+    f = folder_with_report(tmp_path, shot=b'12345')            # PNG ponad limit, np. zrzut z 8K
+    (f / 'ekran.jpg').write_bytes(b'JPG')
+    op = Opener((200, {}))
+    assert D.send(URL, str(f), None, op, scrub=SCRUB) == 'wyslane'
+    data = op.requests[0].data
+    assert b'filename="ekran.jpg"' in data and b'image/jpeg' in data and b'attachment://ekran.jpg' in data
+    assert b'filename="ekran.png"' not in data and 'bez zrzutu' not in data.decode('utf-8')
+
+
 def test_sender_thread_retries_old_reports_and_stops_on_deleted_webhook(tmp_path):
     root = tmp_path / 'zgloszenia'
     old = folder_with_report(tmp_path, '20261210-100000')
