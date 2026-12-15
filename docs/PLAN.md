@@ -622,7 +622,7 @@ Cel: każda misja czyta swój tekst klucza, który ma różne teksty w lokalizac
 2. Baza: wersje `KLUCZ@misja`, tekst bazowy z misji pierwszego węzła; companion wybiera wersję po tekście okna.
 3. Audio m4: nowe fragmenty OmniVoice (`e14_run.sh`), ocena, `finalize`.
 4. Sprawdzenia: pytest, replay wszystkich dzienników, wybór wersji na tekstach bazy.
-5. Paczka testowa, instalacja u użytkownika i test w grze (`docs/E24_Q5_TEST.md`).
+5. Paczka testowa, instalacja u użytkownika i test w grze (`docs/E24_Q5_TEST.md`), zaliczony 2026-12-15. Wydanie v1.3.0.
 
 **Kryteria ukończenia:** cel Q5 po wczytaniu zapisu i komunikaty startowe Q5 czytane tekstem Q5; replay bez braków spoza znanych; testy przechodzą; commit.
 

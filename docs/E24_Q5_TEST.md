@@ -2,6 +2,8 @@
 
 Wersja: v1.3.0 przed wydaniem (E23 i E24), plugin 1.2.0. Paczkę instaluje lokalnie Claude, jak w teście E23.
 
+**Wynik:** zaliczony 2026-12-15 (slot 7).
+
 ## Co się zmieniło
 
 - Po wczytaniu zapisu w Q5 lektor czyta cel misji. Wcześniej go pomijał.
